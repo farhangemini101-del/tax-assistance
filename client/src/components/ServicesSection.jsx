@@ -1,89 +1,74 @@
 import React, { useState } from 'react';
-import { 
-  ShieldCheck, 
-  Receipt, 
-  TrendingUp, 
-  Building2, 
-  Check, 
-  ArrowRight, 
-  Sparkles,
-  Search,
+import {
+  ShieldCheck,
+  Receipt,
+  TrendingUp,
+  Building2,
+  ArrowRight,
   CheckCircle2,
-  FileSpreadsheet,
   Layers,
   ChevronRight
 } from 'lucide-react';
 
 export default function ServicesSection({ services = [], onSelectServiceForInquiry }) {
   const [activeCategoryIndex, setActiveCategoryIndex] = useState(0);
-  const [searchQuery, setSearchQuery] = useState('');
 
   const currentService = services[activeCategoryIndex] || services[0];
 
   const getIcon = (id) => {
-    switch(id) {
-      case 'audit-assurance': return ShieldCheck;
-      case 'taxation': return Receipt;
-      case 'consulting': return TrendingUp;
-      case 'business-support': return Building2;
-      default: return Layers;
+    switch (id) {
+      case 'audit-assurance':
+        return ShieldCheck;
+      case 'taxation':
+        return Receipt;
+      case 'consulting':
+        return TrendingUp;
+      case 'business-support':
+        return Building2;
+      default:
+        return Layers;
     }
   };
 
   return (
-    <section id="services" className="py-16 sm:py-20 lg:py-24 bg-slate-50 border-b border-slate-200">
+    <section id="services" className="py-14 sm:py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100/80 text-blue-900 text-xs font-bold uppercase tracking-wider mb-3">
-            <Layers className="w-3.5 h-3.5 text-blue-700" />
-            <span>Comprehensive Practice Areas</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0f2942] tracking-tight">
-            Integrated Professional Services
-          </h2>
-          <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
-            Four specialized pillars designed to protect your assets, minimize compliance risk, 
-            optimize tax structures, and accelerate sustainable operational growth.
-          </p>
-        </div>
-
         {/* Pillar Category Tabs */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
           {services.map((svc, idx) => {
             const Icon = getIcon(svc.id);
             const isActive = activeCategoryIndex === idx;
             return (
               <button
                 key={svc.id}
-                onClick={() => {
-                  setActiveCategoryIndex(idx);
-                  setSearchQuery('');
-                }}
-                className={`p-3.5 sm:p-4 rounded-xl text-left transition-all flex flex-col justify-between border ${
-                  isActive 
-                    ? 'bg-[#0f2942] text-white border-[#0f2942] shadow-md transform -translate-y-0.5' 
-                    : 'bg-white text-slate-700 border-slate-200/80 hover:bg-slate-100/80'
+                onClick={() => setActiveCategoryIndex(idx)}
+                className={`p-5 rounded-2xl text-left transition-all flex flex-col justify-between border cursor-pointer ${
+                  isActive
+                    ? 'bg-[#0B4A6F] text-white border-[#0B4A6F] shadow-md'
+                    : 'bg-[#EFF6FA] text-slate-800 border-slate-200/80 hover:border-[#0B4A6F]/40'
                 }`}
               >
                 <div className="flex items-center justify-between mb-3">
-                  <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center ${
-                    isActive ? 'bg-blue-600/30 text-amber-400' : 'bg-slate-100 text-slate-600'
-                  }`}>
-                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <div
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                      isActive ? 'bg-white/15 text-white' : 'bg-white text-[#0B4A6F]'
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" />
                   </div>
-                  <span className={`text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded ${
-                    isActive ? 'bg-blue-800/80 text-blue-200' : 'bg-slate-100 text-slate-500'
-                  }`}>
+                  <span
+                    className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                      isActive ? 'bg-white/15 text-sky-100' : 'bg-white text-[#0B4A6F]'
+                    }`}
+                  >
                     {svc.subcategories?.length || 0} Areas
                   </span>
                 </div>
                 <div>
-                  <h3 className={`text-xs sm:text-sm font-bold leading-snug ${isActive ? 'text-white' : 'text-slate-900'}`}>
+                  <h3 className={`text-base font-bold leading-snug ${isActive ? 'text-white' : 'text-slate-900'}`}>
                     {svc.title}
                   </h3>
-                  <p className={`text-[10px] sm:text-[11px] mt-1 line-clamp-1 ${isActive ? 'text-slate-300' : 'text-slate-500'}`}>
+                  <p className={`text-sm mt-1 line-clamp-1 ${isActive ? 'text-sky-100' : 'text-slate-600'}`}>
                     {svc.category}
                   </p>
                 </div>
@@ -92,92 +77,70 @@ export default function ServicesSection({ services = [], onSelectServiceForInqui
           })}
         </div>
 
-        {/* Active Service Deep Dive Banner */}
+        {/* Active Service Detailed Breakdown */}
         {currentService && (
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-8 mb-8">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
-              <div className="max-w-2xl">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-                  <span className="text-xs font-bold text-blue-900 uppercase tracking-wider">Practice Overview</span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-slate-900">{currentService.title}</h3>
-                <p className="text-slate-600 text-sm mt-2 leading-relaxed">
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-200">
+              <div className="max-w-3xl">
+                <span className="text-xs font-bold text-[#0B4A6F] uppercase tracking-wider">
+                  Detailed Practice Scope
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+                  {currentService.title}
+                </h3>
+                <p className="text-slate-700 text-lg mt-2 leading-relaxed">
                   {currentService.summary}
                 </p>
               </div>
 
               <button
                 onClick={() => onSelectServiceForInquiry(currentService.title)}
-                className="w-full sm:w-auto px-5 py-2.5 bg-[#0f2942] hover:bg-blue-900 text-white text-xs font-bold rounded-lg shadow transition flex items-center justify-center gap-2"
+                className="w-full md:w-auto px-6 py-3 bg-[#0B4A6F] hover:bg-[#083352] text-white text-base font-semibold rounded-full shadow-sm transition flex items-center justify-center gap-2 shrink-0 cursor-pointer"
               >
-                <span>Inquire About {currentService.title}</span>
+                <span>Inquire Now</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Subcategories Grid */}
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Subcategories Grid (Detailed) */}
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
               {currentService.subcategories?.map((sub, sIdx) => (
-                <div 
+                <div
                   key={sIdx}
-                  className="rounded-xl border border-slate-200/90 bg-slate-50/50 p-5 flex flex-col justify-between hover:border-blue-300 hover:bg-blue-50/20 transition group"
+                  className="rounded-2xl border border-slate-200/90 ice-section p-6 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-200">
-                      <div className="w-2 h-2 rounded-full bg-amber-500"></div>
-                      <h4 className="text-sm font-bold text-slate-900 group-hover:text-blue-950 transition">
+                    <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-slate-200/80">
+                      <div className="w-2.5 h-2.5 rounded-full bg-[#0B4A6F]"></div>
+                      <h4 className="text-lg font-bold text-slate-900">
                         {sub.title}
                       </h4>
                     </div>
 
-                    <ul className="space-y-2.5">
+                    <ul className="space-y-3">
                       {sub.items.map((item, itemIdx) => (
-                        <li key={itemIdx} className="flex items-start gap-2 text-xs text-slate-700">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 flex-shrink-0 mt-0.5" />
-                          <span className="leading-tight">{item}</span>
+                        <li key={itemIdx} className="flex items-start gap-2.5 text-base text-slate-800">
+                          <CheckCircle2 className="w-5 h-5 text-[#0B4A6F] shrink-0 mt-0.5" />
+                          <span className="leading-relaxed">{item}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="mt-6 pt-3 border-t border-slate-200/60">
+                  <div className="mt-6 pt-4 border-t border-slate-200/70">
                     <button
                       onClick={() => onSelectServiceForInquiry(`${currentService.title} - ${sub.title}`)}
-                      className="text-xs font-semibold text-blue-700 hover:text-blue-900 flex items-center gap-1 transition"
+                      className="text-base font-semibold text-[#0B4A6F] hover:underline flex items-center gap-1.5 cursor-pointer"
                     >
-                      <span>Get assistance for {sub.title}</span>
-                      <ChevronRight className="w-3 h-3" />
+                      <span>Request assistance for {sub.title}</span>
+                      <ChevronRight className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
               ))}
             </div>
-
           </div>
         )}
-
-        {/* Special AI Automation & SOP Notice */}
-        <div className="rounded-2xl navy-gradient p-6 sm:p-8 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/30 text-amber-300 text-xs font-bold">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Modern Advisory Advantage</span>
-            </div>
-            <h4 className="text-xl font-bold">Process Automation & AI-Enabled Financial Systems</h4>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              We assist Bangladeshi and multinational businesses in adopting technology-driven solutions: QuickBooks automation, real-time reporting dashboards, AI document processing, and VAT compliance automation.
-            </p>
-          </div>
-
-          <button
-            onClick={() => onSelectServiceForInquiry('Consulting - Automation with AI')}
-            className="flex-shrink-0 px-6 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs rounded-xl shadow-md transition transform hover:-translate-y-0.5"
-          >
-            Schedule AI Consultation
-          </button>
-        </div>
-
       </div>
     </section>
   );

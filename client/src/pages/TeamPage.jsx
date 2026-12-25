@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import TeamSection from '../components/TeamSection';
+import TeamHeaderCanvas from '../components/TeamHeaderCanvas';
 
 export default function TeamPage({ team }) {
   const navigate = useNavigate();
@@ -11,17 +12,18 @@ export default function TeamPage({ team }) {
   };
 
   return (
-    <div>
+    <div className="bg-white">
       <PageHeader
-        title="Meet Our Leadership & Advisory Professionals"
-        subtitle="Our strength comes from our people. Bringing together diverse technical knowledge, CPA credentials, Dhaka Taxes Bar experience, and sector-specific acumen to solve real-world business challenges."
-        badge="Executive Leadership"
-        breadcrumbs={[{ name: 'Team' }]}
+        title="Our Team & Senior Management"
+        subtitle="Meet the Senior Management Team and Core Team of RHA Advisory & Co. (Tax Assistance · Tax & Advisory Services), dedicated to delivering clear, practical, and ethical advisory."
+        badge="Executive Leadership & Core Team"
+        breadcrumbs={[{ name: 'Our Team' }]}
+        backgroundMedia={<TeamHeaderCanvas />}
       />
 
-      <TeamSection 
-        team={team} 
-        onBookConsultation={handleBookConsultation} 
+      <TeamSection
+        team={team}
+        onBookConsultation={handleBookConsultation}
       />
     </div>
   );

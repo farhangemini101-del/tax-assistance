@@ -33,20 +33,23 @@ export default function ClientLogoMarquee({ clients = [] }) {
 
       {/* Marquee Track */}
       <div className="relative w-full overflow-hidden flex">
-        <div className="flex items-center gap-8 sm:gap-12 animate-marquee whitespace-nowrap hover:[animation-play-state:paused] py-2">
+        <div className="flex items-center gap-8 sm:gap-12 animate-marquee whitespace-nowrap hover:[animation-play-state:paused] py-3">
           {marqueeList.map((client, idx) => (
             <Link
               key={`${client.id}-${idx}`}
               to="/clients"
-              className="group flex-shrink-0 w-36 sm:w-44 h-20 rounded-2xl bg-white/5 hover:bg-white border border-white/10 hover:border-amber-400/50 transition-all duration-300 p-3 flex items-center justify-center shadow-inner hover:shadow-xl"
+              className="group flex-shrink-0 w-52 sm:w-64 h-28 rounded-2xl bg-white border border-slate-200 hover:border-amber-400 transition-all duration-300 p-4 flex flex-col items-center justify-center gap-1.5 shadow-md hover:shadow-xl"
               title={client.name}
             >
               <img
                 src={client.logo}
                 alt={client.name}
-                className="max-h-12 max-w-full object-contain filter brightness-90 contrast-125 grayscale group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-300 group-hover:scale-105"
+                className="max-h-14 sm:max-h-16 max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
                 onError={(e) => { e.target.style.display = 'none'; }}
               />
+              <span className="text-xs font-bold text-slate-800 truncate max-w-full">
+                {client.name}
+              </span>
             </Link>
           ))}
         </div>

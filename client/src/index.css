@@ -3,32 +3,100 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 18px;
   }
-  
+
   body {
-    @apply bg-slate-50 text-slate-900 antialiased selection:bg-amber-500 selection:text-white;
+    @apply bg-white text-slate-900 antialiased selection:bg-[#0B4A6F] selection:text-white;
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
   }
 }
 
-/* Custom Corporate Glass & Gradient Utility */
+/* Custom Corporate Glass & Gradient Utility inspired by rrh.com.bd */
 .glass-nav {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
 .navy-gradient {
-  background: linear-gradient(135deg, #091e3a 0%, #102a4e 50%, #163866 100%);
+  background: linear-gradient(135deg, #061923 0%, #0B4A6F 55%, #083352 100%);
 }
 
-.card-hover {
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+.rrh-hero-gradient {
+  background: linear-gradient(135deg, #061923 0%, #0B4A6F 60%, #103A5C 100%);
 }
 
-.card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.12);
+.ice-section {
+  background-color: #F0F7FC;
+}
+
+/* rrh.com.bd Shimmer Light Sweep */
+@keyframes rrhShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.rrh-shimmer-sweep {
+  animation: rrhShimmer 4.5s ease-in-out infinite;
+}
+
+/* rrh.com.bd Vertical Brand Marquee inside Expanding Accordion */
+@keyframes presenceVerticalMarquee {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.presence-brand-marquee {
+  animation: presenceVerticalMarquee 22s linear infinite;
+}
+
+.presence-brand-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Hero Slide Entrance Animation */
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-enter {
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Animated Underline on Bento Cards */
+.rrh-underline-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+  transition: background-size 0.5s ease-out;
+}
+
+.group:hover .rrh-underline-draw {
+  background-size: 100% 2px;
 }
 
 /* Custom scrollbar */
@@ -46,7 +114,7 @@
   background: #94a3b8;
 }
 
-/* Infinite Marquee Animation */
+/* Infinite Horizontal Marquee Animation */
 @keyframes marquee {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }

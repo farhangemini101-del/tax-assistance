@@ -1,11 +1,12 @@
 const firmInfo = {
-  name: "Tax Assistance (TA), RHA Advisory & Co.",
-  shortName: "Tax Assistance",
+  name: "RHA Advisory & Co.",
+  shortName: "RHA Advisory & Co.",
   tagline: "Professional Solutions. Practical Advice. Trusted Partnership.",
-  subTagline: "Tax Assistance & Financial Advisory",
+  subTagline: "Tax Assistance · Tax & Advisory Services",
+  domain: "rha-advisory.com",
   established: "2025",
   affiliation: "Independent member of the Dhaka Taxes Bar Association",
-  summary: "Tax Assistance (TA) is an independent professional services firm with distinctive local strength, practical understanding, and professional expertise. We provide integrated Audit, Tax, Consulting, and Business Support Services to businesses, organizations, and individuals.",
+  summary: "RHA Advisory & Co. (Tax Assistance · Tax & Advisory Services) is an independent professional services firm with distinctive local strength, practical understanding, and professional expertise. RHA Advisory & Co. helps clients obtain statutory audit reports from chartered accountancy firms, and provides integrated Tax, Consulting, and Business Support Services to businesses, organizations, and individuals.",
   mission: "To provide professional services ethically through leadership, collaboration, and practical solutions that create value for our clients.",
   vision: "To evolve as a leading institution of international standards and become a benchmark for professional services among our clients and peers.",
   coreValues: [
@@ -14,11 +15,12 @@ const firmInfo = {
     { title: "Leadership", description: "We strive to lead through professionalism, knowledge, innovation, and responsible decision-making." },
     { title: "Integrity", description: "We conduct our work with honesty, transparency, confidentiality, and professional ethics." }
   ],
-  ethics: "At Tax Assistance, ethical conduct is at the heart of everything we do. We maintain the highest standards of integrity, professionalism, confidentiality, and accountability in our decision-making and client relationships.",
+  ethics: "At RHA Advisory & Co. (Tax Assistance), ethical conduct is at the heart of everything we do. We maintain the highest standards of integrity, professionalism, confidentiality, and accountability in our decision-making and client relationships.",
   contact: {
     address: "Level 3, Ventura Iconia, Holding 37, Road No. 11, Dhaka 1213, Bangladesh",
     phone: "+880 1767-690408",
-    email: "info@tax-assistance.com",
+    email: "info@rha-advisory.com",
+    secondaryEmail: "mehedi@rha-advisory.com",
     whatsapp: "+8801767690408",
     googleMapUrl: "https://maps.google.com/?q=Ventura+Iconia+Road+11+Dhaka+1213+Bangladesh"
   },
@@ -33,15 +35,16 @@ const firmInfo = {
 const services = [
   {
     id: "audit-assurance",
-    title: "Audit & Assurance",
-    category: "Audit & Assurance",
-    summary: "Our Audit & Assurance team helps organizations strengthen financial reporting, internal controls, governance, compliance, and operational effectiveness.",
+    title: "Audit Support & Assurance",
+    category: "Audit Support & Assurance",
+    summary: "RHA Advisory & Co. helps clients obtain statutory audit reports from chartered accountancy firms, while strengthening financial reporting, internal controls, governance, compliance, and operational effectiveness.",
     icon: "ShieldCheck",
     subcategories: [
       {
-        title: "Audit",
+        title: "Audit Report Coordination & Support",
         items: [
-          "Assistance in External Audit",
+          "RHA Advisory & Co. helps clients obtain statutory audit reports from chartered accountancy firms",
+          "Assistance in External Audit Preparation",
           "Group Reporting and Corporate Governance",
           "Assistance in Project Audit",
           "Assistance in NGO/NGOB Audit",
@@ -49,10 +52,8 @@ const services = [
           "Assistance in Provident Fund (PF) Audit",
           "Assistance in Gratuity Fund (GF) Audit",
           "Assistance in WPPF Audit",
-          "Perform Internal Audit",
-          "Internal Control Assessment & Audit",
-          "Financial Review",
-          "Assistance in IFRS Compliance Audit"
+          "Internal Control Assessment & Financial Review",
+          "Assistance in IFRS Compliance Preparation"
         ]
       },
       {
@@ -119,6 +120,13 @@ const services = [
           "Assistance with appeals before VAT authorities & VAT Tribunal/ADR",
           "Assistance with VAT audit findings & High Court reference"
         ]
+      },
+      {
+        title: "International Tax (U.S. & UK)",
+        items: [
+          "U.S. Corporation Income Tax Return",
+          "Corporation Tax Returns - CT 600 Return"
+        ]
       }
     ]
   },
@@ -126,12 +134,14 @@ const services = [
     id: "consulting",
     title: "Consulting",
     category: "Consulting",
-    summary: "Simplifying modern business complexity through accounting services, asset management, payroll, SOP development, and AI automation.",
+    summary: "Simplifying modern business complexity through local & international accounting services, U.S. & UK bookkeeping, asset management, payroll, SOP development, and AI automation.",
     icon: "TrendingUp",
     subcategories: [
       {
         title: "Accounting Services",
         items: [
+          "U.S. Based Bookkeeping",
+          "UK-based accounting and bookkeeping",
           "Monthly, Quarterly & Annual Accounts Preparation",
           "Fund Accounts Preparation - PF, GF & WPPF",
           "Accounting Advisory & Backlog Resolution",
@@ -269,7 +279,7 @@ const portfolio = [
     title: "Foundation & Integrated Practice Expansion",
     badge: "Milestone Year",
     items: [
-      "Formal establishment of Tax Assistance (TA), RHA Advisory & Co.",
+      "Formal establishment of RHA Advisory & Co. (Tax Assistance)",
       "FDI return filing & corporate governance advisory",
       "Preparation and analysis of complex financial statements",
       "Internal, Social, and Compliance Audits across manufacturing & development sectors",

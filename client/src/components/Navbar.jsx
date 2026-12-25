@@ -1,700 +1,999 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { 
-  Phone, 
-  Mail, 
-  MapPin, 
-  Menu, 
-  X, 
-  ChevronDown, 
-  ArrowRight, 
-  ShieldCheck, 
-  MessageSquare,
+import {
+  Mail,
+  Phone,
+  Menu,
+  X,
+  ChevronDown,
+  ChevronRight,
+  ChevronLeft,
   Search,
-  Sparkles,
-  Calculator,
+  ShieldCheck,
   FileText,
-  Briefcase,
-  Users,
-  Compass,
-  Clock,
+  Calculator,
+  Globe,
+  BookOpen,
   Building2,
+  Briefcase,
+  Scale,
+  Users,
   CheckCircle2,
+  ArrowRight,
+  Landmark,
   FileSpreadsheet,
-  Layers,
-  ArrowUpRight
+  Award,
+  Sparkles,
+  TrendingUp
 } from 'lucide-react';
+
+// Complete RHA Advisory & Co. Services Mega-Menu Data (matching rrh.com.bd 3-column mega menu structure)
+const SERVICE_CATEGORIES = [
+  {
+    id: 'audit-assurance',
+    label: 'Audit Support & Assurance',
+    heading: 'AUDIT SUPPORT & ASSURANCE',
+    path: '/services/audit-assurance',
+    featuredImage:
+      'https://images.unsplash.com/photo-1755147047167-f957467d0530?auto=format&fit=crop&w=900&q=80',
+    featuredCaption:
+      'RHA Advisory & Co. helps clients obtain statutory audit reports from chartered accountancy firms.',
+    items: [
+      { label: 'Statutory Audit Report Coordination', path: '/services/audit-assurance', icon: ShieldCheck },
+      { label: 'External Audit Preparation', path: '/services/audit-assurance', icon: FileText },
+      { label: 'Project & NGO/NGOB Audit Support', path: '/services/audit-assurance', icon: Landmark },
+      { label: 'Provident, Gratuity & WPPF Support', path: '/services/audit-assurance', icon: Award },
+      { label: 'Internal Control Review', path: '/services/audit-assurance', icon: CheckCircle2 },
+      { label: 'IFRS Compliance Preparation', path: '/services/audit-assurance', icon: BookOpen }
+    ]
+  },
+  {
+    id: 'taxation',
+    label: 'Taxation & VAT',
+    heading: 'TAXATION & VAT',
+    path: '/services/taxation',
+    featuredImage:
+      'https://images.unsplash.com/photo-1760921678729-9658c8b792bb?auto=format&fit=crop&w=900&q=80',
+    featuredCaption:
+      'Bangladesh Corporate & Personal Tax, VAT, U.S. Corporation Tax & UK CT 600 Returns.',
+    items: [
+      { label: 'U.S. Corporation Income Tax Return', path: '/services/taxation', icon: Globe },
+      { label: 'Corporation Tax Returns - CT 600 Return', path: '/services/taxation', icon: Globe },
+      { label: 'Corporate Direct Tax (Sec 177)', path: '/services/taxation', icon: Calculator },
+      { label: 'Personal Income Tax Planning', path: '/services/taxation', icon: Users },
+      { label: 'Monthly VAT Return (Mushak 9.1)', path: '/services/taxation', icon: FileSpreadsheet },
+      { label: 'Taxes Appellate Tribunal & ADR', path: '/services/taxation', icon: Scale }
+    ]
+  },
+  {
+    id: 'consulting',
+    label: 'Consulting & Accounting',
+    heading: 'CONSULTING & ACCOUNTING',
+    path: '/services/consulting',
+    featuredImage:
+      'https://images.unsplash.com/photo-1699549196390-e31bfc88536d?auto=format&fit=crop&w=900&q=80',
+    featuredCaption:
+      'U.S. & UK Bookkeeping, QuickBooks Cloud Accounting, Payroll & Financial Advisory.',
+    items: [
+      { label: 'U.S. Based Bookkeeping', path: '/services/consulting', icon: Globe },
+      { label: 'UK-based accounting and bookkeeping', path: '/services/consulting', icon: Globe },
+      { label: 'QuickBooks & Cloud Accounting', path: '/services/consulting', icon: Sparkles },
+      { label: 'Monthly Payroll & Tax Statements', path: '/services/consulting', icon: Briefcase },
+      { label: 'Financial Manuals & SOP Development', path: '/services/consulting', icon: BookOpen },
+      { label: 'Fixed Asset & Inventory Verification', path: '/services/consulting', icon: TrendingUp }
+    ]
+  },
+  {
+    id: 'business-support',
+    label: 'Business Support',
+    heading: 'BUSINESS SUPPORT SERVICES',
+    path: '/services/business-support',
+    featuredImage:
+      'https://images.unsplash.com/photo-1758789667762-56175fe4601c?auto=format&fit=crop&w=900&q=80',
+    featuredCaption:
+      'End-to-end RJSC Incorporation, BIDA Work Permits, Trade Licenses & Regulatory Approvals.',
+    items: [
+      { label: 'RJSC Company Incorporation', path: '/services/business-support', icon: Building2 },
+      { label: 'Annual Returns & Share Transfers', path: '/services/business-support', icon: FileText },
+      { label: 'BIDA Work Permits & E-Visas', path: '/services/business-support', icon: Globe },
+      { label: 'Branch & Liaison Office Renewal', path: '/services/business-support', icon: Landmark },
+      { label: 'Trade License, IRC & ERC', path: '/services/business-support', icon: Award },
+      { label: 'Trademark & Copyright Services', path: '/services/business-support', icon: ShieldCheck }
+    ]
+  }
+];
+
+const ABOUT_DROPDOWN_LINKS = [
+  { label: 'Firm Overview', path: '/about' },
+  { label: 'Our Team', path: '/team' },
+  { label: 'Our Clients', path: '/clients' }
+];
+
+const SEARCHABLE_ITEMS = [
+  { title: 'U.S. Corporation Income Tax Return', category: 'Taxation & VAT', path: '/services/taxation' },
+  { title: 'Corporation Tax Returns - CT 600 Return', category: 'Taxation & VAT', path: '/services/taxation' },
+  { title: 'U.S. Based Bookkeeping', category: 'Consulting & Accounting', path: '/services/consulting' },
+  { title: 'UK-based accounting and bookkeeping', category: 'Consulting & Accounting', path: '/services/consulting' },
+  { title: 'Statutory Audit Report Coordination (Chartered Accountancy Firms)', category: 'Audit Support', path: '/services/audit-assurance' },
+  { title: 'Corporate Direct Tax & Section 177 Filing', category: 'Taxation & VAT', path: '/services/taxation' },
+  { title: 'Monthly VAT Return (Mushak 9.1)', category: 'Taxation & VAT', path: '/services/taxation' },
+  { title: 'RJSC Incorporation & BIDA Work Permits', category: 'Business Support', path: '/services/business-support' },
+  { title: 'Mehedi Hasan, CPA, ITP & Rahatul Jannat Anni', category: 'Our Team', path: '/team' },
+  { title: 'About RHA Advisory & Co.', category: 'About Us', path: '/about' },
+  { title: 'Contact RHA Advisory & Co. (+880 1767-690408)', category: 'Contact', path: '/contact' }
+];
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [servicesMegaMenuOpen, setServicesMegaMenuOpen] = useState(false);
-  const [searchModalOpen, setSearchModalOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [mobileServicesExpanded, setMobileServicesExpanded] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null); // 'services' | 'about' | null
+  const [activeMegaCatIdx, setActiveMegaCatIdx] = useState(0);
 
-  const megaMenuRef = useRef(null);
+  // Desktop inline expandable search pill (rrh.com.bd exact behavior)
+  const [searchExpanded, setSearchExpanded] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  // Mobile / <1200px full-screen drill-down drawer
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerPanel, setDrawerPanel] = useState('root'); // 'root' | 'services' | 'about'
+  const [expandedDrawerCat, setExpandedDrawerCat] = useState(0);
+
+  const headerRef = useRef(null);
   const searchInputRef = useRef(null);
+  const drawerSearchRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Handle scroll effect
+  // Header turns solid white on scroll, dropdown open, OR search expanded (exact rrh.com.bd spec)
+  const isSolid = isScrolled || openDropdown !== null || searchExpanded;
+
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   // Close menus on route change
   useEffect(() => {
-    setMobileMenuOpen(false);
-    setServicesMegaMenuOpen(false);
-    setSearchModalOpen(false);
+    setOpenDropdown(null);
+    setSearchExpanded(false);
+    setDrawerOpen(false);
+    setDrawerPanel('root');
   }, [location.pathname]);
 
-  // Global Ctrl + K / Cmd + K keyboard shortcut for search
+  // Close dropdowns/search on outside click or Escape
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setSearchModalOpen(prev => !prev);
-      }
-      if (e.key === 'Escape') {
-        setSearchModalOpen(false);
-        setServicesMegaMenuOpen(false);
+    const handleClickOutside = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setOpenDropdown(null);
+        setSearchExpanded(false);
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    const handleKey = (e) => {
+      if (e.key === 'Escape') {
+        setOpenDropdown(null);
+        setSearchExpanded(false);
+        setDrawerOpen(false);
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (window.innerWidth >= 1200) {
+          setSearchExpanded(true);
+          setTimeout(() => searchInputRef.current?.focus(), 60);
+        } else {
+          setDrawerOpen(true);
+          setDrawerPanel('root');
+          setTimeout(() => drawerSearchRef.current?.focus(), 100);
+        }
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleKey);
+    };
   }, []);
 
-  // Focus input when search modal opens
+  // Lock body scroll when full-screen drawer is open
   useEffect(() => {
-    if (searchModalOpen && searchInputRef.current) {
-      setTimeout(() => searchInputRef.current?.focus(), 50);
+    if (drawerOpen) {
+      document.body.style.overflow = 'hidden';
     } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [drawerOpen]);
+
+  const activeCategory = SERVICE_CATEGORIES[activeMegaCatIdx] || SERVICE_CATEGORIES[0];
+
+  const searchResults = searchQuery.trim()
+    ? SEARCHABLE_ITEMS.filter(
+        (item) =>
+          item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          item.category.toLowerCase().includes(searchQuery.toLowerCase())
+      )
+    : SEARCHABLE_ITEMS.slice(0, 6);
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    if (searchResults.length > 0) {
+      navigate(searchResults[0].path);
+      setSearchExpanded(false);
+      setDrawerOpen(false);
       setSearchQuery('');
-    }
-  }, [searchModalOpen]);
-
-  // Mega-menu services data with rich metadata
-  const practicePillars = [
-    {
-      id: 'audit-assurance',
-      title: 'Audit & Assurance',
-      subtitle: 'Statutory & Independent Audit',
-      path: '/services/audit-assurance',
-      icon: ShieldCheck,
-      color: 'from-blue-600 to-indigo-700',
-      badge: 'IFRS / ISA',
-      items: [
-        'Statutory Financial Statements Audit',
-        'Special Purpose & Project Audits',
-        'NGO / MRA Regulatory Audits',
-        'Internal Control Review & Governance'
-      ]
-    },
-    {
-      id: 'taxation',
-      title: 'Taxation & VAT',
-      subtitle: 'Income Tax Act 2023 Compliance',
-      path: '/services/taxation',
-      icon: Calculator,
-      color: 'from-amber-600 to-orange-700',
-      badge: 'Sec 177 / NBR',
-      items: [
-        'Corporate Tax Assessment & Filing',
-        'Mushak 9.1 VAT Return Management',
-        'International Transfer Pricing Study',
-        'Taxes Appellate Tribunal & ADR'
-      ]
-    },
-    {
-      id: 'consulting',
-      title: 'Consulting & AI Automation',
-      subtitle: 'Digital Accounting & ERP',
-      path: '/services/consulting',
-      icon: Sparkles,
-      color: 'from-emerald-600 to-teal-700',
-      badge: 'QuickBooks / AI',
-      items: [
-        'QuickBooks & Cloud Accounting Setup',
-        'AI Invoice & Statutory Extraction',
-        'Fixed Asset Register & Valuation',
-        'PF, Gratuity & WPPF Management'
-      ]
-    },
-    {
-      id: 'business-support',
-      title: 'Business Support & Secretarial',
-      subtitle: 'Corporate Legal & FDI',
-      path: '/services/business-support',
-      icon: Building2,
-      color: 'from-purple-600 to-violet-700',
-      badge: 'RJSC / BIDA',
-      items: [
-        'RJSC Company Formation & Secretarial',
-        'BIDA Work Permits & E-Visa Processing',
-        'Trade License, IRC, ERC & Chamber',
-        'Trademark & Copyright Registration'
-      ]
-    }
-  ];
-
-  const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'About Us', path: '/about' },
-    { name: 'Services', path: '/services', isMega: true },
-    { name: 'Portfolio', path: '/portfolio' },
-    { name: 'Our Clients', path: '/clients' },
-    { name: 'Team', path: '/team' },
-    { name: 'Library', path: '/library', badge: 'Act 2023' },
-    { name: 'Career', path: '/career', badge: 'Hiring' },
-    { name: 'Contact Us', path: '/contact' },
-  ];
-
-  // Search items database for instant command search
-  const searchableDirectory = [
-    { title: 'Corporate Tax Return Filing (Section 177)', category: 'Taxation', path: '/services/taxation', keywords: 'income tax act 2023 annual corporate return nbr' },
-    { title: 'Monthly VAT Return (Mushak 9.1)', category: 'Taxation', path: '/services/taxation', keywords: 'vat challan deposition mushak 9.1 monthly 15th' },
-    { title: 'Taxes Appellate Tribunal Representation', category: 'Taxation', path: '/services/taxation', keywords: 'dispute appeal adr high court commissioner' },
-    { title: 'Transfer Pricing Documentation (TP)', category: 'Taxation', path: '/services/taxation', keywords: 'multinational related party fdi transfer pricing' },
-    { title: 'Statutory Financial Audit (IFRS / ISA)', category: 'Audit', path: '/services/audit-assurance', keywords: 'external audit chartered accountancy working papers' },
-    { title: 'NGO Affairs Bureau & Project Audit', category: 'Audit', path: '/services/audit-assurance', keywords: 'ngo ngob foreign donation fdr fd6 fd7' },
-    { title: 'QuickBooks Cloud & ERP Automation', category: 'Consulting', path: '/services/consulting', keywords: 'cloud accounting general ledger erp synchronization' },
-    { title: 'AI & Robotic Accounting Automation', category: 'Consulting', path: '/services/consulting', keywords: 'ai document processing statutory precision bots' },
-    { title: 'RJSC Company Incorporation & Secretarial', category: 'Business Support', path: '/services/business-support', keywords: 'private limited share capital form xii schedule x' },
-    { title: 'BIDA Work Permit & Expatriate Visa', category: 'Business Support', path: '/services/business-support', keywords: 'foreign investor work permit e-visa pi visa security clearance' },
-    { title: 'Corporate Tax Calculator (Income Tax Act 2023)', category: 'Tools', path: '/#tax-calculator', keywords: 'calculator corporate rates 27.5% 25% 20% 12% nbr' },
-    { title: 'Mehedi Hasan, CPA, ITP (Founder & CEO)', category: 'Leadership', path: '/team', keywords: 'managing partner chartered professional accountant tax bar' },
-    { title: 'Client Roster & Mandates (40+ Institutions)', category: 'Clients', path: '/clients', keywords: 'rmg fmcg ngo pharmaceutical bank healthcare' },
-    { title: 'Statutory SRO & Gazettes Tracker', category: 'Library', path: '/library', keywords: 'sro gazette circular statutory regulatory downloads' },
-    { title: 'Career Opportunities & Traineeships', category: 'Career', path: '/career', keywords: 'jobs vacancies article student audit trainee cpa' },
-  ];
-
-  const filteredSearchResults = searchQuery.trim() === ''
-    ? searchableDirectory.slice(0, 6)
-    : searchableDirectory.filter(item => 
-        item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.keywords.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-
-  const handleSelectSearchResult = (path) => {
-    setSearchModalOpen(false);
-    if (path.startsWith('/#')) {
-      navigate('/');
-      setTimeout(() => {
-        const id = path.replace('/#', '');
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-    } else {
-      navigate(path);
     }
   };
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-        {/* Top Executive Utility Bar */}
-        <div className="bg-[#050e1a] text-slate-300 border-b border-slate-800/80">
-          <div className="max-w-screen-2xl mx-auto px-6 lg:px-10 py-2.5 flex flex-wrap justify-between items-center gap-4">
-            
-            {/* Left Info: Phone, Email, Office Status */}
-            <div className="flex items-center gap-5 sm:gap-7 flex-wrap">
-              <a href="tel:+8801767690408" className="flex items-center gap-2 text-slate-200 hover:text-amber-300 transition text-[13px] font-medium">
-                <div className="w-6 h-6 rounded-full bg-amber-500/15 flex items-center justify-center">
-                  <Phone className="w-3.5 h-3.5 text-amber-400" />
-                </div>
-                +880 1767-690408
-              </a>
+      <header
+        ref={headerRef}
+        onMouseLeave={() => setOpenDropdown(null)}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          isSolid
+            ? 'bg-white shadow-[0_1px_16px_rgba(0,0,0,0.08)]'
+            : 'bg-transparent shadow-none'
+        }`}
+      >
+        {/* 1. Top Utility Row (exact rrh.com.bd 30px right-aligned row, visible >=1200px when y=0) */}
+        <div
+          className={`hidden xl:block overflow-hidden transition-all duration-300 ${
+            isScrolled ? 'h-0 opacity-0' : 'h-[30px] opacity-100'
+          }`}
+        >
+          <div className="max-w-[1760px] mx-auto px-10 h-[30px] flex items-center justify-end gap-1">
+            <a
+              href="tel:+8801767690408"
+              className={`group relative px-2.5 py-1 text-[10.5px] font-medium leading-tight tracking-[0.06em] uppercase transition-colors ${
+                isSolid ? 'text-[#1C2B4A]/70 hover:text-[#145072]' : 'text-white/90 hover:text-white'
+              }`}
+            >
+              <span>+880 1767-690408</span>
+              <span
+                className={`absolute bottom-0 left-2.5 right-2.5 h-px origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ${
+                  isSolid ? 'bg-[#145072]' : 'bg-white/50'
+                }`}
+              />
+            </a>
 
-              <a href="mailto:info@tax-assistance.com" className="hidden sm:flex items-center gap-2 text-slate-300 hover:text-amber-300 transition text-[13px]">
-                <div className="w-6 h-6 rounded-full bg-amber-500/15 flex items-center justify-center">
-                  <Mail className="w-3.5 h-3.5 text-amber-400" />
-                </div>
-                info@tax-assistance.com
-              </a>
+            <a
+              href="mailto:info@rha-advisory.com"
+              className={`group relative px-2.5 py-1 text-[10.5px] font-medium leading-tight tracking-[0.06em] uppercase transition-colors ${
+                isSolid ? 'text-[#1C2B4A]/70 hover:text-[#145072]' : 'text-white/90 hover:text-white'
+              }`}
+            >
+              <span>info@rha-advisory.com</span>
+              <span
+                className={`absolute bottom-0 left-2.5 right-2.5 h-px origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ${
+                  isSolid ? 'bg-[#145072]' : 'bg-white/50'
+                }`}
+              />
+            </a>
 
-              {/* Live Office Status Badge */}
-              <div className="hidden md:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-[12px] text-emerald-300 font-medium">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Dhaka HQ — Open 9:30 AM – 6:30 PM BST</span>
-              </div>
-            </div>
-
-            {/* Right Info: Live Ticker & Bar Association Credential */}
-            <div className="flex items-center gap-4">
-              {/* Statutory Notice Ticker */}
-              <div className="hidden lg:flex items-center gap-2 text-[12px] text-slate-400">
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20 text-amber-300 font-bold text-[11px]">
-                  ⚡ NBR Alert
-                </span>
-                <span>Monthly Mushak 9.1 VAT Return due on the 15th</span>
-              </div>
-
-              {/* Verified Bar Standing */}
-              <div className="inline-flex items-center gap-1.5 text-[12px] bg-blue-950/90 px-3 py-1 rounded-lg text-sky-200 border border-blue-500/30 font-semibold">
-                <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-                <span className="hidden sm:inline">Dhaka Taxes Bar Association</span>
-                <span className="sm:hidden">Bar Member</span>
-              </div>
-            </div>
-
+            <a
+              href="https://rha-advisory.com"
+              className={`group relative px-2.5 py-1 text-[10.5px] font-medium leading-tight tracking-[0.06em] uppercase transition-colors ${
+                isSolid ? 'text-[#1C2B4A]/70 hover:text-[#145072]' : 'text-white/90 hover:text-white'
+              }`}
+            >
+              <span>rha-advisory.com</span>
+              <span
+                className={`absolute bottom-0 left-2.5 right-2.5 h-px origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ${
+                  isSolid ? 'bg-[#145072]' : 'bg-white/50'
+                }`}
+              />
+            </a>
           </div>
         </div>
 
-        {/* Main Floating Glassmorphic Header */}
-        <nav 
-          className={`transition-all duration-300 ${
-            isScrolled 
-              ? 'bg-[#0a192c]/97 backdrop-blur-xl shadow-2xl shadow-slate-950/30 py-3.5 border-b border-slate-700/60 text-white' 
-              : 'bg-white/97 backdrop-blur-md py-4 border-b border-slate-200/90 text-slate-900'
+        {/* 2. Main Navigation Row (exact rrh.com.bd 72px + 1px bottom border) */}
+        <div
+          className={`border-b transition-colors duration-300 ${
+            isSolid ? 'border-black/[0.08]' : 'border-white/10'
           }`}
         >
-          <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-5 2xl:px-8 flex justify-between items-center gap-2">
-            
-            {/* Brand Logo & Corporate Monogram */}
-            <Link 
-              to="/" 
-              className="flex items-center gap-3 group shrink-0"
+          <div className="max-w-[1760px] mx-auto px-4 md:px-10 xl:px-16 h-[72px] flex items-center justify-between gap-3">
+            {/* Brand Logo + RHA Advisory & Co. Heading */}
+            <Link
+              to="/"
+              className="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0 max-w-[235px] sm:max-w-[320px] group"
             >
-              <div className="relative w-11 h-11 2xl:w-13 2xl:h-13 rounded-xl overflow-hidden bg-white shadow-xs border border-slate-200 flex items-center justify-center p-1 group-hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/logo.webp" 
-                  alt="Tax Assistance (TA) Logo" 
+              <div className="w-10 h-10 xl:w-[46px] xl:h-[46px] rounded-lg overflow-hidden bg-white p-0.5 shadow-sm shrink-0 border border-black/5">
+                <img
+                  src="/logo.webp"
+                  alt="RHA Advisory & Co. — Tax Assistance"
                   className="w-full h-full object-contain"
                 />
-                <div className="absolute inset-0 bg-amber-400/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none rounded-xl"></div>
               </div>
-
-              <div className="shrink-0">
-                <div className="flex items-center gap-1.5">
-                  <span className={`text-base 2xl:text-lg font-black tracking-tight transition leading-tight whitespace-nowrap ${isScrolled ? 'text-white' : 'text-[#0a192c]'}`}>
-                    Tax Assistance
-                  </span>
-                  <span className="px-1.5 py-0.2 rounded text-[10px] font-black bg-amber-500/20 text-amber-500 border border-amber-500/30 tracking-wider">
-                    TA
-                  </span>
+              <div className="min-w-0">
+                <div
+                  className={`text-[15px] sm:text-[17px] xl:text-[19px] font-semibold tracking-[-0.01em] leading-tight truncate transition-colors duration-300 ${
+                    isSolid ? 'text-[#145072]' : 'text-white'
+                  }`}
+                  style={{ fontFamily: "'Poppins', sans-serif" }}
+                >
+                  RHA Advisory &amp; Co.
                 </div>
-                <p className={`text-[10px] 2xl:text-[11px] font-semibold tracking-wide whitespace-nowrap mt-0.5 ${isScrolled ? 'text-slate-400' : 'text-slate-500'}`}>
-                  RHA Advisory & Co. · Chartered Tax & Advisory
-                </p>
+                <div
+                  className={`text-[10.5px] sm:text-[11px] font-medium leading-tight truncate transition-colors duration-300 ${
+                    isSolid ? 'text-[#1C2B4A]/70' : 'text-white/85'
+                  }`}
+                >
+                  Tax Assistance · Tax &amp; Advisory Services
+                </div>
+                <div
+                  className={`text-[10px] font-medium leading-tight truncate transition-colors duration-300 ${
+                    isSolid ? 'text-[#145072]/75' : 'text-[#3EC3A4]'
+                  }`}
+                >
+                  rha-advisory.com
+                </div>
               </div>
             </Link>
 
-            {/* Desktop Navigation Links */}
-            <div className="hidden xl:flex items-center gap-0.5 2xl:gap-1 shrink-0">
-              {navLinks.map((link) => {
-                if (link.isMega) {
-                  return (
-                    <div 
-                      key={link.path}
-                      className="relative shrink-0"
-                      onMouseEnter={() => setServicesMegaMenuOpen(true)}
-                      onMouseLeave={() => setServicesMegaMenuOpen(false)}
-                      ref={megaMenuRef}
+            {/* Primary Desktop Nav (>=1200px / xl) — Exact 4-link rrh.com.bd rhythm + Contact Us pill CTA on right */}
+            <nav className="hidden xl:flex items-center flex-1 min-w-0 ml-8 2xl:ml-[96px]">
+              {/* Home */}
+              <NavLink
+                to="/"
+                onMouseEnter={() => setOpenDropdown(null)}
+                className={({ isActive }) =>
+                  `group relative py-5 px-3 2xl:px-4 text-[15px] tracking-[0.025em] whitespace-nowrap transition-colors duration-200 ${
+                    isActive ? 'font-semibold' : 'font-medium hover:font-semibold'
+                  } ${
+                    isSolid
+                      ? isActive
+                        ? 'text-[#145072]'
+                        : 'text-[#1C2B4A]/70 hover:text-[#145072]'
+                      : isActive
+                        ? 'text-white'
+                        : 'text-white/90 hover:text-white'
+                  }`
+                }
+              >
+                <span>Home</span>
+                <span
+                  className={`absolute bottom-4 left-3 right-3 2xl:left-4 2xl:right-4 h-px origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ${
+                    isSolid ? 'bg-[#145072]' : 'bg-white/50'
+                  }`}
+                />
+              </NavLink>
+
+              {/* Services (Mega-Menu Trigger) */}
+              <div
+                className="relative"
+                onMouseEnter={() => setOpenDropdown('services')}
+              >
+                <button
+                  type="button"
+                  onClick={() => navigate('/services')}
+                  className={`group relative flex items-center gap-1 py-5 px-3 2xl:px-4 text-[15px] tracking-[0.025em] whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                    openDropdown === 'services' || location.pathname.startsWith('/services')
+                      ? 'font-semibold'
+                      : 'font-medium hover:font-semibold'
+                  } ${
+                    isSolid
+                      ? openDropdown === 'services' || location.pathname.startsWith('/services')
+                        ? 'text-[#145072]'
+                        : 'text-[#1C2B4A]/70 hover:text-[#145072]'
+                      : 'text-white/90 hover:text-white'
+                  }`}
+                >
+                  <span>Services</span>
+                  <ChevronDown
+                    className={`w-[18px] h-[18px] stroke-[2] transition-transform duration-200 ${
+                      openDropdown === 'services' ? 'rotate-180' : ''
+                    }`}
+                  />
+                  <span
+                    className={`absolute bottom-4 left-3 right-3 2xl:left-4 2xl:right-4 h-px origin-left transition-transform duration-300 ${
+                      openDropdown === 'services' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                    } ${isSolid ? 'bg-[#145072]' : 'bg-white/50'}`}
+                  />
+                </button>
+              </div>
+
+              {/* About Us (Standard Dropdown Trigger) */}
+              <div
+                className="relative"
+                onMouseEnter={() => setOpenDropdown('about')}
+              >
+                <button
+                  type="button"
+                  onClick={() => navigate('/about')}
+                  className={`group relative flex items-center gap-1 py-5 px-3 2xl:px-4 text-[15px] tracking-[0.025em] whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                    openDropdown === 'about' || location.pathname === '/about'
+                      ? 'font-semibold'
+                      : 'font-medium hover:font-semibold'
+                  } ${
+                    isSolid
+                      ? openDropdown === 'about' || location.pathname === '/about'
+                        ? 'text-[#145072]'
+                        : 'text-[#1C2B4A]/70 hover:text-[#145072]'
+                      : 'text-white/90 hover:text-white'
+                  }`}
+                >
+                  <span>About Us</span>
+                  <ChevronDown
+                    className={`w-[18px] h-[18px] stroke-[2] transition-transform duration-200 ${
+                      openDropdown === 'about' ? 'rotate-180' : ''
+                    }`}
+                  />
+                  <span
+                    className={`absolute bottom-4 left-3 right-3 2xl:left-4 2xl:right-4 h-px origin-left transition-transform duration-300 ${
+                      openDropdown === 'about' ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                    } ${isSolid ? 'bg-[#145072]' : 'bg-white/50'}`}
+                  />
+                </button>
+
+                {/* Standard Dropdown Panel (exact rrh.com.bd 240px rounded-xl panel) */}
+                {openDropdown === 'about' && (
+                  <div className="absolute top-full left-0 pt-2 z-50">
+                    <div className="min-w-[240px] bg-white rounded-xl border border-black/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.12)] py-2">
+                      <div className="px-2 flex flex-col gap-1">
+                        {ABOUT_DROPDOWN_LINKS.map((item) => (
+                          <Link
+                            key={item.path}
+                            to={item.path}
+                            onClick={() => setOpenDropdown(null)}
+                            className="rounded-lg p-3 text-[16px] leading-[24px] font-medium text-[#1C2B4A] hover:bg-[#EBF8FF] hover:text-[#145072] transition-colors"
+                            style={{ fontFamily: "'Poppins', sans-serif" }}
+                          >
+                            {item.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Our Team */}
+              <NavLink
+                to="/team"
+                onMouseEnter={() => setOpenDropdown(null)}
+                className={({ isActive }) =>
+                  `group relative py-5 px-3 2xl:px-4 text-[15px] tracking-[0.025em] whitespace-nowrap transition-colors duration-200 ${
+                    isActive ? 'font-semibold' : 'font-medium hover:font-semibold'
+                  } ${
+                    isSolid
+                      ? isActive
+                        ? 'text-[#145072]'
+                        : 'text-[#1C2B4A]/70 hover:text-[#145072]'
+                      : isActive
+                        ? 'text-white'
+                        : 'text-white/90 hover:text-white'
+                  }`
+                }
+              >
+                <span>Our Team</span>
+                <span
+                  className={`absolute bottom-4 left-3 right-3 2xl:left-4 2xl:right-4 h-px origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ${
+                    isSolid ? 'bg-[#145072]' : 'bg-white/50'
+                  }`}
+                />
+              </NavLink>
+            </nav>
+
+            {/* Right Control Cluster (Search Pill + Contact Us Pill on Desktop; Search + Hamburger < 1200px) */}
+            <div className="flex items-center gap-1.5 xl:gap-4 shrink-0">
+              {/* Desktop Inline Expandable Search Pill (exact rrh.com.bd spec) */}
+              <div className="hidden xl:block relative">
+                {!searchExpanded ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchExpanded(true);
+                      setOpenDropdown(null);
+                      setTimeout(() => searchInputRef.current?.focus(), 60);
+                    }}
+                    aria-label="Search site"
+                    className={`w-[190px] 2xl:w-[200px] h-[43px] rounded-full px-3.5 py-2.5 flex items-center gap-2.5 text-[14px] transition-all duration-300 cursor-pointer ${
+                      isSolid
+                        ? 'bg-transparent border border-black/[0.08] text-black/40 hover:border-[#145072]/40'
+                        : 'bg-white/[0.07] border border-white/15 backdrop-blur-[8px] text-white/60 hover:bg-white/[0.12]'
+                    }`}
+                  >
+                    <Search
+                      className={`w-5 h-5 stroke-[1.5] shrink-0 ${
+                        isSolid ? 'text-black/40' : 'text-white/80'
+                      }`}
+                    />
+                    <span className="truncate">Search</span>
+                  </button>
+                ) : (
+                  <form
+                    onSubmit={handleSearchSubmit}
+                    className="w-[320px] 2xl:w-[340px] h-[43px] rounded-full px-3.5 bg-[#145072]/[0.05] border-[1.5px] border-[#145072] flex items-center gap-2.5"
+                  >
+                    <Search className="w-4 h-4 text-[#145072] shrink-0" />
+                    <input
+                      ref={searchInputRef}
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search services, U.S./UK tax..."
+                      className="flex-1 min-w-0 bg-transparent text-[14px] text-[#1C2B4A] placeholder:text-[#1C2B4A]/50 focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearchExpanded(false);
+                        setSearchQuery('');
+                      }}
+                      aria-label="Close search"
+                      className="text-[#145072] hover:opacity-70 cursor-pointer"
                     >
-                      <NavLink
-                        to={link.path}
-                        className={({ isActive }) =>
-                          `whitespace-nowrap flex items-center gap-1 px-2.5 py-2 2xl:px-3.5 2xl:py-2.5 text-[12.5px] 2xl:text-[13px] font-bold rounded-xl transition-all shrink-0 ${
-                            isActive || location.pathname.startsWith('/services')
-                              ? isScrolled 
-                                ? 'bg-blue-600/30 text-sky-300 border border-blue-500/30' 
-                                : 'bg-blue-50 text-blue-900 border border-blue-200/60'
-                              : isScrolled
-                                ? 'text-slate-200 hover:text-white hover:bg-slate-800/60'
-                                : 'text-slate-600 hover:text-blue-900 hover:bg-slate-100/80'
-                          }`
-                        }
-                      >
-                        <span className="whitespace-nowrap">{link.name}</span>
-                        <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 shrink-0 ${servicesMegaMenuOpen ? 'rotate-180 text-amber-400' : 'text-slate-400'}`} />
-                      </NavLink>
+                      <X className="w-4 h-4" />
+                    </button>
 
-                      {/* Elite 4-Column Mega Menu */}
-                      {servicesMegaMenuOpen && (
-                        <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-[840px] z-50 animate-in fade-in zoom-in-95 duration-150">
-                          <div className="bg-[#0b1b30] border border-slate-700/80 rounded-2xl shadow-2xl p-6 text-white overflow-hidden relative">
-                            {/* Subtle Ambient Background Light */}
-                            <div className="absolute -top-24 -right-24 w-60 h-60 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
-                            <div className="absolute -bottom-24 -left-24 w-60 h-60 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-                            {/* Header Row of Mega-Menu */}
-                            <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
-                              <div>
-                                <span className="text-[10px] font-bold uppercase tracking-widest text-amber-400">
-                                  Our Practice Pillars
-                                </span>
-                                <h4 className="text-sm font-bold text-white">
-                                  Integrated Chartered Advisory & Statutory Solutions
-                                </h4>
+                    {/* Instant Search Results Dropdown */}
+                    <div className="absolute top-full right-0 mt-2 w-[360px] bg-white rounded-xl border border-black/[0.08] shadow-[0_12px_28px_rgba(16,24,40,0.14)] overflow-hidden z-50">
+                      <div className="max-h-72 overflow-y-auto py-2">
+                        {searchResults.map((res, idx) => (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={() => {
+                              navigate(res.path);
+                              setSearchExpanded(false);
+                              setSearchQuery('');
+                            }}
+                            className="w-full text-left px-4 py-2.5 hover:bg-[#EBF8FF] flex items-center justify-between gap-3 transition-colors cursor-pointer"
+                          >
+                            <div className="min-w-0">
+                              <div className="text-[14px] font-semibold text-[#1C2B4A] truncate">
+                                {res.title}
                               </div>
-                              <Link
-                                to="/services"
-                                onClick={() => setServicesMegaMenuOpen(false)}
-                                className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 hover:text-white px-3 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 transition"
-                              >
-                                <span>View Full Directory</span>
-                                <ArrowRight className="w-3.5 h-3.5 text-amber-400" />
-                              </Link>
-                            </div>
-
-                            {/* 4 Pillar Grid */}
-                            <div className="grid grid-cols-2 gap-4">
-                              {practicePillars.map((pillar) => {
-                                const IconComponent = pillar.icon;
-                                return (
-                                  <Link
-                                    key={pillar.id}
-                                    to={pillar.path}
-                                    onClick={() => setServicesMegaMenuOpen(false)}
-                                    className="group/card p-4 rounded-xl bg-slate-900/60 hover:bg-slate-850 border border-slate-800/90 hover:border-blue-500/50 transition-all duration-200 flex flex-col justify-between"
-                                  >
-                                    <div>
-                                      <div className="flex items-center justify-between mb-2">
-                                        <div className="flex items-center gap-2">
-                                          <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${pillar.color} flex items-center justify-center text-white shadow-sm`}>
-                                            <IconComponent className="w-4 h-4" />
-                                          </div>
-                                          <div>
-                                            <h5 className="text-xs font-bold text-white group-hover/card:text-amber-300 transition">
-                                              {pillar.title}
-                                            </h5>
-                                            <p className="text-[10px] text-slate-400">
-                                              {pillar.subtitle}
-                                            </p>
-                                          </div>
-                                        </div>
-                                        <span className="text-[9px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 font-mono">
-                                          {pillar.badge}
-                                        </span>
-                                      </div>
-
-                                      <ul className="space-y-1 mt-2">
-                                        {pillar.items.map((item, idx) => (
-                                          <li key={idx} className="text-[11px] text-slate-300 flex items-center gap-1.5">
-                                            <span className="w-1 h-1 rounded-full bg-blue-400"></span>
-                                            <span className="line-clamp-1">{item}</span>
-                                          </li>
-                                        ))}
-                                      </ul>
-                                    </div>
-
-                                    <div className="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-sky-400 group-hover/card:text-white font-medium">
-                                      <span>Explore Pillar Scope</span>
-                                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5" />
-                                    </div>
-                                  </Link>
-                                );
-                              })}
-                            </div>
-
-                            {/* Bottom Interactive Mega-Menu Banner */}
-                            <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs bg-slate-900/40 -mx-6 -mb-6 px-6 py-3">
-                              <div className="flex items-center gap-2 text-slate-300">
-                                <Sparkles className="w-4 h-4 text-amber-400" />
-                                <span className="font-medium text-slate-200">
-                                  Not sure which framework fits your business?
-                                </span>
+                              <div className="text-[11px] font-medium text-[#145072]">
+                                {res.category}
                               </div>
-                              <Link
-                                to="/services#solution-finder"
-                                onClick={() => setServicesMegaMenuOpen(false)}
-                                className="font-bold text-amber-300 hover:text-amber-200 flex items-center gap-1 hover:underline"
-                              >
-                                <span>Launch 3-Step Solution Matcher</span>
-                                <ArrowRight className="w-3.5 h-3.5" />
-                              </Link>
                             </div>
-
+                            <ArrowRight className="w-4 h-4 text-[#145072]/60 shrink-0" />
+                          </button>
+                        ))}
+                        {searchResults.length === 0 && (
+                          <div className="px-4 py-6 text-center text-[13px] text-slate-500">
+                            No matching services found.
                           </div>
+                        )}
+                      </div>
+                    </div>
+                  </form>
+                )}
+              </div>
+
+              {/* Desktop Contact Us CTA Pill (exact rrh.com.bd spec) */}
+              <Link
+                to="/contact"
+                className={`hidden xl:inline-flex items-center justify-center gap-2 min-w-[140px] h-[45px] rounded-full py-3 px-4 2xl:px-5 text-[14px] font-semibold tracking-[0.12em] whitespace-nowrap transition-all duration-300 ${
+                  isSolid
+                    ? 'bg-[#145072] hover:bg-[#0E3C56] text-white'
+                    : 'bg-white hover:bg-[#EBF8FF] text-[#145072]'
+                }`}
+              >
+                <Mail className="w-[18px] h-[18px] stroke-[2] shrink-0" />
+                <span>Contact Us</span>
+              </Link>
+
+              {/* Mobile / Tablet (<1200px) Search Icon Button */}
+              <button
+                type="button"
+                onClick={() => {
+                  setDrawerOpen(true);
+                  setDrawerPanel('root');
+                  setTimeout(() => drawerSearchRef.current?.focus(), 120);
+                }}
+                aria-label="Search site"
+                className={`xl:hidden w-10 h-10 flex items-center justify-center rounded-full transition-colors cursor-pointer ${
+                  isSolid ? 'text-[#145072]' : 'text-white'
+                }`}
+              >
+                <Search className="w-[22px] h-[22px] stroke-[1.75]" />
+              </button>
+
+              {/* Mobile / Tablet (<1200px) Hamburger Menu Button */}
+              <button
+                type="button"
+                onClick={() => {
+                  setDrawerOpen(true);
+                  setDrawerPanel('root');
+                }}
+                aria-label="Toggle Menu"
+                className={`xl:hidden w-10 h-10 flex items-center justify-center rounded-full transition-colors cursor-pointer ${
+                  isSolid ? 'text-[#145072]' : 'text-white'
+                }`}
+              >
+                <Menu className="w-6 h-6 stroke-[1.75]" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* 3. Exact rrh.com.bd 3-Column Services Mega Menu (1280px × 440px centered) */}
+        {openDropdown === 'services' && (
+          <div className="hidden xl:flex justify-center absolute top-full left-0 right-0 z-50 pt-1 px-4">
+            <div className="w-full max-w-[1280px] h-[440px] bg-white rounded-[10px] shadow-[0_12px_16px_-4px_rgba(16,24,40,0.08),0_4px_6px_-2px_rgba(16,24,40,0.03)] flex overflow-hidden">
+              {/* Left Column: Category Switcher (w-[265px], bg-[#EBF8FF]) */}
+              <div className="w-[265px] h-full bg-[#EBF8FF] rounded-l-[10px] pt-8 px-5 pb-5 shrink-0 flex flex-col">
+                <div
+                  className="text-[14px] leading-[20px] font-normal uppercase tracking-wider text-black mb-4 px-3"
+                  style={{ fontFamily: "'Poppins', sans-serif" }}
+                >
+                  Services
+                </div>
+                <div className="flex flex-col gap-1">
+                  {SERVICE_CATEGORIES.map((cat, idx) => {
+                    const isActive = idx === activeMegaCatIdx;
+                    return (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        onMouseEnter={() => setActiveMegaCatIdx(idx)}
+                        onClick={() => {
+                          navigate(cat.path);
+                          setOpenDropdown(null);
+                        }}
+                        className={`relative w-[225px] text-left p-3 rounded-[8px] text-[16px] leading-[24px] transition-colors cursor-pointer ${
+                          isActive
+                            ? 'bg-[#BDE8FF] font-semibold text-[#145072]'
+                            : 'bg-transparent font-medium text-[#1C2B4A] hover:bg-[#BDE8FF]/50'
+                        }`}
+                        style={{ fontFamily: "'Poppins', sans-serif" }}
+                      >
+                        {isActive && (
+                          <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r bg-[#145072]" />
+                        )}
+                        {cat.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <Link
+                  to="/services"
+                  onClick={() => setOpenDropdown(null)}
+                  className="mt-auto px-3 py-2 text-[14px] font-semibold text-[#145072] hover:underline flex items-center gap-1.5"
+                >
+                  <span>View All Services</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+
+              {/* Middle Column: 2-Column Sub-link Grid */}
+              <div className="flex-1 py-8 px-6 min-w-0 flex flex-col">
+                <div
+                  className="text-[14px] leading-[20px] font-normal uppercase tracking-wider text-black/60 mb-5 px-3"
+                  style={{ fontFamily: "'Poppins', sans-serif" }}
+                >
+                  {activeCategory.heading}
+                </div>
+
+                <div className="grid grid-cols-2 gap-x-6 gap-y-2">
+                  {activeCategory.items.map((item, iIdx) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={iIdx}
+                        to={item.path}
+                        onClick={() => setOpenDropdown(null)}
+                        className="group flex items-center gap-3 px-3 py-2 rounded-[8px] hover:bg-[#EBF8FF] transition-colors"
+                      >
+                        <div className="w-9 h-9 rounded-full bg-[#145072]/10 flex items-center justify-center shrink-0">
+                          <Icon className="w-5 h-5 text-[#145072] stroke-[1.75]" />
+                        </div>
+                        <span className="text-[14px] leading-[20px] font-semibold text-black group-hover:text-[#145072] line-clamp-2">
+                          {item.label}
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Right Column: Featured Photo Card (w-[318px] inside p-5 pl-0) */}
+              <div className="py-5 pr-5 shrink-0">
+                <Link
+                  to={activeCategory.path}
+                  onClick={() => setOpenDropdown(null)}
+                  className="block w-[318px] h-[400px] bg-[#EBF8FF] rounded-[9px] p-5 group"
+                >
+                  <div className="relative w-full h-[360px] rounded-[6px] overflow-hidden bg-slate-900">
+                    <img
+                      src={activeCategory.featuredImage}
+                      alt={activeCategory.label}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#145072] via-[#145072]/40 to-transparent" />
+                    <span className="absolute top-3 right-3 w-[14px] h-[5px] rounded-full bg-white" />
+                    <p
+                      className="absolute inset-x-4 bottom-4 text-[16px] leading-[24px] font-semibold text-white"
+                      style={{ fontFamily: "'Inter', sans-serif" }}
+                    >
+                      {activeCategory.featuredCaption}
+                    </p>
+                  </div>
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* 4. Exact rrh.com.bd Full-Screen Mobile / <1200px Drill-Down Drawer */}
+      {drawerOpen && (
+        <div className="fixed inset-0 z-[60] bg-white flex flex-col xl:hidden overflow-y-auto">
+          {/* Top Bar */}
+          <div className="h-[72px] px-4 border-b border-black/[0.08] flex items-center justify-between shrink-0">
+            <Link
+              to="/"
+              onClick={() => setDrawerOpen(false)}
+              className="flex items-center gap-2.5 min-w-0"
+            >
+              <img
+                src="/logo.webp"
+                alt="RHA Advisory & Co."
+                className="w-10 h-10 object-contain rounded-md"
+              />
+              <div className="min-w-0">
+                <div className="text-[15px] font-bold text-[#145072] leading-tight truncate">
+                  RHA Advisory &amp; Co.
+                </div>
+                <div className="text-[10.5px] text-[#1C2B4A]/70 truncate">
+                  Tax Assistance · rha-advisory.com
+                </div>
+              </div>
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(false)}
+              aria-label="Close menu"
+              className="w-10 h-10 rounded-full border border-black/10 flex items-center justify-center text-[#145072] cursor-pointer shrink-0"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Drawer Body: ROOT */}
+          {drawerPanel === 'root' && (
+            <div className="flex-1 flex flex-col">
+              {/* Search Bar */}
+              <div className="px-4 pt-4 pb-2">
+                <form
+                  onSubmit={handleSearchSubmit}
+                  className="w-full rounded-full bg-[#F3F4F6] px-4 py-3 flex items-center gap-2.5"
+                >
+                  <Search className="w-5 h-5 text-black/40 shrink-0" />
+                  <input
+                    ref={drawerSearchRef}
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search"
+                    className="w-full bg-transparent text-[14px] text-[#1C2B4A] focus:outline-none"
+                  />
+                </form>
+
+                {searchQuery.trim() && (
+                  <div className="mt-2 border border-black/10 rounded-xl overflow-hidden divide-y divide-black/5">
+                    {searchResults.slice(0, 5).map((res, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => {
+                          navigate(res.path);
+                          setDrawerOpen(false);
+                          setSearchQuery('');
+                        }}
+                        className="w-full text-left px-4 py-3 text-[14px] font-medium text-[#145072] hover:bg-[#EBF8FF]"
+                      >
+                        {res.title}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Primary Nav */}
+              <div className="px-4 pt-2">
+                <Link
+                  to="/"
+                  onClick={() => setDrawerOpen(false)}
+                  className="flex items-center justify-between py-4 border-b border-black/10 text-[16px] font-semibold text-[#145072]"
+                >
+                  <span>Home</span>
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={() => setDrawerPanel('services')}
+                  className="w-full flex items-center justify-between py-4 border-b border-black/10 text-[16px] font-semibold text-[#145072] cursor-pointer"
+                >
+                  <span>Services</span>
+                  <ChevronRight className="w-[18px] h-[18px] text-[#145072]" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setDrawerPanel('about')}
+                  className="w-full flex items-center justify-between py-4 border-b border-black/10 text-[16px] font-semibold text-[#145072] cursor-pointer"
+                >
+                  <span>About Us</span>
+                  <ChevronRight className="w-[18px] h-[18px] text-[#145072]" />
+                </button>
+
+                <Link
+                  to="/team"
+                  onClick={() => setDrawerOpen(false)}
+                  className="flex items-center justify-between py-4 border-b border-black/10 text-[16px] font-semibold text-[#145072]"
+                >
+                  <span>Our Team</span>
+                </Link>
+              </div>
+
+              {/* Secondary Utility Links */}
+              <div className="px-4 pt-4 pb-2 flex flex-col">
+                <a
+                  href="tel:+8801767690408"
+                  className="py-3 text-[15px] font-medium text-[#145072] flex items-center gap-2"
+                >
+                  <Phone className="w-4 h-4" />
+                  <span>+880 1767-690408</span>
+                </a>
+                <a
+                  href="mailto:info@rha-advisory.com"
+                  className="py-3 text-[15px] font-medium text-[#145072] flex items-center gap-2"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>info@rha-advisory.com</span>
+                </a>
+              </div>
+
+              {/* Bottom Pinned CTA */}
+              <div className="mt-auto px-4 pb-6 pt-4">
+                <Link
+                  to="/contact"
+                  onClick={() => setDrawerOpen(false)}
+                  className="w-full py-3.5 rounded-full bg-[#145072] text-white font-semibold text-[14px] tracking-widest flex items-center justify-center gap-2"
+                >
+                  <Mail className="w-5 h-5" />
+                  <span>Contact Us</span>
+                </Link>
+              </div>
+            </div>
+          )}
+
+          {/* Drawer Body: SERVICES Drill-Down Panel */}
+          {drawerPanel === 'services' && (
+            <div className="flex-1 flex flex-col">
+              <div className="px-4 pt-5 pb-3">
+                <button
+                  type="button"
+                  onClick={() => setDrawerPanel('root')}
+                  className="inline-flex items-center gap-1 text-[12px] font-medium uppercase tracking-[0.08em] text-[#145072] mb-3 cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                  <span>Back to menu</span>
+                </button>
+                <h2 className="text-[28px] font-bold leading-[1.2] text-[#145072]">
+                  Services
+                </h2>
+              </div>
+
+              <div className="px-4 flex-1">
+                {SERVICE_CATEGORIES.map((cat, idx) => {
+                  const isOpen = expandedDrawerCat === idx;
+                  return (
+                    <div key={cat.id} className="border-b border-black/10">
+                      <div className="flex items-center justify-between">
+                        <Link
+                          to={cat.path}
+                          onClick={() => setDrawerOpen(false)}
+                          className="py-4 text-[16px] font-semibold text-[#145072] flex-1"
+                        >
+                          {cat.label}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setExpandedDrawerCat(isOpen ? -1 : idx)}
+                          className="w-10 h-10 flex items-center justify-center text-[#145072] cursor-pointer"
+                          aria-label={`Toggle ${cat.label}`}
+                        >
+                          <ChevronDown
+                            className={`w-5 h-5 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                          />
+                        </button>
+                      </div>
+
+                      {isOpen && (
+                        <div className="pb-4 space-y-2">
+                          {cat.items.map((item, iIdx) => {
+                            const Icon = item.icon;
+                            return (
+                              <Link
+                                key={iIdx}
+                                to={item.path}
+                                onClick={() => setDrawerOpen(false)}
+                                className="flex items-center gap-3 py-1.5"
+                              >
+                                <div className="w-9 h-9 rounded-full bg-[#145072]/10 flex items-center justify-center shrink-0">
+                                  <Icon className="w-4 h-4 text-[#145072]" />
+                                </div>
+                                <span className="text-[14px] font-medium text-[#145072]">
+                                  {item.label}
+                                </span>
+                              </Link>
+                            );
+                          })}
                         </div>
                       )}
                     </div>
                   );
-                }
-
-                return (
-                  <NavLink
-                    key={link.path}
-                    to={link.path}
-                    className={({ isActive }) =>
-                      `whitespace-nowrap px-2.5 py-2 2xl:px-3.5 2xl:py-2.5 text-[12.5px] 2xl:text-[13px] font-bold rounded-xl transition-all flex items-center gap-1.5 shrink-0 ${
-                        isActive
-                          ? isScrolled 
-                            ? 'bg-blue-600/30 text-sky-300 border border-blue-500/30' 
-                            : 'bg-blue-50 text-blue-900 border border-blue-200/60'
-                          : isScrolled
-                            ? 'text-slate-200 hover:text-white hover:bg-slate-800/60'
-                            : 'text-slate-600 hover:text-blue-900 hover:bg-slate-100/80'
-                      }`
-                    }
-                  >
-                    <span className="whitespace-nowrap">{link.name}</span>
-                    {link.badge && (
-                      <span className="whitespace-nowrap text-[9.5px] font-black px-1.5 py-0.5 rounded-full bg-amber-400/25 text-amber-500 border border-amber-400/40 leading-none">
-                        {link.badge}
-                      </span>
-                    )}
-                  </NavLink>
-                );
-              })}
-            </div>
-
-            {/* Right Interactive Controls: Search + WhatsApp + Consultation CTA */}
-            <div className="hidden xl:flex items-center gap-2 2xl:gap-3 shrink-0">
-              
-              {/* Quick Search Trigger */}
-              <button
-                onClick={() => setSearchModalOpen(true)}
-                className={`flex items-center gap-1.5 px-2.5 py-2 rounded-xl transition border text-[12px] font-medium shrink-0 ${
-                  isScrolled 
-                    ? 'bg-slate-800/80 text-slate-300 border-slate-700 hover:text-white hover:bg-slate-700' 
-                    : 'bg-slate-100 text-slate-600 border-slate-200/80 hover:text-slate-900 hover:bg-slate-200/70'
-                }`}
-                title="Search services, acts, team (Ctrl + K)"
-              >
-                <Search className="w-3.5 h-3.5 text-amber-400" />
-                <span className="font-mono text-[10.5px] px-1 py-0.5 rounded bg-slate-200/60 text-slate-500 border border-slate-300/50">
-                  ⌘K
-                </span>
-              </button>
-
-              {/* WhatsApp Live Desk */}
-              <a
-                href="https://wa.me/8801767690408?text=Hello%20Tax%20Assistance,%20I%20would%20like%20to%20inquire%20about%20your%20services."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2 text-[12px] 2xl:text-[13px] font-bold text-emerald-300 bg-emerald-950/70 hover:bg-emerald-900 border border-emerald-500/40 rounded-xl transition shrink-0"
-              >
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-                </span>
-                <MessageSquare className="w-3.5 h-3.5 text-emerald-400" />
-                <span>WhatsApp</span>
-              </a>
-
-              {/* Consultation CTA */}
-              <Link
-                to="/contact"
-                className="whitespace-nowrap group inline-flex items-center gap-1.5 px-3.5 py-2 2xl:px-4 text-[12px] 2xl:text-[13px] font-bold text-white bg-gradient-to-r from-blue-700 to-[#0e2840] hover:from-blue-600 hover:to-blue-900 rounded-xl shadow-md shadow-blue-900/30 transition-all transform hover:-translate-y-0.5 border border-blue-400/30 shrink-0"
-              >
-                <span>Consultation</span>
-                <ArrowRight className="w-3.5 h-3.5 text-amber-400 group-hover:translate-x-0.5 transition-transform" />
-              </Link>
-            </div>
-
-            {/* Mobile / Tablet Controls */}
-            <div className="flex xl:hidden items-center gap-2">
-              <button
-                onClick={() => setSearchModalOpen(true)}
-                className={`p-2.5 rounded-xl border ${isScrolled ? 'bg-slate-800 border-slate-700 text-slate-200' : 'bg-slate-100 border-slate-200 text-slate-700'}`}
-              >
-                <Search className="w-5 h-5 text-amber-400" />
-              </button>
-              <a
-                href="https://wa.me/8801767690408"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-xl text-emerald-700 bg-emerald-50 border border-emerald-200"
-              >
-                <MessageSquare className="w-5 h-5" />
-              </a>
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className={`p-2.5 rounded-xl transition border ${isScrolled ? 'text-white hover:bg-slate-800 border-slate-700' : 'text-slate-700 hover:bg-slate-100 border-slate-200'}`}
-              >
-                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-              </button>
-            </div>
-
-          </div>
-
-          {/* Mobile Drawer */}
-          {mobileMenuOpen && (
-            <div className="xl:hidden bg-[#071322] border-b border-slate-800 px-4 pt-4 pb-8 max-h-[85vh] overflow-y-auto text-white shadow-2xl">
-              
-              {/* Mobile Quick Search Input */}
-              <div 
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setSearchModalOpen(true);
-                }}
-                className="mb-4 p-3 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-between text-slate-400 text-xs cursor-pointer"
-              >
-                <span className="flex items-center gap-2">
-                  <Search className="w-4 h-4 text-amber-400" />
-                  <span>Search services, acts, or resources...</span>
-                </span>
-                <span className="font-mono text-[10px] bg-slate-800 px-1.5 py-0.5 rounded text-slate-300">
-                  Ctrl+K
-                </span>
-              </div>
-
-              {/* Navigation Links List */}
-              <div className="space-y-1.5">
-                {navLinks.map((link) => {
-                  if (link.isMega) {
-                    return (
-                      <div key={link.path} className="border-b border-slate-800/80 pb-2">
-                        <button
-                          onClick={() => setMobileServicesExpanded(!mobileServicesExpanded)}
-                          className="w-full flex items-center justify-between px-3 py-2.5 text-sm font-bold text-left rounded-xl hover:bg-slate-850"
-                        >
-                          <span className="text-white">{link.name}</span>
-                          <ChevronDown className={`w-4 h-4 text-amber-400 transition-transform ${mobileServicesExpanded ? 'rotate-180' : ''}`} />
-                        </button>
-
-                        {mobileServicesExpanded && (
-                          <div className="pl-3 pr-1 py-2 space-y-2 bg-slate-900/80 rounded-xl border border-slate-800 mt-1">
-                            <Link
-                              to="/services"
-                              onClick={() => setMobileMenuOpen(false)}
-                              className="block p-2 text-xs font-bold text-sky-400 hover:text-white"
-                            >
-                              • Full Practice Directory Overview
-                            </Link>
-
-                            {practicePillars.map((pillar) => (
-                              <Link
-                                key={pillar.id}
-                                to={pillar.path}
-                                onClick={() => setMobileMenuOpen(false)}
-                                className="block p-2 text-xs font-medium text-slate-300 hover:text-amber-300 hover:bg-slate-800 rounded-lg"
-                              >
-                                <div className="font-bold text-white">{pillar.title}</div>
-                                <div className="text-[10px] text-slate-400">{pillar.subtitle}</div>
-                              </Link>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  }
-
-                  return (
-                    <NavLink
-                      key={link.path}
-                      to={link.path}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={({ isActive }) =>
-                        `flex items-center justify-between px-3 py-2.5 text-sm font-bold rounded-xl transition ${
-                          isActive 
-                            ? 'text-sky-300 bg-blue-900/40 border border-blue-500/30' 
-                            : 'text-slate-200 hover:bg-slate-850'
-                        }`
-                      }
-                    >
-                      <span>{link.name}</span>
-                      {link.badge && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30">
-                          {link.badge}
-                        </span>
-                      )}
-                    </NavLink>
-                  );
                 })}
               </div>
 
-              {/* Mobile CTA Buttons */}
-              <div className="mt-6 pt-4 border-t border-slate-800 space-y-2.5">
+              {/* Bottom Featured Card (exact rrh.com.bd spec) */}
+              <div className="mt-auto bg-[#EBF8FF] px-4 py-6 space-y-3">
+                <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-900">
+                  <img
+                    src={SERVICE_CATEGORIES[0].featuredImage}
+                    alt="RHA Advisory & Co."
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-[#145072]/92 px-4 py-2.5 text-[14px] font-semibold text-white">
+                    {SERVICE_CATEGORIES[0].featuredCaption}
+                  </div>
+                </div>
                 <Link
                   to="/contact"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-3 px-4 text-center font-bold text-xs text-white bg-blue-600 hover:bg-blue-500 rounded-xl shadow-lg block"
+                  onClick={() => setDrawerOpen(false)}
+                  className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#145072]"
                 >
-                  Request Corporate Consultation
+                  <span>Contact Us</span>
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
-
-                <div className="flex items-center justify-between text-xs text-slate-400 pt-2 px-1">
-                  <span>Hotline: +880 1767-690408</span>
-                  <span className="text-amber-400 font-semibold">Dhaka Taxes Bar</span>
-                </div>
               </div>
-
             </div>
           )}
-        </nav>
-      </header>
 
-      {/* Global Interactive Command & Search Palette Modal (Ctrl + K) */}
-      {searchModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div 
-            className="w-full max-w-2xl bg-[#0b1b30] border border-slate-700 rounded-2xl shadow-2xl overflow-hidden text-white animate-in zoom-in-95 duration-150"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Search Input Bar */}
-            <div className="relative border-b border-slate-700/80 p-4 flex items-center gap-3">
-              <Search className="w-5 h-5 text-amber-400 flex-shrink-0" />
-              <input
-                ref={searchInputRef}
-                type="text"
-                placeholder="Type to search services, Income Tax Act 2023, VAT, Team, or Tools..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none"
-              />
-              <button
-                onClick={() => setSearchModalOpen(false)}
-                className="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Search Results List */}
-            <div className="p-3 max-h-96 overflow-y-auto space-y-1">
-              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
-                <span>Directory Matches</span>
-                <span>{filteredSearchResults.length} found</span>
+          {/* Drawer Body: ABOUT US Drill-Down Panel */}
+          {drawerPanel === 'about' && (
+            <div className="flex-1 flex flex-col">
+              <div className="px-4 pt-5 pb-3">
+                <button
+                  type="button"
+                  onClick={() => setDrawerPanel('root')}
+                  className="inline-flex items-center gap-1 text-[12px] font-medium uppercase tracking-[0.08em] text-[#145072] mb-3 cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                  <span>Back to menu</span>
+                </button>
+                <h2 className="text-[28px] font-bold leading-[1.2] text-[#145072]">
+                  About Us
+                </h2>
               </div>
 
-              {filteredSearchResults.length > 0 ? (
-                filteredSearchResults.map((item, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => handleSelectSearchResult(item.path)}
-                    className="w-full text-left p-3 rounded-xl hover:bg-slate-800/80 transition flex items-center justify-between group"
+              <div className="px-4">
+                {ABOUT_DROPDOWN_LINKS.map((item) => (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    onClick={() => setDrawerOpen(false)}
+                    className="flex items-center justify-between py-4 border-b border-black/10 text-[16px] font-semibold text-[#145072]"
                   >
-                    <div>
-                      <div className="text-xs font-bold text-white group-hover:text-amber-300 transition">
-                        {item.title}
-                      </div>
-                      <div className="text-[11px] text-slate-400 mt-0.5">
-                        Category: <span className="text-sky-300">{item.category}</span>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-1.5 text-xs text-slate-500 group-hover:text-white">
-                      <span>Jump</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-amber-400" />
-                    </div>
-                  </button>
-                ))
-              ) : (
-                <div className="p-6 text-center text-slate-400 text-xs">
-                  No matching services or resources found for "{searchQuery}".
-                </div>
-              )}
+                    <span>{item.label}</span>
+                    <ChevronRight className="w-[18px] h-[18px] text-[#145072]" />
+                  </Link>
+                ))}
+              </div>
             </div>
-
-            {/* Modal Footer Key Hints */}
-            <div className="p-3 bg-slate-900/60 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-              <span>Press <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-700">ESC</kbd> to close</span>
-              <span className="flex items-center gap-1 text-amber-400 font-medium">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Direct Chartered Assistance</span>
-              </span>
-            </div>
-          </div>
+          )}
         </div>
       )}
     </>
   );
 }
-

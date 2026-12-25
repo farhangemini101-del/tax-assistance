@@ -441,52 +441,52 @@ export default function ClientsSection({ clients = [] }) {
                     </Link>
                   </div>
 
-                  {/* Sector Client Cards Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                  {/* Sector Client Cards Grid — Large Clear Logos & Company Names */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     {sector.clients.map((client) => (
                       <div
                         key={client.id}
                         onClick={() => setInspectingClient(client)}
-                        className="group p-4 rounded-2xl bg-slate-50/70 hover:bg-white border border-slate-200/80 hover:border-blue-300 transition-all shadow-2xs hover:shadow-md cursor-pointer flex flex-col justify-between"
+                        className="group p-6 rounded-3xl bg-slate-50/70 hover:bg-white border border-slate-200/80 hover:border-[#0E5070]/40 transition-all shadow-xs hover:shadow-lg cursor-pointer flex flex-col justify-between gap-4"
                       >
-                        <div className="flex items-start gap-3.5 mb-3">
+                        <div className="space-y-4">
                           {client.logo ? (
-                            <div className="w-12 h-12 rounded-xl bg-white border border-slate-200/70 p-1.5 flex items-center justify-center flex-shrink-0 shadow-2xs group-hover:scale-105 transition">
+                            <div className="w-full h-28 rounded-2xl bg-white border border-slate-200/80 p-4 flex items-center justify-center shadow-2xs group-hover:scale-[1.03] transition-transform duration-300">
                               <img 
                                 src={client.logo} 
                                 alt={client.name} 
-                                className="max-h-full max-w-full object-contain"
+                                className="max-h-20 max-w-full object-contain"
                               />
                             </div>
                           ) : (
-                            <div className="w-12 h-12 rounded-xl bg-slate-800 text-amber-300 border border-slate-700 font-black text-sm flex items-center justify-center flex-shrink-0 shadow-2xs group-hover:scale-105 transition">
+                            <div className="w-full h-28 rounded-2xl bg-[#0B2D40] text-amber-300 border border-[#0E5070]/40 font-black text-3xl tracking-wider flex items-center justify-center shadow-2xs group-hover:scale-[1.03] transition-transform duration-300">
                               {client.name.substring(0, 2).toUpperCase()}
                             </div>
                           )}
 
-                          <div className="min-w-0 flex-grow">
-                            <h4 className="text-xs font-extrabold text-slate-900 group-hover:text-blue-900 transition leading-snug line-clamp-2">
+                          <div className="min-w-0">
+                            <h4 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#0E5070] transition leading-snug">
                               {client.name}
                             </h4>
-                            <span className="text-[10px] text-slate-500 font-medium block mt-0.5">
+                            <span className="text-xs sm:text-sm text-slate-600 font-medium block mt-1">
                               {sector.shortTitle}
                             </span>
                           </div>
                         </div>
 
                         {/* Bottom Row */}
-                        <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between text-[10px]">
+                        <div className="pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs sm:text-sm">
                           <span className={`font-bold ${
                             client.priority === '1st' 
-                              ? 'text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200' 
-                              : 'text-slate-500'
+                              ? 'text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200' 
+                              : 'text-slate-600'
                           }`}>
                             {client.priority === '1st' ? 'Tier 1 Partner' : 'Corporate Mandate'}
                           </span>
 
-                          <span className="text-blue-600 font-bold opacity-0 group-hover:opacity-100 transition flex items-center gap-1">
+                          <span className="text-[#0E5070] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                             <span>Details</span>
-                            <ChevronRight className="w-3 h-3" />
+                            <ChevronRight className="w-4 h-4" />
                           </span>
                         </div>
                       </div>
@@ -522,49 +522,51 @@ export default function ClientsSection({ clients = [] }) {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filteredClients.map((client) => (
                   <div
                     key={client.id}
                     onClick={() => setInspectingClient(client)}
-                    className="group p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs hover:shadow-md hover:border-blue-400 transition cursor-pointer flex flex-col justify-between"
+                    className="group p-6 rounded-3xl bg-white border border-slate-200 shadow-xs hover:shadow-lg hover:border-[#0E5070]/50 transition cursor-pointer flex flex-col justify-between gap-4"
                   >
-                    <div>
-                      <div className="flex items-start justify-between gap-3 mb-3">
+                    <div className="space-y-4">
+                      <div className="relative">
                         {client.logo ? (
-                          <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200/80 p-1.5 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition">
+                          <div className="w-full h-28 rounded-2xl bg-slate-50 border border-slate-200/80 p-4 flex items-center justify-center group-hover:scale-[1.03] transition-transform duration-300">
                             <img 
                               src={client.logo} 
                               alt={client.name} 
-                              className="max-h-full max-w-full object-contain"
+                              className="max-h-20 max-w-full object-contain"
                             />
                           </div>
                         ) : (
-                          <div className="w-12 h-12 rounded-xl bg-[#0f2942] text-amber-300 font-black text-sm flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition">
+                          <div className="w-full h-28 rounded-2xl bg-[#0f2942] text-amber-300 font-black text-3xl tracking-wider flex items-center justify-center group-hover:scale-[1.03] transition-transform duration-300">
                             {client.name.substring(0, 2).toUpperCase()}
                           </div>
                         )}
 
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        <span className={`absolute top-2.5 right-2.5 text-xs font-bold px-2.5 py-0.5 rounded-full ${
                           client.priority === '1st'
                             ? 'bg-amber-100 text-amber-900 border border-amber-200'
-                            : 'bg-slate-100 text-slate-600'
+                            : 'bg-white text-slate-700 border border-slate-200'
                         }`}>
                           {client.priority === '1st' ? 'Tier 1' : 'Corporate'}
                         </span>
                       </div>
 
-                      <h4 className="text-xs font-extrabold text-slate-900 group-hover:text-blue-900 transition leading-snug line-clamp-2">
-                        {client.name}
-                      </h4>
-                      <p className="text-[11px] text-slate-500 mt-1 line-clamp-1 font-medium">
-                        {client.category}
-                      </p>
+                      <div>
+                        <h4 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#0E5070] transition leading-snug">
+                          {client.name}
+                        </h4>
+                        <p className="text-xs sm:text-sm text-slate-600 mt-1 line-clamp-1 font-medium">
+                          {client.category}
+                        </p>
+                      </div>
                     </div>
 
-                    <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 group-hover:text-blue-600 transition font-bold">
+                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm text-slate-500 group-hover:text-[#0E5070] transition font-bold">
                       <span>Inspect Mandate</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
+                      <ChevronRight className="w-4 h-4" />
                     </div>
                   </div>
                 ))}
@@ -590,27 +592,27 @@ export default function ClientsSection({ clients = [] }) {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
               {featuredClients.map((client) => (
                 <TiltCard
                   key={client.id}
-                  maxTilt={10}
+                  maxTilt={8}
                   onClick={() => setInspectingClient(client)}
-                  className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs hover:shadow-xl hover:border-blue-400 transition flex flex-col items-center justify-between text-center h-44 cursor-pointer group"
+                  className="p-6 rounded-3xl bg-white border border-slate-200 shadow-xs hover:shadow-xl hover:border-[#0E5070]/50 transition flex flex-col items-center justify-between text-center min-h-[230px] cursor-pointer group gap-4"
                 >
-                  <div className="w-full h-20 flex items-center justify-center p-1 overflow-hidden">
+                  <div className="w-full h-32 flex items-center justify-center p-2 overflow-hidden">
                     <img 
                       src={client.logo} 
                       alt={client.name} 
-                      className="max-h-full max-w-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 group-hover:scale-110"
+                      className="max-h-28 max-w-full object-contain transition-transform duration-300 group-hover:scale-110"
                     />
                   </div>
 
-                  <div className="w-full">
-                    <h5 className="text-[11px] font-bold text-slate-800 group-hover:text-blue-900 transition line-clamp-1">
+                  <div className="w-full pt-3 border-t border-slate-100">
+                    <h5 className="text-base font-bold text-slate-900 group-hover:text-[#0E5070] transition leading-snug">
                       {client.name}
                     </h5>
-                    <span className="text-[9px] text-slate-400 block truncate mt-0.5">
+                    <span className="text-xs text-slate-500 block truncate mt-1">
                       {client.category.split(',')[0]}
                     </span>
                   </div>
@@ -640,8 +642,8 @@ export default function ClientsSection({ clients = [] }) {
                 250+ High Net-Worth Individuals & Corporate Leaders
               </h3>
 
-              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-2xl">
-                In addition to corporate mandates, TA manages the confidential personal tax portfolios of Managing Directors, Board Chairs, Senior Expatriates, Consulting Specialists, Senior Advocates, and Family Office Principals.
+              <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+                In addition to corporate mandates, RHA Advisory &amp; Co. (Tax Assistance) manages the confidential personal tax portfolios of Managing Directors, Board Chairs, Senior Expatriates, Consulting Specialists, Senior Advocates, and Family Office Principals.
               </p>
 
               {/* Service Pills */}

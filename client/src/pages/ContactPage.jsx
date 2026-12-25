@@ -8,12 +8,13 @@ export default function ContactPage() {
   const preSelectedService = location.state?.preSelectedService || '';
 
   return (
-    <div>
+    <div className="bg-white">
       <PageHeader
-        title="Contact Us & Consultation"
-        subtitle="Let's talk. Whether you need tax assistance, audit support, accounting solutions, business consulting, or help establishing a company in Bangladesh, our advisory team is ready to assist you."
+        title="Contact RHA Advisory & Co."
+        subtitle="Tax Assistance · Tax & Advisory Services (rha-advisory.com). Reach out for Bangladesh corporate & personal tax, U.S. & UK bookkeeping and corporate tax, statutory audit report coordination, or business support."
         badge="Connect With Advisors"
         breadcrumbs={[{ name: 'Contact Us' }]}
+        bgVariant="particles"
       />
 
       <ContactSection preSelectedService={preSelectedService} />

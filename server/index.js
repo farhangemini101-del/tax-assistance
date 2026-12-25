@@ -41,9 +41,11 @@ try {
 
 app.use('/uploads', express.static(uploadDir));
 
-// Mount API Routes (mount at /api and also root to handle Vercel rewrites seamlessly)
+// Mount API Routes (only mount at root when running inside Vercel serverless rewrite)
 app.use('/api', apiRoutes);
-app.use(apiRoutes);
+if (process.env.VERCEL) {
+  app.use(apiRoutes);
+}
 
 // Serve static client assets in production (when run directly outside Vercel)
 const clientDistPath = path.join(__dirname, '../client/dist');
