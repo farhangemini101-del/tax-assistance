@@ -44,21 +44,21 @@ export default function ServicesSection({ services = [], onSelectServiceForInqui
                 onClick={() => setActiveCategoryIndex(idx)}
                 className={`p-5 rounded-2xl text-left transition-all flex flex-col justify-between border cursor-pointer ${
                   isActive
-                    ? 'bg-[#0B4A6F] text-white border-[#0B4A6F] shadow-md'
-                    : 'bg-[#EFF6FA] text-slate-800 border-slate-200/80 hover:border-[#0B4A6F]/40'
+                    ? 'bg-brand text-white border-brand shadow-md'
+                    : 'bg-ice text-slate-800 border-slate-200/80 hover:border-brand/40'
                 }`}
               >
                 <div className="flex items-center justify-between mb-3">
                   <div
                     className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                      isActive ? 'bg-white/15 text-white' : 'bg-white text-[#0B4A6F]'
+                      isActive ? 'bg-white/15 text-white' : 'bg-white text-brand'
                     }`}
                   >
                     <Icon className="w-5 h-5" />
                   </div>
                   <span
                     className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
-                      isActive ? 'bg-white/15 text-sky-100' : 'bg-white text-[#0B4A6F]'
+                      isActive ? 'bg-white/15 text-sky-100' : 'bg-white text-brand'
                     }`}
                   >
                     {svc.subcategories?.length || 0} Areas
@@ -82,7 +82,7 @@ export default function ServicesSection({ services = [], onSelectServiceForInqui
           <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-200">
               <div className="max-w-3xl">
-                <span className="text-xs font-bold text-[#0B4A6F] uppercase tracking-wider">
+                <span className="text-xs font-bold text-brand uppercase tracking-wider">
                   Detailed Practice Scope
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
@@ -95,7 +95,7 @@ export default function ServicesSection({ services = [], onSelectServiceForInqui
 
               <button
                 onClick={() => onSelectServiceForInquiry(currentService.title)}
-                className="w-full md:w-auto px-6 py-3 bg-[#0B4A6F] hover:bg-[#083352] text-white text-base font-semibold rounded-full shadow-sm transition flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+                className="w-full md:w-auto px-6 py-3 bg-brand hover:bg-brand-dark text-white text-base font-semibold rounded-full shadow-sm transition flex items-center justify-center gap-2 shrink-0 cursor-pointer"
               >
                 <span>Inquire Now</span>
                 <ArrowRight className="w-4 h-4" />
@@ -111,7 +111,7 @@ export default function ServicesSection({ services = [], onSelectServiceForInqui
                 >
                   <div>
                     <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-slate-200/80">
-                      <div className="w-2.5 h-2.5 rounded-full bg-[#0B4A6F]"></div>
+                      <div className="w-2.5 h-2.5 rounded-full bg-brand"></div>
                       <h4 className="text-lg font-bold text-slate-900">
                         {sub.title}
                       </h4>
@@ -120,7 +120,7 @@ export default function ServicesSection({ services = [], onSelectServiceForInqui
                     <ul className="space-y-3">
                       {sub.items.map((item, itemIdx) => (
                         <li key={itemIdx} className="flex items-start gap-2.5 text-base text-slate-800">
-                          <CheckCircle2 className="w-5 h-5 text-[#0B4A6F] shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-5 h-5 text-brand shrink-0 mt-0.5" />
                           <span className="leading-relaxed">{item}</span>
                         </li>
                       ))}
@@ -130,7 +130,7 @@ export default function ServicesSection({ services = [], onSelectServiceForInqui
                   <div className="mt-6 pt-4 border-t border-slate-200/70">
                     <button
                       onClick={() => onSelectServiceForInquiry(`${currentService.title} - ${sub.title}`)}
-                      className="text-base font-semibold text-[#0B4A6F] hover:underline flex items-center gap-1.5 cursor-pointer"
+                      className="text-base font-semibold text-brand hover:underline flex items-center gap-1.5 cursor-pointer"
                     >
                       <span>Request assistance for {sub.title}</span>
                       <ChevronRight className="w-4 h-4" />

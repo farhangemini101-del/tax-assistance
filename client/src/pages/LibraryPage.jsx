@@ -1,13 +1,15 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import LibrarySection from '../components/LibrarySection';
 import LibraryFAQSection from '../components/LibraryFAQSection';
 import SROTrackerWidget from '../components/SROTrackerWidget';
-import { BookOpen, Sparkles, PhoneCall } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 
 export default function LibraryPage({ resources }) {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const category = searchParams.get('category') || 'All';
 
   const handleConsult = (note) => {
     navigate('/contact', { state: { preSelectedService: note } });
@@ -26,6 +28,8 @@ export default function LibraryPage({ resources }) {
         
         {/* 1. Core Searchable & Filterable Library with Document Inspector */}
         <LibrarySection 
+          key={category}
+          initialCategory={category}
           resources={resources} 
           onConsultResource={handleConsult}
         />

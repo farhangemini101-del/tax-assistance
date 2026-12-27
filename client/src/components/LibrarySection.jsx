@@ -1,22 +1,10 @@
 import React, { useState } from 'react';
-import { 
-  BookOpen, 
-  Search, 
-  Filter, 
-  Download, 
-  FileText, 
-  Calendar, 
-  Tag, 
-  Eye, 
-  ExternalLink,
-  Sparkles,
-  CheckCircle2
-} from 'lucide-react';
+import { BookOpen, Search, Download, FileText, Calendar, Eye, Sparkles } from 'lucide-react';
 import TiltCard from './TiltCard';
 import ResourcePreviewModal from './ResourcePreviewModal';
 
-export default function LibrarySection({ resources = [], onConsultResource }) {
-  const [selectedCategory, setSelectedCategory] = useState('All');
+export default function LibrarySection({ resources = [], initialCategory = 'All', onConsultResource }) {
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedYear, setSelectedYear] = useState('All');
   const [selectedFormat, setSelectedFormat] = useState('All');
   const [searchTerm, setSearchTerm] = useState('');
@@ -59,7 +47,7 @@ export default function LibrarySection({ resources = [], onConsultResource }) {
             <BookOpen className="w-3.5 h-3.5 text-blue-700" />
             <span>Knowledge Hub & Intelligence</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0f2942] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy tracking-tight">
             Professional Library & Insights
           </h2>
           <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -93,7 +81,7 @@ export default function LibrarySection({ resources = [], onConsultResource }) {
                     onClick={() => setSelectedYear(y)}
                     className={`px-3.5 py-2 rounded-xl text-xs font-bold transition ${
                       selectedYear === y 
-                        ? 'bg-[#0f2942] text-white shadow' 
+                        ? 'bg-navy text-white shadow' 
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
@@ -207,7 +195,7 @@ export default function LibrarySection({ resources = [], onConsultResource }) {
 
           <button
             onClick={() => onConsultResource && onConsultResource('Custom SRO / Circular Request from Library')}
-            className="flex-shrink-0 px-6 py-3 bg-[#0f2942] hover:bg-blue-900 text-white text-xs font-bold rounded-xl shadow transition"
+            className="flex-shrink-0 px-6 py-3 bg-navy hover:bg-blue-900 text-white text-xs font-bold rounded-xl shadow transition"
           >
             Request Specific Circular
           </button>

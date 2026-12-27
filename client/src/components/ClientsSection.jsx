@@ -1,14 +1,12 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Building, 
-  Users, 
-  Filter, 
-  Search, 
-  ExternalLink,
+import {
+  Building,
+  Users,
+  Filter,
+  Search,
   ShieldCheck,
   Building2,
-  Briefcase,
   Landmark,
   Globe2,
   ShoppingBag,
@@ -23,9 +21,7 @@ import {
   Sparkles,
   Layers,
   Grid3X3,
-  SlidersHorizontal,
-  ChevronRight,
-  Eye
+  ChevronRight
 } from 'lucide-react';
 import TiltCard from './TiltCard';
 import ClientDetailModal from './ClientDetailModal';
@@ -245,7 +241,7 @@ export default function ClientsSection({ clients = [] }) {
             <span>Institutional Client Portfolio</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0f2942] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy tracking-tight">
             Trusted by Market Leaders Across Bangladesh
           </h2>
 
@@ -327,7 +323,7 @@ export default function ClientsSection({ clients = [] }) {
                 onClick={() => setActiveViewMode('grouped')}
                 className={`flex-1 sm:flex-initial px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                   activeViewMode === 'grouped'
-                    ? 'bg-[#0f2942] text-white shadow-xs'
+                    ? 'bg-navy text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
                 title="Categorized by Industry Vertical"
@@ -340,7 +336,7 @@ export default function ClientsSection({ clients = [] }) {
                 onClick={() => setActiveViewMode('matrix')}
                 className={`flex-1 sm:flex-initial px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                   activeViewMode === 'matrix'
-                    ? 'bg-[#0f2942] text-white shadow-xs'
+                    ? 'bg-navy text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
                 title="Unified Filterable Client Grid"
@@ -353,7 +349,7 @@ export default function ClientsSection({ clients = [] }) {
                 onClick={() => setActiveViewMode('featured')}
                 className={`flex-1 sm:flex-initial px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                   activeViewMode === 'featured'
-                    ? 'bg-[#0f2942] text-white shadow-xs'
+                    ? 'bg-navy text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
                 title="Featured Brand Partners with Logos"
@@ -381,7 +377,7 @@ export default function ClientsSection({ clients = [] }) {
                 }}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${
                   selectedCategory === opt.name
-                    ? 'bg-[#0f2942] text-white shadow-xs'
+                    ? 'bg-navy text-white shadow-xs'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80'
                 }`}
               >
@@ -434,7 +430,7 @@ export default function ClientsSection({ clients = [] }) {
 
                     <Link
                       to={`/contact?sector=${encodeURIComponent(sector.title)}`}
-                      className="self-start md:self-center px-4 py-2 rounded-xl bg-slate-100 hover:bg-[#0f2942] text-slate-700 hover:text-white text-xs font-bold transition flex items-center gap-1.5 flex-shrink-0"
+                      className="self-start md:self-center px-4 py-2 rounded-xl bg-slate-100 hover:bg-navy text-slate-700 hover:text-white text-xs font-bold transition flex items-center gap-1.5 flex-shrink-0"
                     >
                       <span>Inquire for {sector.shortTitle}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -447,7 +443,7 @@ export default function ClientsSection({ clients = [] }) {
                       <div
                         key={client.id}
                         onClick={() => setInspectingClient(client)}
-                        className="group p-6 rounded-3xl bg-slate-50/70 hover:bg-white border border-slate-200/80 hover:border-[#0E5070]/40 transition-all shadow-xs hover:shadow-lg cursor-pointer flex flex-col justify-between gap-4"
+                        className="group p-6 rounded-3xl bg-slate-50/70 hover:bg-white border border-slate-200/80 hover:border-brand/40 transition-all shadow-xs hover:shadow-lg cursor-pointer flex flex-col justify-between gap-4"
                       >
                         <div className="space-y-4">
                           {client.logo ? (
@@ -459,13 +455,13 @@ export default function ClientsSection({ clients = [] }) {
                               />
                             </div>
                           ) : (
-                            <div className="w-full h-28 rounded-2xl bg-[#0B2D40] text-amber-300 border border-[#0E5070]/40 font-black text-3xl tracking-wider flex items-center justify-center shadow-2xs group-hover:scale-[1.03] transition-transform duration-300">
+                            <div className="w-full h-28 rounded-2xl bg-[#0B2D40] text-amber-300 border border-brand/40 font-black text-3xl tracking-wider flex items-center justify-center shadow-2xs group-hover:scale-[1.03] transition-transform duration-300">
                               {client.name.substring(0, 2).toUpperCase()}
                             </div>
                           )}
 
                           <div className="min-w-0">
-                            <h4 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#0E5070] transition leading-snug">
+                            <h4 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-brand transition leading-snug">
                               {client.name}
                             </h4>
                             <span className="text-xs sm:text-sm text-slate-600 font-medium block mt-1">
@@ -484,7 +480,7 @@ export default function ClientsSection({ clients = [] }) {
                             {client.priority === '1st' ? 'Tier 1 Partner' : 'Corporate Mandate'}
                           </span>
 
-                          <span className="text-[#0E5070] font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                          <span className="text-brand font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                             <span>Details</span>
                             <ChevronRight className="w-4 h-4" />
                           </span>
@@ -527,7 +523,7 @@ export default function ClientsSection({ clients = [] }) {
                   <div
                     key={client.id}
                     onClick={() => setInspectingClient(client)}
-                    className="group p-6 rounded-3xl bg-white border border-slate-200 shadow-xs hover:shadow-lg hover:border-[#0E5070]/50 transition cursor-pointer flex flex-col justify-between gap-4"
+                    className="group p-6 rounded-3xl bg-white border border-slate-200 shadow-xs hover:shadow-lg hover:border-brand/50 transition cursor-pointer flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-4">
                       <div className="relative">
@@ -540,7 +536,7 @@ export default function ClientsSection({ clients = [] }) {
                             />
                           </div>
                         ) : (
-                          <div className="w-full h-28 rounded-2xl bg-[#0f2942] text-amber-300 font-black text-3xl tracking-wider flex items-center justify-center group-hover:scale-[1.03] transition-transform duration-300">
+                          <div className="w-full h-28 rounded-2xl bg-navy text-amber-300 font-black text-3xl tracking-wider flex items-center justify-center group-hover:scale-[1.03] transition-transform duration-300">
                             {client.name.substring(0, 2).toUpperCase()}
                           </div>
                         )}
@@ -555,7 +551,7 @@ export default function ClientsSection({ clients = [] }) {
                       </div>
 
                       <div>
-                        <h4 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#0E5070] transition leading-snug">
+                        <h4 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-brand transition leading-snug">
                           {client.name}
                         </h4>
                         <p className="text-xs sm:text-sm text-slate-600 mt-1 line-clamp-1 font-medium">
@@ -564,7 +560,7 @@ export default function ClientsSection({ clients = [] }) {
                       </div>
                     </div>
 
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm text-slate-500 group-hover:text-[#0E5070] transition font-bold">
+                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm text-slate-500 group-hover:text-brand transition font-bold">
                       <span>Inspect Mandate</span>
                       <ChevronRight className="w-4 h-4" />
                     </div>
@@ -598,7 +594,7 @@ export default function ClientsSection({ clients = [] }) {
                   key={client.id}
                   maxTilt={8}
                   onClick={() => setInspectingClient(client)}
-                  className="p-6 rounded-3xl bg-white border border-slate-200 shadow-xs hover:shadow-xl hover:border-[#0E5070]/50 transition flex flex-col items-center justify-between text-center min-h-[230px] cursor-pointer group gap-4"
+                  className="p-6 rounded-3xl bg-white border border-slate-200 shadow-xs hover:shadow-xl hover:border-brand/50 transition flex flex-col items-center justify-between text-center min-h-[230px] cursor-pointer group gap-4"
                 >
                   <div className="w-full h-32 flex items-center justify-center p-2 overflow-hidden">
                     <img 
@@ -609,7 +605,7 @@ export default function ClientsSection({ clients = [] }) {
                   </div>
 
                   <div className="w-full pt-3 border-t border-slate-100">
-                    <h5 className="text-base font-bold text-slate-900 group-hover:text-[#0E5070] transition leading-snug">
+                    <h5 className="text-base font-bold text-slate-900 group-hover:text-brand transition leading-snug">
                       {client.name}
                     </h5>
                     <span className="text-xs text-slate-500 block truncate mt-1">
@@ -670,7 +666,7 @@ export default function ClientsSection({ clients = [] }) {
                 </p>
                 <Link
                   to="/contact?service=Personal%20Tax"
-                  className="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#071526] font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20"
+                  className="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-night font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20"
                 >
                   <span>Consult Executive Tax Desk</span>
                   <ArrowRight className="w-3.5 h-3.5" />

@@ -42,7 +42,7 @@ export default function StatutoryCommandWidget() {
       <div className="fixed bottom-5 left-4 sm:bottom-6 sm:left-6 z-40">
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="group flex items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full bg-[#0B4A6F] hover:bg-[#083352] text-white border border-white/20 shadow-2xl transition-all duration-300 cursor-pointer"
+          className="group flex items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full bg-brand hover:bg-brand-dark text-white border border-white/20 shadow-2xl transition-all duration-300 cursor-pointer"
           title="Quick Contact & Compliance Desk"
         >
           <span className="relative flex h-2.5 w-2.5">
@@ -82,8 +82,8 @@ export default function StatutoryCommandWidget() {
           </div>
 
           <div className="p-5 space-y-4 max-h-[70vh] overflow-y-auto text-sm">
-            <div className="p-3.5 rounded-2xl ice-section border border-[#0B4A6F]/15 flex items-start gap-3">
-              <Clock className="w-4 h-4 text-[#0B4A6F] shrink-0 mt-1" />
+            <div className="p-3.5 rounded-2xl ice-section border border-brand/15 flex items-start gap-3">
+              <Clock className="w-4 h-4 text-brand shrink-0 mt-1" />
               <div>
                 <div className="font-bold text-slate-900">
                   Monthly Mushak 9.1 VAT Return
@@ -97,10 +97,10 @@ export default function StatutoryCommandWidget() {
             <div className="space-y-2">
               <a
                 href="tel:+8801767690408"
-                className="p-3 rounded-xl bg-slate-50 hover:bg-[#EFF6FA] border border-slate-200 text-slate-900 flex items-center justify-between transition"
+                className="p-3 rounded-xl bg-slate-50 hover:bg-ice border border-slate-200 text-slate-900 flex items-center justify-between transition"
               >
                 <div className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-[#0B4A6F]" />
+                  <Phone className="w-4 h-4 text-brand" />
                   <span className="font-semibold">+880 1767-690408</span>
                 </div>
                 <ArrowRight className="w-4 h-4 text-slate-400" />
@@ -108,10 +108,10 @@ export default function StatutoryCommandWidget() {
 
               <a
                 href="mailto:info@rha-advisory.com"
-                className="p-3 rounded-xl bg-slate-50 hover:bg-[#EFF6FA] border border-slate-200 text-slate-900 flex items-center justify-between transition"
+                className="p-3 rounded-xl bg-slate-50 hover:bg-ice border border-slate-200 text-slate-900 flex items-center justify-between transition"
               >
                 <div className="flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-[#0B4A6F]" />
+                  <Mail className="w-4 h-4 text-brand" />
                   <span className="font-semibold">info@rha-advisory.com</span>
                 </div>
                 <ArrowRight className="w-4 h-4 text-slate-400" />
@@ -120,7 +120,7 @@ export default function StatutoryCommandWidget() {
               <Link
                 to="/contact"
                 onClick={() => setIsOpen(false)}
-                className="p-3.5 rounded-full bg-[#0B4A6F] hover:bg-[#083352] text-white font-bold text-sm text-center block transition"
+                className="p-3.5 rounded-full bg-brand hover:bg-brand-dark text-white font-bold text-sm text-center block transition"
               >
                 Contact Us
               </Link>

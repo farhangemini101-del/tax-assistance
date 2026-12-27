@@ -1,15 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Phone,
-  Mail,
-  MapPin,
-  ShieldCheck,
-  ArrowUp,
-  Globe,
-  Lock,
-  ArrowRight
-} from 'lucide-react';
+import { Phone, Mail, MapPin, ShieldCheck, Globe, Lock, ArrowRight } from 'lucide-react';
 import VideoMotionBg from './VideoMotionBg';
 import RevealOnScroll from './RevealOnScroll';
 
@@ -38,35 +29,30 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative z-10 navy-gradient text-slate-200 border-t border-white/10 overflow-hidden">
+    <footer className="relative z-10 navy-gradient text-slate-200 overflow-hidden">
+      <div className="logo-gradient relative z-10 h-[5px]"></div>
       <VideoMotionBg variant="footer" className="opacity-70" />
       <div className="absolute inset-0 bg-[#020618]/45 pointer-events-none"></div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+      <div className="home-container relative z-10 pt-16 pb-12">
         <RevealOnScroll mode="blur">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Col 1: Firm Overview */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl overflow-hidden bg-white p-1 shrink-0">
-                <img
-                  src="/logo.webp"
-                  alt="RHA Advisory & Co. Logo"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-white tracking-tight">
-                  RHA Advisory &amp; Co.
-                </h3>
-                <p className="text-sm text-sky-300 font-semibold">
-                  Tax Assistance · Tax &amp; Advisory Services
-                </p>
-                <p className="text-xs text-slate-300 flex items-center gap-1 mt-0.5">
-                  <Globe className="w-3.5 h-3.5 text-sky-400" />
-                  <span>rha-advisory.com</span>
-                </p>
-              </div>
+            <div>
+              <img
+                src="/logo-light.webp"
+                alt="RHA Advisory & Co."
+                width="730"
+                height="239"
+                loading="lazy"
+                className="h-[64px] w-auto"
+              />
+              <p className="mt-3 text-sm text-sky-300 font-semibold">Tax Assistance · Tax &amp; Advisory Services</p>
+              <p className="text-xs text-slate-300 flex items-center gap-1 mt-0.5">
+                <Globe className="w-3.5 h-3.5 text-sky-400" />
+                <span>rha-advisory.com</span>
+              </p>
             </div>
 
             <p className="text-slate-300 text-base leading-relaxed">
@@ -123,7 +109,7 @@ export default function Footer() {
 
           {/* Col 4: Contact & Office */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider pl-3 border-l-2 border-[#19648F]">
+            <h4 className="text-sm font-bold text-white uppercase tracking-wider pl-3 border-l-2 border-brand">
               Contact &amp; Address
             </h4>
             <div className="space-y-3 text-base text-slate-200">
@@ -160,7 +146,7 @@ export default function Footer() {
               <Link
                 to="/contact"
                 onClick={scrollToTop}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#0B4A6F] hover:bg-sky-50 font-semibold text-sm transition"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-brand hover:bg-sky-50 font-semibold text-sm transition"
               >
                 <span>Contact Us</span>
                 <ArrowRight className="w-4 h-4" />
@@ -172,8 +158,8 @@ export default function Footer() {
       </div>
 
       {/* Sub-Footer */}
-      <div className="relative z-10 bg-[#04101c]/90 border-t border-white/10 pt-6 pb-24 px-4">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="relative z-10 bg-[#04101c]/90 border-t border-white/10 pt-6 pb-24">
+        <div className="home-container flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-slate-400 text-center sm:text-left">
             Copyright © 2026 RHA Advisory &amp; Co. (Tax Assistance). All Rights Reserved.
           </p>

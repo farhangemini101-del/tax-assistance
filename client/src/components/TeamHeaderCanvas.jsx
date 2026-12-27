@@ -48,9 +48,9 @@ export default function TeamHeaderCanvas() {
 
       // 1. Flowing silk-like architectural light waves
       const waves = [
-        { amp: 28, freq: 0.0032, speed: 1.1, yBase: 0.42, color: 'rgba(62, 195, 164, 0.14)' },
-        { amp: 36, freq: 0.0024, speed: 0.8, yBase: 0.58, color: 'rgba(56, 189, 248, 0.13)' },
-        { amp: 22, freq: 0.0041, speed: 1.4, yBase: 0.72, color: 'rgba(251, 191, 36, 0.08)' }
+        { amp: 28, freq: 0.0032, speed: 1.1, yBase: 0.42, color: 'rgba(138, 186, 78, 0.14)' },
+        { amp: 36, freq: 0.0024, speed: 0.8, yBase: 0.58, color: 'rgba(53, 177, 252, 0.13)' },
+        { amp: 22, freq: 0.0041, speed: 1.4, yBase: 0.72, color: 'rgba(138, 186, 78, 0.08)' }
       ];
 
       waves.forEach((w) => {
@@ -89,7 +89,7 @@ export default function TeamHeaderCanvas() {
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(m.x, m.y);
             ctx.strokeStyle = n.isGold || m.isGold
-              ? `rgba(252, 211, 77, ${alpha * 0.9})`
+              ? `rgba(171, 210, 120, ${alpha * 0.9})`
               : `rgba(125, 211, 252, ${alpha})`;
             ctx.lineWidth = 1;
             ctx.stroke();
@@ -100,7 +100,7 @@ export default function TeamHeaderCanvas() {
       nodes.forEach((n) => {
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = n.isGold ? 'rgba(252, 211, 77, 0.85)' : 'rgba(62, 195, 164, 0.8)';
+        ctx.fillStyle = n.isGold ? 'rgba(171, 210, 120, 0.85)' : 'rgba(138, 186, 78, 0.8)';
         ctx.fill();
       });
 

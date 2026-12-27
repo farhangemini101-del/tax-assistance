@@ -12,7 +12,7 @@ export default function PageHeader({ title, subtitle, badge, breadcrumbs = [], b
       {/* Subtle atmospheric glow inspired by rrh.com.bd */}
       <div className="absolute -top-32 -right-32 w-96 h-96 bg-sky-400/15 rounded-full blur-3xl pointer-events-none"></div>
       <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute inset-0 bg-[#061923]/30 pointer-events-none"></div>
+      <div className="absolute inset-0 bg-night/30 pointer-events-none"></div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         {/* Breadcrumb Navigation */}
@@ -56,7 +56,7 @@ export default function PageHeader({ title, subtitle, badge, breadcrumbs = [], b
         <div className="mt-7 pt-6 border-t border-white/15 flex flex-wrap items-center gap-4">
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#0B4A6F] hover:bg-sky-50 font-semibold text-base shadow-sm transition"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-brand hover:bg-sky-50 font-semibold text-base shadow-sm transition"
           >
             <span>Contact Us</span>
             <ArrowRight className="w-4 h-4" />

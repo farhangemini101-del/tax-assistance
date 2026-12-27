@@ -1,13 +1,5 @@
 import React, { useState } from 'react';
-import { 
-  HelpCircle, 
-  ChevronDown, 
-  Sparkles, 
-  CheckCircle2, 
-  ArrowRight,
-  MessageSquare
-} from 'lucide-react';
-import TiltCard from './TiltCard';
+import { HelpCircle, ChevronDown, Sparkles, ArrowRight } from 'lucide-react';
 
 export default function LibraryFAQSection({ onAskQuestion }) {
   const [openIndex, setOpenIndex] = useState(0);
@@ -46,7 +38,7 @@ export default function LibraryFAQSection({ onAskQuestion }) {
           <HelpCircle className="w-3.5 h-3.5 text-amber-700" />
           <span>Statutory Knowledge Base</span>
         </div>
-        <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0f2942]">
+        <h3 className="text-2xl sm:text-3xl font-extrabold text-navy">
           Frequently Asked Questions (FAQs)
         </h3>
         <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
@@ -116,7 +108,7 @@ export default function LibraryFAQSection({ onAskQuestion }) {
 
         <button
           onClick={() => onAskQuestion && onAskQuestion('Custom Statutory Question from Library FAQs')}
-          className="px-4 py-2 bg-[#0f2942] hover:bg-blue-900 text-white text-xs font-bold rounded-xl shadow transition"
+          className="px-4 py-2 bg-navy hover:bg-blue-900 text-white text-xs font-bold rounded-xl shadow transition"
         >
           Ask an Expert
         </button>

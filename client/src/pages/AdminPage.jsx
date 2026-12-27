@@ -1,41 +1,32 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Inbox, 
-  GraduationCap, 
-  RefreshCw, 
-  Mail, 
-  Phone, 
-  Download, 
-  FileText, 
-  Database, 
-  Calendar, 
-  CheckCircle2, 
-  Trash2, 
-  Search, 
-  Filter, 
-  Building2, 
-  Plus, 
-  BookOpen, 
-  Server, 
-  Activity, 
-  ExternalLink,
-  Edit3,
+import {
+  Inbox,
+  GraduationCap,
+  RefreshCw,
+  Mail,
+  Phone,
+  Download,
+  FileText,
+  Database,
+  CheckCircle2,
+  Trash2,
+  Search,
+  Building2,
+  Plus,
+  BookOpen,
+  Server,
+  Activity,
   FileSpreadsheet,
   AlertCircle,
   Lock,
-  Unlock,
   KeyRound,
   Eye,
   EyeOff,
   ShieldCheck,
-  ShieldAlert,
   LogOut,
   Globe,
-  UserCheck,
-  Sparkles,
-  ArrowLeft,
-  ChevronRight
+  ArrowLeft
 } from 'lucide-react';
 import TiltCard from '../components/TiltCard';
 
@@ -456,10 +447,10 @@ export default function AdminPage() {
   // -------------------------------------------------------------
   if (authChecking) {
     return (
-      <div className="min-h-screen bg-[#040d1a] flex flex-col items-center justify-center text-white px-4">
+      <div className="min-h-screen bg-night flex flex-col items-center justify-center text-white px-4">
         <div className="flex flex-col items-center gap-4">
           <div className="w-14 h-14 rounded-2xl bg-slate-800/80 border border-slate-700 flex items-center justify-center p-2 shadow-xl animate-pulse">
-            <img src="/logo.webp" alt="Logo" className="w-full h-full object-contain" />
+            <img src="/logo-mark.webp" alt="Logo" className="w-full h-full object-contain" />
           </div>
           <div className="flex items-center gap-2 text-xs font-mono text-amber-400">
             <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -481,11 +472,11 @@ export default function AdminPage() {
         <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-amber-600/10 rounded-full blur-3xl pointer-events-none"></div>
 
         {/* Minimal Header */}
-        <header className="relative z-10 border-b border-slate-800/60 bg-[#050f1f]/80 backdrop-blur-md px-6 py-4">
+        <header className="relative z-10 border-b border-slate-800/60 bg-night/80 backdrop-blur-md px-6 py-4">
           <div className="max-w-7xl mx-auto flex items-center justify-between">
             <Link to="/" className="flex items-center gap-3 group">
               <div className="w-9 h-9 rounded-xl bg-white p-1 shadow">
-                <img src="/logo.webp" alt="Tax Assistance Logo" className="w-full h-full object-contain" />
+                <img src="/logo-mark.webp" alt="Tax Assistance Logo" className="w-full h-full object-contain" />
               </div>
               <div>
                 <h1 className="text-sm font-bold text-white tracking-tight group-hover:text-amber-300 transition">
@@ -548,7 +539,7 @@ export default function AdminPage() {
                       placeholder="admin"
                       required
                       autoComplete="username"
-                      className="w-full bg-[#050f1f] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition"
+                      className="w-full bg-night border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition"
                     />
                   </div>
                 </div>
@@ -567,7 +558,7 @@ export default function AdminPage() {
                       placeholder="••••••••••••"
                       required
                       autoComplete="current-password"
-                      className="w-full bg-[#050f1f] border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition pr-10"
+                      className="w-full bg-night border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition pr-10"
                     />
                     <button
                       type="button"
@@ -595,7 +586,7 @@ export default function AdminPage() {
                 <button
                   type="submit"
                   disabled={loginLoading}
-                  className="w-full mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-[#071526] font-extrabold text-xs tracking-wider uppercase transition shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                  className="w-full mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-night font-extrabold text-xs tracking-wider uppercase transition shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
                 >
                   {loginLoading ? (
                     <>
@@ -671,11 +662,11 @@ export default function AdminPage() {
     <div className="min-h-screen bg-slate-100 flex flex-col font-sans pb-24">
       
       {/* Executive Dedicated CMS Top Bar */}
-      <header className="bg-[#071526] border-b border-slate-800 text-white sticky top-0 z-50 shadow-md">
+      <header className="bg-night border-b border-slate-800 text-white sticky top-0 z-50 shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div className="w-9 h-9 rounded-xl bg-white p-1 shadow flex-shrink-0">
-              <img src="/logo.webp" alt="TA Logo" className="w-full h-full object-contain" />
+              <img src="/logo-mark.webp" alt="TA Logo" className="w-full h-full object-contain" />
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -702,7 +693,7 @@ export default function AdminPage() {
 
             {/* Admin User Chip */}
             <div className="flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-800/80 border border-slate-700/60 text-xs">
-              <div className="w-6 h-6 rounded-lg bg-amber-500 text-[#071526] font-black text-[10px] flex items-center justify-center">
+              <div className="w-6 h-6 rounded-lg bg-amber-500 text-night font-black text-[10px] flex items-center justify-center">
                 MH
               </div>
               <div className="text-left">
@@ -836,7 +827,7 @@ export default function AdminPage() {
             onClick={() => setActiveTab('overview')}
             className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 ${
               activeTab === 'overview'
-                ? 'bg-[#0f2942] text-white shadow'
+                ? 'bg-navy text-white shadow'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
             }`}
           >
@@ -848,7 +839,7 @@ export default function AdminPage() {
             onClick={() => setActiveTab('inquiries')}
             className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 ${
               activeTab === 'inquiries'
-                ? 'bg-[#0f2942] text-white shadow'
+                ? 'bg-navy text-white shadow'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
             }`}
           >
@@ -860,7 +851,7 @@ export default function AdminPage() {
             onClick={() => setActiveTab('applications')}
             className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 ${
               activeTab === 'applications'
-                ? 'bg-[#0f2942] text-white shadow'
+                ? 'bg-navy text-white shadow'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
             }`}
           >
@@ -872,7 +863,7 @@ export default function AdminPage() {
             onClick={() => setActiveTab('clients')}
             className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 ${
               activeTab === 'clients'
-                ? 'bg-[#0f2942] text-white shadow'
+                ? 'bg-navy text-white shadow'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
             }`}
           >
@@ -884,7 +875,7 @@ export default function AdminPage() {
             onClick={() => setActiveTab('library')}
             className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 ${
               activeTab === 'library'
-                ? 'bg-[#0f2942] text-white shadow'
+                ? 'bg-navy text-white shadow'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
             }`}
           >
@@ -1011,7 +1002,7 @@ export default function AdminPage() {
                     onClick={() => setInquiryStatusFilter(st)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
                       inquiryStatusFilter === st
-                        ? 'bg-[#0f2942] text-white'
+                        ? 'bg-navy text-white'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
@@ -1151,7 +1142,7 @@ export default function AdminPage() {
                     onClick={() => setApplicantStatusFilter(st)}
                     className={`px-2.5 py-1 rounded-lg text-xs font-bold transition ${
                       applicantStatusFilter === st
-                        ? 'bg-[#0f2942] text-white'
+                        ? 'bg-navy text-white'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
@@ -1254,7 +1245,7 @@ export default function AdminPage() {
 
               <button
                 onClick={() => setShowAddClient(!showAddClient)}
-                className="px-4 py-2 bg-[#0f2942] hover:bg-blue-900 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 transition"
+                className="px-4 py-2 bg-navy hover:bg-blue-900 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 transition"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add Client Partner</span>
@@ -1357,7 +1348,7 @@ export default function AdminPage() {
 
               <button
                 onClick={() => setShowAddResource(!showAddResource)}
-                className="px-4 py-2 bg-[#0f2942] hover:bg-blue-900 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 transition"
+                className="px-4 py-2 bg-navy hover:bg-blue-900 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 transition"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add Publication</span>

@@ -35,7 +35,7 @@ export default function VideoMotionBg({ variant = 'aurora', className = '' }) {
       r: 45 + Math.random() * 110,
       vx: (Math.random() - 0.5) * 0.35,
       vy: (Math.random() - 0.5) * 0.25,
-      hue: i % 3 === 0 ? '62, 195, 164' : i % 3 === 1 ? '56, 189, 248' : '139, 92, 246',
+      hue: i % 3 === 0 ? '138, 186, 78' : i % 3 === 1 ? '53, 177, 252' : '53, 177, 252',
       alpha: 0.06 + Math.random() * 0.08
     }));
 
@@ -79,13 +79,13 @@ export default function VideoMotionBg({ variant = 'aurora', className = '' }) {
       const waveConfigs =
         variant === 'bokeh'
           ? [
-              { amp: 32, freq: 0.0028, speed: 0.9, yBase: 0.55, color: 'rgba(147, 51, 234, 0.12)' },
-              { amp: 24, freq: 0.0036, speed: 1.2, yBase: 0.72, color: 'rgba(62, 195, 164, 0.11)' }
+              { amp: 32, freq: 0.0028, speed: 0.9, yBase: 0.55, color: 'rgba(53, 177, 252, 0.12)' },
+              { amp: 24, freq: 0.0036, speed: 1.2, yBase: 0.72, color: 'rgba(138, 186, 78, 0.11)' }
             ]
           : [
-              { amp: 30, freq: 0.003, speed: 1.0, yBase: 0.45, color: 'rgba(62, 195, 164, 0.13)' },
-              { amp: 38, freq: 0.0022, speed: 0.75, yBase: 0.62, color: 'rgba(56, 189, 248, 0.12)' },
-              { amp: 22, freq: 0.004, speed: 1.35, yBase: 0.78, color: 'rgba(14, 80, 112, 0.22)' }
+              { amp: 30, freq: 0.003, speed: 1.0, yBase: 0.45, color: 'rgba(138, 186, 78, 0.13)' },
+              { amp: 38, freq: 0.0022, speed: 0.75, yBase: 0.62, color: 'rgba(53, 177, 252, 0.12)' },
+              { amp: 22, freq: 0.004, speed: 1.35, yBase: 0.78, color: 'rgba(11, 108, 168, 0.22)' }
             ];
 
       waveConfigs.forEach((w) => {
@@ -123,7 +123,7 @@ export default function VideoMotionBg({ variant = 'aurora', className = '' }) {
               ctx.lineTo(m.x, m.y);
               ctx.strokeStyle =
                 n.isAccent || m.isAccent
-                  ? `rgba(62, 195, 164, ${alpha})`
+                  ? `rgba(138, 186, 78, ${alpha})`
                   : `rgba(125, 211, 252, ${alpha * 0.85})`;
               ctx.lineWidth = 1;
               ctx.stroke();
@@ -134,7 +134,7 @@ export default function VideoMotionBg({ variant = 'aurora', className = '' }) {
         nodes.forEach((n) => {
           ctx.beginPath();
           ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-          ctx.fillStyle = n.isAccent ? 'rgba(62, 195, 164, 0.75)' : 'rgba(186, 230, 253, 0.6)';
+          ctx.fillStyle = n.isAccent ? 'rgba(138, 186, 78, 0.75)' : 'rgba(186, 230, 253, 0.6)';
           ctx.fill();
         });
       }

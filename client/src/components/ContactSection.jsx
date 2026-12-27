@@ -110,11 +110,11 @@ export default function ContactSection({ preSelectedService = '' }) {
 
               <div className="space-y-5">
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-[#0B4A6F] text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-11 h-11 rounded-2xl bg-brand text-white flex items-center justify-center shrink-0 mt-0.5">
                     <Building className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold text-[#0B4A6F] uppercase tracking-wider">Firm &amp; Address</h3>
+                    <h3 className="text-xs font-bold text-brand uppercase tracking-wider">Firm &amp; Address</h3>
                     <p className="text-base font-bold text-slate-900 mt-1">
                       RHA Advisory &amp; Co.
                     </p>
@@ -128,12 +128,12 @@ export default function ContactSection({ preSelectedService = '' }) {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-[#0B4A6F] text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-11 h-11 rounded-2xl bg-brand text-white flex items-center justify-center shrink-0 mt-0.5">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold text-[#0B4A6F] uppercase tracking-wider">Direct Telephone</h3>
-                    <a href="tel:+8801767690408" className="text-lg font-bold text-slate-900 hover:text-[#0B4A6F] mt-1 block">
+                    <h3 className="text-xs font-bold text-brand uppercase tracking-wider">Direct Telephone</h3>
+                    <a href="tel:+8801767690408" className="text-lg font-bold text-slate-900 hover:text-brand mt-1 block">
                       +880 1767-690408
                     </a>
                     <span className="text-sm text-slate-600">Sunday – Thursday (9:00 AM – 6:30 PM)</span>
@@ -141,27 +141,27 @@ export default function ContactSection({ preSelectedService = '' }) {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-[#0B4A6F] text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-11 h-11 rounded-2xl bg-brand text-white flex items-center justify-center shrink-0 mt-0.5">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold text-[#0B4A6F] uppercase tracking-wider">Email Addresses</h3>
-                    <a href="mailto:info@rha-advisory.com" className="text-base font-bold text-slate-900 hover:text-[#0B4A6F] mt-1 block break-all">
+                    <h3 className="text-xs font-bold text-brand uppercase tracking-wider">Email Addresses</h3>
+                    <a href="mailto:info@rha-advisory.com" className="text-base font-bold text-slate-900 hover:text-brand mt-1 block break-all">
                       info@rha-advisory.com
                     </a>
-                    <a href="mailto:mehedi@rha-advisory.com" className="text-base font-bold text-slate-900 hover:text-[#0B4A6F] mt-0.5 block break-all">
+                    <a href="mailto:mehedi@rha-advisory.com" className="text-base font-bold text-slate-900 hover:text-brand mt-0.5 block break-all">
                       mehedi@rha-advisory.com
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-[#0B4A6F] text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-11 h-11 rounded-2xl bg-brand text-white flex items-center justify-center shrink-0 mt-0.5">
                     <Globe className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold text-[#0B4A6F] uppercase tracking-wider">Website</h3>
-                    <a href="https://rha-advisory.com" className="text-base font-bold text-slate-900 hover:text-[#0B4A6F] mt-1 block">
+                    <h3 className="text-xs font-bold text-brand uppercase tracking-wider">Website</h3>
+                    <a href="https://rha-advisory.com" className="text-base font-bold text-slate-900 hover:text-brand mt-1 block">
                       rha-advisory.com
                     </a>
                   </div>
@@ -184,7 +184,7 @@ export default function ContactSection({ preSelectedService = '' }) {
                   href="https://maps.google.com/?q=Ventura+Iconia+Road+11+Dhaka+1213+Bangladesh"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-3 rounded-full bg-white hover:bg-slate-50 text-[#0B4A6F] text-sm font-semibold flex items-center justify-center gap-2 border border-slate-300 transition"
+                  className="px-4 py-3 rounded-full bg-white hover:bg-slate-50 text-brand text-sm font-semibold flex items-center justify-center gap-2 border border-slate-300 transition"
                 >
                   <MapPin className="w-4 h-4" />
                   <span>Open Maps</span>
@@ -211,7 +211,7 @@ export default function ContactSection({ preSelectedService = '' }) {
           <div className="lg:col-span-7">
             <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm">
               <div className="mb-6">
-                <span className="text-xs font-bold text-[#0B4A6F] uppercase tracking-wider">
+                <span className="text-xs font-bold text-brand uppercase tracking-wider">
                   Direct Advisory Request
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
@@ -251,7 +251,7 @@ export default function ContactSection({ preSelectedService = '' }) {
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="e.g. Mehedi Hasan"
-                      className="w-full px-4 py-3 text-base border border-slate-300 rounded-xl focus:outline-none focus:border-[#0B4A6F] bg-slate-50/50"
+                      className="w-full px-4 py-3 text-base border border-slate-300 rounded-xl focus:outline-none focus:border-brand bg-slate-50/50"
                     />
                   </div>
 
@@ -264,7 +264,7 @@ export default function ContactSection({ preSelectedService = '' }) {
                       value={organization}
                       onChange={(e) => setOrganization(e.target.value)}
                       placeholder="e.g. Acme Holdings Ltd."
-                      className="w-full px-4 py-3 text-base border border-slate-300 rounded-xl focus:outline-none focus:border-[#0B4A6F] bg-slate-50/50"
+                      className="w-full px-4 py-3 text-base border border-slate-300 rounded-xl focus:outline-none focus:border-brand bg-slate-50/50"
                     />
                   </div>
                 </div>
@@ -280,7 +280,7 @@ export default function ContactSection({ preSelectedService = '' }) {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="contact@company.com"
-                      className="w-full px-4 py-3 text-base border border-slate-300 rounded-xl focus:outline-none focus:border-[#0B4A6F] bg-slate-50/50"
+                      className="w-full px-4 py-3 text-base border border-slate-300 rounded-xl focus:outline-none focus:border-brand bg-slate-50/50"
                     />
                   </div>
 
@@ -294,7 +294,7 @@ export default function ContactSection({ preSelectedService = '' }) {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+880 1XXXXXXXXX"
-                      className="w-full px-4 py-3 text-base border border-slate-300 rounded-xl focus:outline-none focus:border-[#0B4A6F] bg-slate-50/50"
+                      className="w-full px-4 py-3 text-base border border-slate-300 rounded-xl focus:outline-none focus:border-brand bg-slate-50/50"
                     />
                   </div>
                 </div>
@@ -306,7 +306,7 @@ export default function ContactSection({ preSelectedService = '' }) {
                   <select
                     value={serviceRequired}
                     onChange={(e) => setServiceRequired(e.target.value)}
-                    className="w-full px-4 py-3 text-base border border-slate-300 rounded-xl focus:outline-none focus:border-[#0B4A6F] bg-slate-50/50 text-slate-900"
+                    className="w-full px-4 py-3 text-base border border-slate-300 rounded-xl focus:outline-none focus:border-brand bg-slate-50/50 text-slate-900"
                   >
                     {serviceOptions.map((opt) => (
                       <option key={opt} value={opt}>
@@ -326,7 +326,7 @@ export default function ContactSection({ preSelectedService = '' }) {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Describe your organization's specific requirements, timeline, and challenges..."
-                    className="w-full px-4 py-3 text-base border border-slate-300 rounded-xl focus:outline-none focus:border-[#0B4A6F] bg-slate-50/50"
+                    className="w-full px-4 py-3 text-base border border-slate-300 rounded-xl focus:outline-none focus:border-brand bg-slate-50/50"
                   ></textarea>
                 </div>
 
@@ -335,7 +335,7 @@ export default function ContactSection({ preSelectedService = '' }) {
                     Attach Relevant Document (Optional)
                   </label>
                   <div className="flex items-center gap-3">
-                    <label className="cursor-pointer px-5 py-2.5 rounded-full bg-[#EFF6FA] hover:bg-sky-100 text-[#0B4A6F] text-sm font-semibold border border-[#0B4A6F]/20 flex items-center gap-2 transition">
+                    <label className="cursor-pointer px-5 py-2.5 rounded-full bg-ice hover:bg-sky-100 text-brand text-sm font-semibold border border-brand/20 flex items-center gap-2 transition">
                       <Paperclip className="w-4 h-4" />
                       <span>{attachment ? attachment.name : 'Choose File'}</span>
                       <input
@@ -360,7 +360,7 @@ export default function ContactSection({ preSelectedService = '' }) {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 bg-[#0B4A6F] hover:bg-[#083352] text-white font-bold text-base rounded-full shadow-md transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                    className="w-full py-4 bg-brand hover:bg-brand-dark text-white font-bold text-base rounded-full shadow-md transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                   >
                     <Send className="w-4 h-4" />
                     <span>{isSubmitting ? 'Submitting...' : 'Submit Inquiry'}</span>
