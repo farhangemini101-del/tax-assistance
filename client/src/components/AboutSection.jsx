@@ -81,7 +81,7 @@ export default function AboutSection() {
         {/* Summary Overview */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EFF6FA] text-[#0B4A6F] text-sm font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-ice text-brand text-sm font-bold uppercase tracking-wider">
               <Building2 className="w-4 h-4" />
               <span>Firm Overview</span>
             </div>
@@ -104,7 +104,7 @@ export default function AboutSection() {
             <ul className="space-y-3">
               {approaches.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-3 text-base text-slate-700 leading-relaxed">
-                  <CheckCircle className="w-5 h-5 text-[#0B4A6F] shrink-0 mt-1" />
+                  <CheckCircle className="w-5 h-5 text-brand shrink-0 mt-1" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -115,7 +115,7 @@ export default function AboutSection() {
         {/* 4 Core Values */}
         <div className="space-y-8">
           <div className="text-center max-w-2xl mx-auto">
-            <span className="text-sm font-bold text-[#0B4A6F] uppercase tracking-wider">
+            <span className="text-sm font-bold text-brand uppercase tracking-wider">
               Institutional Values
             </span>
             <h3 className="text-3xl font-bold text-slate-900 mt-2">Our Four Core Values</h3>
@@ -131,10 +131,10 @@ export default function AboutSection() {
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-2xl bg-[#0B4A6F] text-white flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-2xl bg-brand text-white flex items-center justify-center">
                         <Icon className="w-6 h-6" />
                       </div>
-                      <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-white text-[#0B4A6F] border border-slate-200">
+                      <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-white text-brand border border-slate-200">
                         {val.badge}
                       </span>
                     </div>

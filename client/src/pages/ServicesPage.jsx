@@ -50,7 +50,7 @@ export default function ServicesPage({ services = [] }) {
         <div className="ice-section rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-xs">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
             <div>
-              <span className="text-xs font-bold text-[#0B4A6F] uppercase tracking-wider">
+              <span className="text-xs font-bold text-brand uppercase tracking-wider">
                 Service Finder
               </span>
               <h2 className="text-2xl font-bold text-slate-900 mt-0.5">
@@ -69,7 +69,7 @@ export default function ServicesPage({ services = [] }) {
               placeholder="Search any tax, audit support, U.S./UK bookkeeping, or legal service..."
               value={globalSearch}
               onChange={(e) => setGlobalSearch(e.target.value)}
-              className="w-full pl-12 pr-4 py-3.5 text-base border border-slate-200 rounded-2xl focus:outline-none focus:border-[#0B4A6F] bg-white"
+              className="w-full pl-12 pr-4 py-3.5 text-base border border-slate-200 rounded-2xl focus:outline-none focus:border-brand bg-white"
             />
           </div>
 
@@ -80,7 +80,7 @@ export default function ServicesPage({ services = [] }) {
                 {matchingDeliverables.length > 0 && (
                   <button
                     onClick={() => setGlobalSearch('')}
-                    className="text-[#0B4A6F] hover:underline"
+                    className="text-brand hover:underline"
                   >
                     Clear Search
                   </button>
@@ -100,14 +100,14 @@ export default function ServicesPage({ services = [] }) {
                           <div className="text-base font-semibold text-slate-900">
                             {match.itemText}
                           </div>
-                          <div className="text-sm text-[#0B4A6F] mt-0.5">
+                          <div className="text-sm text-brand mt-0.5">
                             {match.pillarTitle} · {match.subTitle}
                           </div>
                         </div>
                       </div>
                       <button
                         onClick={() => handleSelectServiceForInquiry(match.itemText)}
-                        className="text-sm font-bold text-[#0B4A6F] hover:underline shrink-0"
+                        className="text-sm font-bold text-brand hover:underline shrink-0"
                       >
                         Inquire
                       </button>
@@ -154,7 +154,7 @@ export default function ServicesPage({ services = [] }) {
 
           <Link
             to="/contact"
-            className="px-7 py-3.5 rounded-full bg-white text-[#0B4A6F] hover:bg-sky-50 font-bold text-base inline-flex items-center gap-2 shrink-0 transition"
+            className="px-7 py-3.5 rounded-full bg-white text-brand hover:bg-sky-50 font-bold text-base inline-flex items-center gap-2 shrink-0 transition"
           >
             <span>Contact Us</span>
             <ArrowRight className="w-4 h-4" />

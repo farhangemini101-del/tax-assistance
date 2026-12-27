@@ -1,14 +1,5 @@
 import React, { useState } from 'react';
-import { 
-  Briefcase, 
-  Calendar, 
-  CheckCircle, 
-  ArrowUpRight, 
-  ShieldCheck, 
-  Star,
-  Clock,
-  Sparkles
-} from 'lucide-react';
+import { Briefcase, Calendar, CheckCircle, Star } from 'lucide-react';
 
 export default function PortfolioSection({ portfolio = [] }) {
   const [selectedYear, setSelectedYear] = useState('2026');
@@ -35,7 +26,7 @@ export default function PortfolioSection({ portfolio = [] }) {
             <Briefcase className="w-3.5 h-3.5 text-blue-600" />
             <span>Track Record & Evolution</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0f2942] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">
             Our Service Portfolio
           </h2>
           <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -55,7 +46,7 @@ export default function PortfolioSection({ portfolio = [] }) {
                   onClick={() => setSelectedYear(item.year)}
                   className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
                     isActive
-                      ? 'bg-[#0f2942] text-white shadow-sm'
+                      ? 'bg-navy text-white shadow-sm'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
                   }`}
                 >

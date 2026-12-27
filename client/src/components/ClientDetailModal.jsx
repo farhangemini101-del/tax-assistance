@@ -1,15 +1,11 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  X, 
-  Building2, 
-  ShieldCheck, 
-  CheckCircle2, 
-  ArrowRight, 
-  Briefcase, 
-  FileText, 
-  Calendar, 
-  Lock,
+import {
+  X,
+  ShieldCheck,
+  CheckCircle2,
+  ArrowRight,
+  Briefcase,
   Landmark,
   Globe2,
   ShoppingBag,
@@ -208,7 +204,7 @@ export default function ClientDetailModal({ client, onClose }) {
       <div className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden z-10">
         
         {/* Header Ribbon */}
-        <div className="bg-[#071526] px-6 sm:px-8 py-6 text-white relative">
+        <div className="bg-night px-6 sm:px-8 py-6 text-white relative">
           <button
             onClick={onClose}
             className="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition"
@@ -227,7 +223,7 @@ export default function ClientDetailModal({ client, onClose }) {
                 />
               </div>
             ) : (
-              <div className="w-16 h-16 rounded-2xl bg-amber-500 text-[#071526] font-black text-xl flex items-center justify-center flex-shrink-0 shadow-md">
+              <div className="w-16 h-16 rounded-2xl bg-amber-500 text-night font-black text-xl flex items-center justify-center flex-shrink-0 shadow-md">
                 {client.name.substring(0, 2).toUpperCase()}
               </div>
             )}
@@ -323,7 +319,7 @@ export default function ClientDetailModal({ client, onClose }) {
             <Link
               to={`/contact?sector=${encodeURIComponent(client.category)}`}
               onClick={onClose}
-              className="w-1/2 sm:w-auto px-5 py-2 rounded-xl bg-[#0f2942] hover:bg-blue-900 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-sm"
+              className="w-1/2 sm:w-auto px-5 py-2 rounded-xl bg-navy hover:bg-blue-900 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-sm"
             >
               <span>Request Mandate</span>
               <ArrowRight className="w-3.5 h-3.5" />

@@ -1,15 +1,12 @@
 import React, { useState } from 'react';
-import { 
-  GraduationCap, 
-  Briefcase, 
-  MapPin, 
-  Clock, 
-  ArrowRight, 
-  CheckCircle2, 
-  UploadCloud, 
-  X, 
-  Sparkles,
-  Award,
+import {
+  GraduationCap,
+  MapPin,
+  Clock,
+  ArrowRight,
+  CheckCircle2,
+  UploadCloud,
+  X,
   AlertCircle
 } from 'lucide-react';
 
@@ -95,7 +92,7 @@ export default function CareerSection({ vacancies = [] }) {
             <GraduationCap className="w-3.5 h-3.5 text-blue-600" />
             <span>Join Our Team</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0f2942] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">
             Build Your Career With Us
           </h2>
           <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -169,7 +166,7 @@ export default function CareerSection({ vacancies = [] }) {
 
                   <button
                     onClick={() => handleOpenApply(job)}
-                    className="self-start lg:self-auto px-6 py-2.5 bg-[#0f2942] hover:bg-blue-900 text-white font-bold text-xs rounded-xl shadow transition flex items-center gap-2"
+                    className="self-start lg:self-auto px-6 py-2.5 bg-navy hover:bg-blue-900 text-white font-bold text-xs rounded-xl shadow transition flex items-center gap-2"
                   >
                     <span>Apply Now</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -337,7 +334,7 @@ export default function CareerSection({ vacancies = [] }) {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-2.5 bg-[#0f2942] hover:bg-blue-900 text-white font-bold text-xs rounded-xl shadow transition disabled:opacity-50"
+                    className="w-full py-2.5 bg-navy hover:bg-blue-900 text-white font-bold text-xs rounded-xl shadow transition disabled:opacity-50"
                   >
                     {isSubmitting ? 'Submitting Application...' : 'Submit Job Application'}
                   </button>

@@ -1,5 +1,113 @@
 @import "tailwindcss";
 
+/* Brand colors, taken from the RHA logo: sky #35B1FC, green #5F8B2C, ink #35252F.
+   brand and brand-green are darker shades that stay readable on white. */
+@theme {
+  --color-brand: #0B6CA8;
+  --color-brand-dark: #084B77;
+  --color-brand-sky: #35B1FC;
+  --color-brand-green: #4B7420;
+  --color-ink: #35252F;
+  --color-navy: #082F49;
+  --color-night: #061B29;
+  --color-ice: #F1F8FD;
+  --color-ice-strong: #C9E8FE;
+
+  /* Tailwind's stock palettes, remapped so older pages follow the logo too */
+  --color-blue-50: #F1F8FE;
+  --color-blue-100: #DDF0FE;
+  --color-blue-200: #BBE2FE;
+  --color-blue-300: #84CCFD;
+  --color-blue-400: #35B1FC;
+  --color-blue-500: #1695E6;
+  --color-blue-600: #0B77BE;
+  --color-blue-700: #0A639F;
+  --color-blue-800: #0A5080;
+  --color-blue-900: #0A4064;
+  --color-blue-950: #072B45;
+  --color-amber-50: #F4F9EC;
+  --color-amber-100: #E5F2D3;
+  --color-amber-200: #CCE5AB;
+  --color-amber-300: #ABD278;
+  --color-amber-400: #8ABA4E;
+  --color-amber-500: #6EA035;
+  --color-amber-600: #557F28;
+  --color-amber-700: #446620;
+  --color-amber-800: #38511E;
+  --color-amber-900: #30451D;
+  --color-amber-950: #17260B;
+  --color-sky-50: var(--color-blue-50);
+  --color-sky-100: var(--color-blue-100);
+  --color-sky-200: var(--color-blue-200);
+  --color-sky-300: var(--color-blue-300);
+  --color-sky-400: var(--color-blue-400);
+  --color-sky-500: var(--color-blue-500);
+  --color-sky-600: var(--color-blue-600);
+  --color-sky-700: var(--color-blue-700);
+  --color-sky-800: var(--color-blue-800);
+  --color-sky-900: var(--color-blue-900);
+  --color-sky-950: var(--color-blue-950);
+  --color-indigo-50: var(--color-blue-50);
+  --color-indigo-100: var(--color-blue-100);
+  --color-indigo-200: var(--color-blue-200);
+  --color-indigo-300: var(--color-blue-300);
+  --color-indigo-400: var(--color-blue-400);
+  --color-indigo-500: var(--color-blue-500);
+  --color-indigo-600: var(--color-blue-600);
+  --color-indigo-700: var(--color-blue-700);
+  --color-indigo-800: var(--color-blue-800);
+  --color-indigo-900: var(--color-blue-900);
+  --color-indigo-950: var(--color-blue-950);
+  --color-cyan-50: var(--color-blue-50);
+  --color-cyan-100: var(--color-blue-100);
+  --color-cyan-200: var(--color-blue-200);
+  --color-cyan-300: var(--color-blue-300);
+  --color-cyan-400: var(--color-blue-400);
+  --color-cyan-500: var(--color-blue-500);
+  --color-cyan-600: var(--color-blue-600);
+  --color-cyan-700: var(--color-blue-700);
+  --color-cyan-800: var(--color-blue-800);
+  --color-cyan-900: var(--color-blue-900);
+  --color-cyan-950: var(--color-blue-950);
+  --color-purple-50: var(--color-blue-50);
+  --color-purple-100: var(--color-blue-100);
+  --color-purple-200: var(--color-blue-200);
+  --color-purple-300: var(--color-blue-300);
+  --color-purple-400: var(--color-blue-400);
+  --color-purple-500: var(--color-blue-500);
+  --color-purple-600: var(--color-blue-600);
+  --color-purple-700: var(--color-blue-700);
+  --color-purple-800: var(--color-blue-800);
+  --color-purple-900: var(--color-blue-900);
+  --color-purple-950: var(--color-blue-950);
+  --color-yellow-50: var(--color-amber-50);
+  --color-yellow-100: var(--color-amber-100);
+  --color-yellow-200: var(--color-amber-200);
+  --color-yellow-300: var(--color-amber-300);
+  --color-yellow-400: var(--color-amber-400);
+  --color-yellow-500: var(--color-amber-500);
+  --color-yellow-600: var(--color-amber-600);
+  --color-yellow-700: var(--color-amber-700);
+  --color-yellow-800: var(--color-amber-800);
+  --color-yellow-900: var(--color-amber-900);
+  --color-yellow-950: var(--color-amber-950);
+  --color-emerald-50: var(--color-amber-50);
+  --color-emerald-100: var(--color-amber-100);
+  --color-emerald-200: var(--color-amber-200);
+  --color-emerald-300: var(--color-amber-300);
+  --color-emerald-400: var(--color-amber-400);
+  --color-emerald-500: var(--color-amber-500);
+  --color-emerald-600: var(--color-amber-600);
+  --color-emerald-700: var(--color-amber-700);
+  --color-emerald-800: var(--color-amber-800);
+  --color-emerald-900: var(--color-amber-900);
+  --color-emerald-950: var(--color-amber-950);
+}
+
+/* The logo gradient (decoration) and a darker one that white text can sit on */
+.logo-gradient { background: linear-gradient(90deg, #35B1FC, #5F8B2C); }
+.brand-gradient { background: linear-gradient(90deg, #0B6CA8, #4B7420); }
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -8,7 +116,7 @@
   }
 
   body {
-    @apply bg-white text-slate-900 antialiased selection:bg-[#0B4A6F] selection:text-white;
+    @apply bg-white text-slate-900 antialiased selection:bg-brand selection:text-white;
     font-size: 18px;
     line-height: 1.7;
   }
@@ -20,54 +128,16 @@
 }
 
 /* Custom Corporate Glass & Gradient Utility inspired by rrh.com.bd */
-.glass-nav {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
 .navy-gradient {
-  background: linear-gradient(135deg, #061923 0%, #0B4A6F 55%, #083352 100%);
+  background: linear-gradient(135deg, #061B29 0%, #0A4F7A 60%, #2F5A1F 100%);
 }
 
 .rrh-hero-gradient {
-  background: linear-gradient(135deg, #061923 0%, #0B4A6F 60%, #103A5C 100%);
+  background: linear-gradient(135deg, #061B29 0%, #0A4F7A 60%, #2F5A1F 100%);
 }
 
 .ice-section {
-  background-color: #F0F7FC;
-}
-
-/* rrh.com.bd Shimmer Light Sweep */
-@keyframes rrhShimmer {
-  0% {
-    transform: translateX(-140%) skewX(-20deg);
-  }
-  100% {
-    transform: translateX(240%) skewX(-20deg);
-  }
-}
-
-.rrh-shimmer-sweep {
-  animation: rrhShimmer 4.5s ease-in-out infinite;
-}
-
-/* rrh.com.bd Vertical Brand Marquee inside Expanding Accordion */
-@keyframes presenceVerticalMarquee {
-  0% {
-    transform: translateY(0%);
-  }
-  100% {
-    transform: translateY(-50%);
-  }
-}
-
-.presence-brand-marquee {
-  animation: presenceVerticalMarquee 22s linear infinite;
-}
-
-.presence-brand-marquee:hover {
-  animation-play-state: paused;
+  background-color: var(--color-ice);
 }
 
 /* Hero Slide Entrance Animation */
@@ -114,14 +184,91 @@
   background: #94a3b8;
 }
 
-/* Infinite Horizontal Marquee Animation */
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
+/* ---------- Homepage (layout modelled on rrh.com.bd) ----------
+   Sizes are in px because the root font size is 18px. */
+.home-container {
+  /* Same edges as the Navbar row */
+  @apply w-full max-w-[1760px] mx-auto px-[16px] md:px-[40px] xl:px-[64px];
 }
 
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 30s linear infinite;
+.home-label {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-brand-green);
+}
+
+.home-title {
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--color-brand);
+}
+
+@media (min-width: 1024px) {
+  .home-label { font-size: 20px; }
+  .home-title { font-size: 36px; }
+}
+
+@media (min-width: 1280px) {
+  .home-label { font-size: 22px; }
+  .home-title { font-size: 40px; }
+}
+
+@keyframes homeProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.home-progress {
+  transform-origin: left;
+  animation: homeProgress 6s linear forwards;
+}
+
+@keyframes homeHeroRise {
+  from { opacity: 0; transform: translateY(56px); }
+  to { opacity: 1; transform: none; }
+}
+
+.home-hero-rise {
+  animation: homeHeroRise 0.9s 0.25s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes homeSweep {
+  0% { opacity: 0; transform: translateX(-160%) skewX(-20deg); }
+  15%, 85% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(260%) skewX(-20deg); }
+}
+
+.home-sweep {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50%;
+  opacity: 0;
+  filter: blur(3px);
+  mix-blend-mode: screen;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.16) 44%, rgba(255, 255, 255, 0.38) 50%, rgba(255, 255, 255, 0.16) 56%, transparent 100%);
+}
+
+.home-fade-in { animation: heroFadeUp 0.6s 0.25s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+
+.home-sweep-run { animation: homeSweep 1.6s 0.5s ease-in-out; }
+.group:hover .home-sweep-run { animation: homeSweepHover 1.3s ease-in-out; }
+
+@keyframes homeSweepHover {
+  0% { opacity: 0; transform: translateX(-160%) skewX(-20deg); }
+  15%, 85% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(260%) skewX(-20deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-progress,
+  .home-hero-rise,
+  .home-fade-in,
+  .home-sweep-run,
+  .group:hover .home-sweep-run { animation: none; }
 }

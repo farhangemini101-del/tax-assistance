@@ -1,15 +1,12 @@
 import React from 'react';
-import { 
-  X, 
-  Download, 
-  Calendar, 
-  FileText, 
-  CheckCircle2, 
-  ShieldCheck, 
-  Sparkles, 
-  ExternalLink,
-  MessageSquare,
-  Tag
+import {
+  X,
+  Download,
+  Calendar,
+  CheckCircle2,
+  ShieldCheck,
+  Sparkles,
+  MessageSquare
 } from 'lucide-react';
 
 export default function ResourcePreviewModal({ resource, onClose, onConsult }) {
@@ -128,7 +125,7 @@ export default function ResourcePreviewModal({ resource, onClose, onConsult }) {
             onClick={() => {
               alert(`Downloading "${resource.title}" (${resource.format} - ${resource.size}) from repository.`);
             }}
-            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#0f2942] hover:bg-blue-900 text-white text-xs font-black shadow transition flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-navy hover:bg-blue-900 text-white text-xs font-black shadow transition flex items-center justify-center gap-2"
           >
             <Download className="w-4 h-4" />
             <span>Download Full Document</span>

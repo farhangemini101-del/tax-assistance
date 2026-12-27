@@ -1,0 +1,62 @@
+# Architecture
+
+## Modules
+- **Client** (`client/`): single-page app. `main.jsx` renders `App`, which owns the router and shared data.
+- **API** (`server/`): `index.js` builds and exports the Express app; `routes/api.js` holds all handlers, upload setup and admin auth.
+- **Vercel bridge** (`api/index.js`): re-exports the Express app as a serverless function.
+
+## Request and data flow
+1. `App` calls seven endpoints together on mount: firm, services, portfolio, clients, team, library, vacancies.
+2. The results go to pages as props. One network or JSON parse failure leaves all of them empty, because they share one `Promise.all`. `App` sets `loading` but renders no loading state.
+3. `HomePage` uses only the `team` prop; its other content is in hardcoded arrays.
+4. `ContactSection` and `CareerSection` post multipart forms. `AdminPage` does its own fetching.
+5. Firm, services, portfolio, team and vacancies always come from `server/data/seedData.js`. Clients and library use MySQL if a pool exists, otherwise seed data.
+
+`AppContent` hides `Navbar`, `Footer` and `StatutoryCommandWidget` on `/admin` and `/cms`.
+
+## Databases
+- `initMySQL` creates the database and tables, then seeds. On connection failure the pool stays null and handlers use their fallback.
+- `connectDB` also attempts MongoDB, but no route uses the Mongoose models or their JSON-file helpers in `server/models/`.
+- Startup does not wait for either connection, so early requests can hit the fallback path.
+
+## Auth
+- `POST /api/admin/login` checks a fixed username list and one password, then issues a random token.
+- Tokens live in the in-memory `activeAdminSessions` map, with no expiry. A restart logs everyone out. On Vercel, sessions may fail between instances (UNVERIFIED in production).
+- `AdminPage` stores the token as `ta_cms_token` in localStorage or sessionStorage and sends it as a Bearer header. `verifyAdminAuth` guards admin endpoints.
+- Known problems:
+  - The password has a hardcoded fallback in `server/routes/api.js`.
+  - The public login screen in `AdminPage` can reveal and autofill default credentials (`showCredHelper`).
+  - `/uploads` is served publicly, including CVs, and multer has no file-type filter.
+  - CORS allows every origin, and login has no rate limit.
+
+## Environment variables
+Names taken from code; there is no `.env.example`.
+- `PORT`, `NODE_ENV`, `VERCEL`
+- `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE`
+- `MONGODB_URI`
+- `ADMIN_PASSWORD`
+
+## Deployment
+- Vercel installs root and client packages, builds `client/dist`, and rewrites `/api/*` and `/uploads/*` to the function. Everything else goes to `index.html`.
+- Vercel uploads go to the temp directory, so they are not durable.
+- Outside Vercel, `server/index.js` serves `client/dist` if it exists at startup.
+- Live hosting and which databases are configured there: UNVERIFIED.
+
+## External services
+- Google Fonts (Inter, Poppins), loaded in `client/index.html`
+- Google Maps and WhatsApp links in `ContactSection`; no email service or analytics was found in the server code
+
+## Design direction
+Reference: https://rrh.com.bd/ (homepage compared at 1440x810 on 2026-12-27). Copy the layout rhythm and interactions, never its logo, photos, text or statistics.
+
+Content rules from the client: keep "RHA Advisory & Co." as the main heading, keep body text at 18px or more, and never say the firm itself provides statutory audits.
+
+Work goes page by page, with approval between pages:
+- Done: Home (`/`), header and its menus, footer alignment.
+- To do: Services and service details, About, Team, Contact, Clients and Portfolio, Library, Career.
+
+Reusable pieces: `components/MotionReveal.jsx`, and `home-container`, `home-label`, `home-title` in `client/src/index.css`.
+
+Intentional homepage differences: colors from the RHA logo, four service cards instead of three, 18px body text, and still photos instead of video.
+
+Inner pages of the reference: UNVERIFIED.

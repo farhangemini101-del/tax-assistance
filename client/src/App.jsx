@@ -122,8 +122,8 @@ function AppContent({ firmInfo, services, portfolio, clients, team, libraryResou
           />
         </Routes>
       </main>
-      {/* Global Interactive Statutory Compliance Desk */}
-      {!isAdminRoute && <StatutoryCommandWidget />}
+      {/* Compliance Desk pill; hidden on the homepage, where it covered content */}
+      {!isAdminRoute && location.pathname !== '/' && <StatutoryCommandWidget />}
 
       {/* Hide public Footer on CMS Admin routes */}
       {!isAdminRoute && <Footer />}

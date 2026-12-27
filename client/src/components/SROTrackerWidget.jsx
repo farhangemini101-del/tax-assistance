@@ -1,16 +1,5 @@
 import React, { useState } from 'react';
-import { 
-  FileText, 
-  Search, 
-  Download, 
-  ExternalLink, 
-  Calendar, 
-  CheckCircle2, 
-  Landmark, 
-  Building,
-  ShieldCheck,
-  Scale
-} from 'lucide-react';
+import { ExternalLink, Calendar, Scale } from 'lucide-react';
 import TiltCard from './TiltCard';
 
 export default function SROTrackerWidget({ onRequestSRO }) {

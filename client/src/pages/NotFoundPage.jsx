@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
-import { Home, ArrowLeft } from 'lucide-react';
+import { Home } from 'lucide-react';
 
 export default function NotFoundPage() {
   return (
@@ -21,7 +21,7 @@ export default function NotFoundPage() {
           </p>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0f2942] hover:bg-blue-900 text-white font-bold text-xs shadow transition"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-navy hover:bg-blue-900 text-white font-bold text-xs shadow transition"
           >
             <Home className="w-4 h-4" />
             <span>Return to Homepage</span>
