@@ -82,7 +82,7 @@ export default function TeamSection({ team = [], onBookConsultation }) {
                 Our Senior Management Team — <strong>Mehedi Hasan</strong> and <strong>Rahatul Jannat Anni</strong> — guides RHA Advisory &amp; Co. (Tax Assistance) with technical rigor, ethical discipline, and dedicated client partnership.
               </p>
 
-              <p className="text-sm sm:text-base text-slate-500">
+              <p className="text-base text-slate-500">
                 Click any portrait card to view their full executive profile, credentials, and direct contact options.
               </p>
 
@@ -131,7 +131,7 @@ export default function TeamSection({ team = [], onBookConsultation }) {
                     {/* Subtle Top-Right Badge */}
                     {isFounder && (
                       <div className="pointer-events-none absolute top-4 right-4 z-[2]">
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold px-3 py-1 rounded-full bg-blue-950/90 text-amber-300 border border-amber-500/40 backdrop-blur-md shadow">
+                        <span className="inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full bg-blue-950/90 text-amber-300 border border-amber-500/40 backdrop-blur-md shadow">
                           <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
                           <span>Dhaka Taxes Bar</span>
                         </span>
@@ -140,7 +140,7 @@ export default function TeamSection({ team = [], onBookConsultation }) {
 
                     {/* Bottom Name + Italic Role Overlay (Exact rrh.com.bd style) */}
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] flex flex-col justify-end px-5 pb-7">
-                      <span className="text-[11px] font-bold uppercase tracking-widest text-amber-400 mb-1">
+                      <span className="text-xs font-bold uppercase tracking-widest text-amber-400 mb-1">
                         {isFounder ? 'Founder & CEO' : 'Corporate Secretarial'}
                       </span>
                       <h3
@@ -196,7 +196,7 @@ export default function TeamSection({ team = [], onBookConsultation }) {
                         <div className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                           {stat.count}
                         </div>
-                        <div className="text-sm sm:text-base font-medium text-sky-100 leading-snug">
+                        <div className="text-base font-medium text-sky-100 leading-snug">
                           {stat.label}
                         </div>
                       </div>
@@ -247,7 +247,7 @@ export default function TeamSection({ team = [], onBookConsultation }) {
                           {p.title}
                         </h4>
 
-                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        <p className="text-base text-slate-600 leading-relaxed">
                           {p.desc}
                         </p>
                       </div>

@@ -14,16 +14,16 @@ export default function ResourcePreviewModal({ resource, onClose, onConsult }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs">
-      <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl border border-slate-200 animate-in fade-in zoom-in duration-200">
+      <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90dvh] overflow-hidden flex flex-col shadow-2xl border border-slate-200 animate-in fade-in zoom-in duration-200">
         
         {/* Modal Header */}
         <div className="bg-[#0b1e33] text-white p-6 flex items-start justify-between flex-shrink-0">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
+              <span className="text-xs font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
                 {resource.category}
               </span>
-              <span className="text-[11px] font-mono text-amber-400 flex items-center gap-1">
+              <span className="text-xs font-mono text-amber-400 flex items-center gap-1">
                 <Calendar className="w-3 h-3" />
                 {resource.year} Publication
               </span>
@@ -47,19 +47,19 @@ export default function ResourcePreviewModal({ resource, onClose, onConsult }) {
           {/* Metadata Bar */}
           <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
             <div>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Format</span>
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">Format</span>
               <span className="text-xs font-extrabold text-slate-800 mt-0.5 block">{resource.format}</span>
             </div>
             <div>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">File Size</span>
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">File Size</span>
               <span className="text-xs font-extrabold text-slate-800 mt-0.5 block">{resource.size}</span>
             </div>
             <div>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Target Audience</span>
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">Target Audience</span>
               <span className="text-xs font-extrabold text-blue-700 mt-0.5 block">CFOs & Tax Leads</span>
             </div>
             <div>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Bar Verified</span>
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">Bar Verified</span>
               <span className="text-xs font-extrabold text-emerald-600 mt-0.5 flex items-center justify-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Verified</span>
@@ -72,7 +72,7 @@ export default function ResourcePreviewModal({ resource, onClose, onConsult }) {
             <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2">
               Statutory Executive Summary
             </h4>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-slate-600 leading-relaxed">
               {resource.description}
             </p>
           </div>
@@ -102,7 +102,7 @@ export default function ResourcePreviewModal({ resource, onClose, onConsult }) {
           </div>
 
           {/* Advisory Notice */}
-          <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200/80 text-[11px] text-amber-900 flex items-start gap-2">
+          <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900 flex items-start gap-2">
             <ShieldCheck className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
             <span>
               Disclaimer: This publication is prepared for general informational purposes under professional standards. For specific corporate transactions, direct legal consultation is recommended.

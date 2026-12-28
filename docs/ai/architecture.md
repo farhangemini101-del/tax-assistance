@@ -53,10 +53,12 @@ Content rules from the client: keep "RHA Advisory & Co." as the main heading, ke
 
 Work goes page by page, with approval between pages:
 - Done: Home (`/`), header and its menus, footer alignment.
-- To do: Services and service details, About, Team, Contact, Clients and Portfolio, Library, Career.
+- Awaiting approval: About (`/about`), modelled on https://rrh.com.bd/about. It still has placeholders: the wide photo (Dhaka skyline instead of a team photo) and the dummy leadership cards. Both are marked `PLACEHOLDER` in `components/AboutSection.jsx`.
+- Awaiting approval: Who We Are (`/firm-profile`), modelled on https://rrh.com.bd/firm-profile. The booklet text is a draft based on `seedData.js`; the client has not reviewed it. On phones it shows one page at a time (the reference shows a tiny spread).
+- To do: Services and service details, Team, Contact, Clients and Portfolio, Library, Career.
 
 Reusable pieces: `components/MotionReveal.jsx`, and `home-container`, `home-label`, `home-title` in `client/src/index.css`.
 
 Intentional homepage differences: colors from the RHA logo, four service cards instead of three, 18px body text, and still photos instead of video.
 
-Inner pages of the reference: UNVERIFIED.
+Inner pages of the reference other than About and Firm Profile: UNVERIFIED.

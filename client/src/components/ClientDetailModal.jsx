@@ -193,7 +193,7 @@ export default function ClientDetailModal({ client, onClose }) {
   const Icon = meta.icon;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex p-4 sm:p-6 overflow-y-auto animate-in fade-in duration-200">
       {/* Backdrop */}
       <div 
         className="fixed inset-0 bg-slate-950/75 backdrop-blur-sm transition-opacity"
@@ -201,19 +201,20 @@ export default function ClientDetailModal({ client, onClose }) {
       ></div>
 
       {/* Modal Card */}
-      <div className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden z-10">
+      <div className="relative m-auto w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden z-10">
         
         {/* Header Ribbon */}
-        <div className="bg-night px-6 sm:px-8 py-6 text-white relative">
+        <div className="bg-night px-4 sm:px-8 py-6 text-white relative">
           <button
             onClick={onClose}
-            className="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition"
+            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition"
             title="Close Window"
+            aria-label="Close"
           >
             <X className="w-4 h-4" />
           </button>
 
-          <div className="flex items-center gap-4 pr-8">
+          <div className="flex max-sm:flex-col items-start sm:items-center gap-3 sm:gap-4 pr-10">
             {client.logo ? (
               <div className="w-16 h-16 rounded-2xl bg-white p-2 shadow-md flex items-center justify-center flex-shrink-0">
                 <img 
@@ -230,11 +231,11 @@ export default function ClientDetailModal({ client, onClose }) {
 
             <div>
               <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border ${meta.badgeColor}`}>
+                <span className={`px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider border ${meta.badgeColor}`}>
                   {meta.title}
                 </span>
                 {client.priority === '1st' && (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
                     Tier 1 Partner
                   </span>
                 )}
@@ -242,7 +243,7 @@ export default function ClientDetailModal({ client, onClose }) {
               <h3 className="text-lg sm:text-xl font-black text-white tracking-tight leading-snug">
                 {client.name}
               </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-sm text-slate-400 mt-0.5">
                 Official Institutional Mandate • Tax Assistance Advisory Portfolio
               </p>
             </div>
@@ -250,10 +251,10 @@ export default function ClientDetailModal({ client, onClose }) {
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 sm:p-8 space-y-6 max-h-[70vh] overflow-y-auto">
+        <div className="p-4 sm:p-8 space-y-6">
           
           {/* Executive Overview Box */}
-          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3.5">
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex max-sm:flex-col items-start gap-3 sm:gap-3.5">
             <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 border ${meta.color}`}>
               <Icon className="w-5 h-5" />
             </div>
@@ -261,7 +262,7 @@ export default function ClientDetailModal({ client, onClose }) {
               <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider">
                 Industry Vertical & Compliance Framework
               </h4>
-              <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+              <p className="text-sm text-slate-600 mt-1 leading-relaxed">
                 Institutional engagement executed under the statutory regulations of the{' '}
                 <span className="font-semibold text-slate-900">{meta.regulatoryBody}</span> and aligned with international accounting benchmarks.
               </p>
@@ -270,12 +271,12 @@ export default function ClientDetailModal({ client, onClose }) {
 
           {/* Practice Mandate & Deliverables */}
           <div>
-            <div className="flex items-center justify-between mb-3">
+            <div className="flex flex-wrap items-center justify-between gap-1 mb-3">
               <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
                 <Briefcase className="w-4 h-4 text-blue-600" />
                 <span>Standard Engagement Scope for this Sector</span>
               </h4>
-              <span className="text-[11px] text-slate-400 font-medium">Verified Practice Scope</span>
+              <span className="text-xs text-slate-400 font-medium">Verified Practice Scope</span>
             </div>
 
             <div className="grid grid-cols-1 gap-2.5">
@@ -292,7 +293,7 @@ export default function ClientDetailModal({ client, onClose }) {
           </div>
 
           {/* Confidentiality & Integrity Guarantee */}
-          <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 text-[11px] text-amber-950 flex items-start gap-3">
+          <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 text-xs text-amber-950 flex items-start gap-3">
             <ShieldCheck className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
             <div className="leading-relaxed">
               <span className="font-bold">Strict Professional Privilege & Ethical Code:</span>{' '}
@@ -304,7 +305,7 @@ export default function ClientDetailModal({ client, onClose }) {
 
         {/* Modal Footer */}
         <div className="bg-slate-50 border-t border-slate-200 px-6 sm:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <span className="text-[11px] text-slate-500 text-center sm:text-left">
+          <span className="text-xs text-slate-500 text-center sm:text-left">
             Seeking advisory in this industry?
           </span>
 

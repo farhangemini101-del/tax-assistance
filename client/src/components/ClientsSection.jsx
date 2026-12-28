@@ -245,7 +245,7 @@ export default function ClientsSection({ clients = [] }) {
             Trusted by Market Leaders Across Bangladesh
           </h2>
 
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+          <p className="text-slate-600 text-base leading-relaxed">
             From premier commercial banks and multinational corporations to international NGOs, pharmaceutical giants, and over 250+ private family offices, our partners rely on Tax Assistance (TA) for precision audit, taxation, and regulatory compliance.
           </p>
         </div>
@@ -258,7 +258,7 @@ export default function ClientsSection({ clients = [] }) {
             </div>
             <div className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">40+</div>
             <div className="text-xs font-bold text-slate-900 mt-1">Corporate Clients</div>
-            <div className="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">Banks & Multinationals</div>
+            <div className="text-xs text-slate-500 mt-0.5">Banks & Multinationals</div>
           </TiltCard>
 
           <TiltCard maxTilt={8} className="p-4 sm:p-6 rounded-3xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-md transition">
@@ -267,7 +267,7 @@ export default function ClientsSection({ clients = [] }) {
             </div>
             <div className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">10</div>
             <div className="text-xs font-bold text-slate-900 mt-1">Industry Sectors</div>
-            <div className="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">Banking, FMCG, Textiles</div>
+            <div className="text-xs text-slate-500 mt-0.5">Banking, FMCG, Textiles</div>
           </TiltCard>
 
           <TiltCard maxTilt={8} className="p-4 sm:p-6 rounded-3xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-md transition">
@@ -276,7 +276,7 @@ export default function ClientsSection({ clients = [] }) {
             </div>
             <div className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">250+</div>
             <div className="text-xs font-bold text-slate-900 mt-1">HNWI Returns</div>
-            <div className="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">Directors & Expats</div>
+            <div className="text-xs text-slate-500 mt-0.5">Directors & Expats</div>
           </TiltCard>
 
           <TiltCard maxTilt={8} className="p-4 sm:p-6 rounded-3xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-md transition">
@@ -285,7 +285,7 @@ export default function ClientsSection({ clients = [] }) {
             </div>
             <div className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">100%</div>
             <div className="text-xs font-bold text-slate-900 mt-1">Statutory Adherence</div>
-            <div className="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">NBR Zero Default Record</div>
+            <div className="text-xs text-slate-500 mt-0.5">NBR Zero Default Record</div>
           </TiltCard>
         </div>
 
@@ -321,7 +321,7 @@ export default function ClientsSection({ clients = [] }) {
             <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 rounded-2xl border border-slate-200 w-full lg:w-auto">
               <button
                 onClick={() => setActiveViewMode('grouped')}
-                className={`flex-1 sm:flex-initial px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                className={`flex-1 sm:flex-initial px-3 sm:px-3.5 py-2.5 lg:py-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                   activeViewMode === 'grouped'
                     ? 'bg-navy text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
@@ -334,7 +334,7 @@ export default function ClientsSection({ clients = [] }) {
 
               <button
                 onClick={() => setActiveViewMode('matrix')}
-                className={`flex-1 sm:flex-initial px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                className={`flex-1 sm:flex-initial px-3 sm:px-3.5 py-2.5 lg:py-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                   activeViewMode === 'matrix'
                     ? 'bg-navy text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
@@ -347,7 +347,7 @@ export default function ClientsSection({ clients = [] }) {
 
               <button
                 onClick={() => setActiveViewMode('featured')}
-                className={`flex-1 sm:flex-initial px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                className={`flex-1 sm:flex-initial px-3 sm:px-3.5 py-2.5 lg:py-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                   activeViewMode === 'featured'
                     ? 'bg-navy text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
@@ -375,14 +375,14 @@ export default function ClientsSection({ clients = [] }) {
                   setSelectedCategory(opt.name);
                   if (activeViewMode === 'featured') setActiveViewMode('matrix');
                 }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${
+                className={`px-3 py-2.5 lg:py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${
                   selectedCategory === opt.name
                     ? 'bg-navy text-white shadow-xs'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80'
                 }`}
               >
                 <span>{opt.name}</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                <span className={`text-xs px-1.5 py-0.2 rounded-full ${
                   selectedCategory === opt.name
                     ? 'bg-white/20 text-white font-black'
                     : 'bg-slate-200 text-slate-700'
@@ -405,11 +405,11 @@ export default function ClientsSection({ clients = [] }) {
               return (
                 <div 
                   key={sector.id} 
-                  className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-6"
+                  className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-3 sm:p-8 space-y-6"
                 >
                   {/* Sector Header Banner */}
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
-                    <div className="flex items-start gap-4">
+                    <div className="flex max-sm:flex-col items-start gap-3 sm:gap-4">
                       <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${sector.accent} text-white flex items-center justify-center flex-shrink-0 shadow-md`}>
                         <Icon className="w-6 h-6" />
                       </div>
@@ -418,11 +418,11 @@ export default function ClientsSection({ clients = [] }) {
                           <h3 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
                             {sector.title}
                           </h3>
-                          <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-black border ${sector.badgeBg}`}>
+                          <span className={`px-2.5 py-0.5 rounded-full text-xs font-black border ${sector.badgeBg}`}>
                             {sector.clients.length} Mandates
                           </span>
                         </div>
-                        <p className="text-xs text-slate-600 leading-relaxed max-w-4xl">
+                        <p className="text-sm text-slate-600 leading-relaxed max-w-4xl">
                           {sector.description}
                         </p>
                       </div>
@@ -438,16 +438,16 @@ export default function ClientsSection({ clients = [] }) {
                   </div>
 
                   {/* Sector Client Cards Grid — Large Clear Logos & Company Names */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-6">
                     {sector.clients.map((client) => (
                       <div
                         key={client.id}
                         onClick={() => setInspectingClient(client)}
-                        className="group p-6 rounded-3xl bg-slate-50/70 hover:bg-white border border-slate-200/80 hover:border-brand/40 transition-all shadow-xs hover:shadow-lg cursor-pointer flex flex-col justify-between gap-4"
+                        className="group min-w-0 p-2.5 sm:p-6 rounded-2xl sm:rounded-3xl bg-slate-50/70 hover:bg-white border border-slate-200/80 hover:border-brand/40 transition-all shadow-xs hover:shadow-lg cursor-pointer flex flex-col justify-between gap-4"
                       >
                         <div className="space-y-4">
                           {client.logo ? (
-                            <div className="w-full h-28 rounded-2xl bg-white border border-slate-200/80 p-4 flex items-center justify-center shadow-2xs group-hover:scale-[1.03] transition-transform duration-300">
+                            <div className="w-full h-24 sm:h-28 rounded-xl sm:rounded-2xl bg-white border border-slate-200/80 p-2 sm:p-4 flex items-center justify-center shadow-2xs group-hover:scale-[1.03] transition-transform duration-300">
                               <img 
                                 src={client.logo} 
                                 alt={client.name} 
@@ -455,23 +455,23 @@ export default function ClientsSection({ clients = [] }) {
                               />
                             </div>
                           ) : (
-                            <div className="w-full h-28 rounded-2xl bg-[#0B2D40] text-amber-300 border border-brand/40 font-black text-3xl tracking-wider flex items-center justify-center shadow-2xs group-hover:scale-[1.03] transition-transform duration-300">
+                            <div className="w-full h-24 sm:h-28 rounded-xl sm:rounded-2xl bg-[#0B2D40] text-amber-300 border border-brand/40 font-black text-3xl tracking-wider flex items-center justify-center shadow-2xs group-hover:scale-[1.03] transition-transform duration-300">
                               {client.name.substring(0, 2).toUpperCase()}
                             </div>
                           )}
 
                           <div className="min-w-0">
-                            <h4 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-brand transition leading-snug">
+                            <h4 className="text-[14px] min-[480px]:text-base sm:text-lg break-words font-bold text-slate-900 group-hover:text-brand transition leading-snug">
                               {client.name}
                             </h4>
-                            <span className="text-xs sm:text-sm text-slate-600 font-medium block mt-1">
+                            <span className="text-sm text-slate-600 font-medium block mt-1">
                               {sector.shortTitle}
                             </span>
                           </div>
                         </div>
 
                         {/* Bottom Row */}
-                        <div className="pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs sm:text-sm">
+                        <div className="pt-3 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 text-sm">
                           <span className={`font-bold ${
                             client.priority === '1st' 
                               ? 'text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200' 
@@ -500,7 +500,7 @@ export default function ClientsSection({ clients = [] }) {
         {/* ========================================================================= */}
         {activeViewMode === 'matrix' && (
           <div className="space-y-6 animate-in fade-in duration-300">
-            <div className="flex items-center justify-between text-xs text-slate-500 px-1">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-slate-500 px-1">
               <span>Showing <strong>{filteredClients.length}</strong> matching clients</span>
               <span>Category: <strong>{selectedCategory}</strong></span>
             </div>
@@ -509,7 +509,7 @@ export default function ClientsSection({ clients = [] }) {
               <div className="bg-white rounded-3xl p-16 text-center border border-slate-200 text-slate-500">
                 <Search className="w-8 h-8 mx-auto text-slate-300 mb-3" />
                 <h4 className="text-sm font-bold text-slate-800">No matching clients found</h4>
-                <p className="text-xs text-slate-500 mt-1">Try clearing your search query or selecting "All" categories.</p>
+                <p className="text-sm text-slate-500 mt-1">Try clearing your search query or selecting "All" categories.</p>
                 <button
                   onClick={() => { setSearch(''); setSelectedCategory('All'); }}
                   className="mt-4 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl"
@@ -518,17 +518,17 @@ export default function ClientsSection({ clients = [] }) {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-6">
                 {filteredClients.map((client) => (
                   <div
                     key={client.id}
                     onClick={() => setInspectingClient(client)}
-                    className="group p-6 rounded-3xl bg-white border border-slate-200 shadow-xs hover:shadow-lg hover:border-brand/50 transition cursor-pointer flex flex-col justify-between gap-4"
+                    className="group min-w-0 p-2.5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-xs hover:shadow-lg hover:border-brand/50 transition cursor-pointer flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-4">
                       <div className="relative">
                         {client.logo ? (
-                          <div className="w-full h-28 rounded-2xl bg-slate-50 border border-slate-200/80 p-4 flex items-center justify-center group-hover:scale-[1.03] transition-transform duration-300">
+                          <div className="w-full h-24 sm:h-28 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200/80 p-2 sm:p-4 flex items-center justify-center group-hover:scale-[1.03] transition-transform duration-300">
                             <img 
                               src={client.logo} 
                               alt={client.name} 
@@ -536,7 +536,7 @@ export default function ClientsSection({ clients = [] }) {
                             />
                           </div>
                         ) : (
-                          <div className="w-full h-28 rounded-2xl bg-navy text-amber-300 font-black text-3xl tracking-wider flex items-center justify-center group-hover:scale-[1.03] transition-transform duration-300">
+                          <div className="w-full h-24 sm:h-28 rounded-xl sm:rounded-2xl bg-navy text-amber-300 font-black text-3xl tracking-wider flex items-center justify-center group-hover:scale-[1.03] transition-transform duration-300">
                             {client.name.substring(0, 2).toUpperCase()}
                           </div>
                         )}
@@ -551,16 +551,16 @@ export default function ClientsSection({ clients = [] }) {
                       </div>
 
                       <div>
-                        <h4 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-brand transition leading-snug">
+                        <h4 className="text-[14px] min-[480px]:text-base sm:text-lg break-words font-bold text-slate-900 group-hover:text-brand transition leading-snug">
                           {client.name}
                         </h4>
-                        <p className="text-xs sm:text-sm text-slate-600 mt-1 line-clamp-1 font-medium">
+                        <p className="text-sm text-slate-600 mt-1 line-clamp-1 font-medium">
                           {client.category}
                         </p>
                       </div>
                     </div>
 
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm text-slate-500 group-hover:text-brand transition font-bold">
+                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-sm text-slate-500 group-hover:text-brand transition font-bold">
                       <span>Inspect Mandate</span>
                       <ChevronRight className="w-4 h-4" />
                     </div>
@@ -583,18 +583,18 @@ export default function ClientsSection({ clients = [] }) {
               <h3 className="text-xl sm:text-2xl font-black text-slate-900 mt-2">
                 Prominent Institutional Partnerships
               </h3>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-sm text-slate-500 mt-1">
                 Displaying organizations with verified institutional brand consent.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 min-[380px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-6">
               {featuredClients.map((client) => (
                 <TiltCard
                   key={client.id}
                   maxTilt={8}
                   onClick={() => setInspectingClient(client)}
-                  className="p-6 rounded-3xl bg-white border border-slate-200 shadow-xs hover:shadow-xl hover:border-brand/50 transition flex flex-col items-center justify-between text-center min-h-[230px] cursor-pointer group gap-4"
+                  className="min-w-0 p-2.5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-xs hover:shadow-xl hover:border-brand/50 transition flex flex-col items-center justify-between text-center min-h-[230px] cursor-pointer group gap-4"
                 >
                   <div className="w-full h-32 flex items-center justify-center p-2 overflow-hidden">
                     <img 
@@ -605,7 +605,7 @@ export default function ClientsSection({ clients = [] }) {
                   </div>
 
                   <div className="w-full pt-3 border-t border-slate-100">
-                    <h5 className="text-base font-bold text-slate-900 group-hover:text-brand transition leading-snug">
+                    <h5 className="text-[14px] min-[480px]:text-base break-words font-bold text-slate-900 group-hover:text-brand transition leading-snug">
                       {client.name}
                     </h5>
                     <span className="text-xs text-slate-500 block truncate mt-1">
@@ -621,7 +621,7 @@ export default function ClientsSection({ clients = [] }) {
         {/* ========================================================================= */}
         {/* EXECUTIVE SPOTLIGHT: 250+ HIGH NET-WORTH INDIVIDUALS */}
         {/* ========================================================================= */}
-        <div className="rounded-3xl bg-gradient-to-br from-[#061424] via-[#091f38] to-[#040e1a] text-white p-8 sm:p-12 border border-slate-700/80 shadow-2xl relative overflow-hidden">
+        <div className="rounded-3xl bg-gradient-to-br from-[#061424] via-[#091f38] to-[#040e1a] text-white p-5 sm:p-12 border border-slate-700/80 shadow-2xl relative overflow-hidden">
           
           {/* Subtle Background Glow */}
           <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -638,7 +638,7 @@ export default function ClientsSection({ clients = [] }) {
                 250+ High Net-Worth Individuals & Corporate Leaders
               </h3>
 
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+              <p className="text-slate-300 text-base leading-relaxed max-w-2xl">
                 In addition to corporate mandates, RHA Advisory &amp; Co. (Tax Assistance) manages the confidential personal tax portfolios of Managing Directors, Board Chairs, Senior Expatriates, Consulting Specialists, Senior Advocates, and Family Office Principals.
               </p>
 
@@ -661,7 +661,7 @@ export default function ClientsSection({ clients = [] }) {
             <div className="lg:col-span-4 flex flex-col items-center lg:items-end justify-center">
               <div className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md text-center w-full max-w-sm space-y-4">
                 <div className="text-amber-400 font-black text-2xl">Confidential Advisory</div>
-                <p className="text-[11px] text-slate-300">
+                <p className="text-sm text-slate-300">
                   Direct representation by Certified Chartered Professionals and Authorized Income Tax Practitioners (ITP).
                 </p>
                 <Link
@@ -685,7 +685,7 @@ export default function ClientsSection({ clients = [] }) {
             <ShieldCheck className="w-4 h-4 text-blue-600" />
             <span>Professional Confidentiality & ICAB Ethical Standards</span>
           </div>
-          <p className="text-[11px] text-slate-500 leading-relaxed">
+          <p className="text-sm text-slate-500 leading-relaxed">
             Client names and corporate identities are referenced in adherence to professional confidentiality guidelines, client consent agreements, and Dhaka Taxes Bar Association regulations. Detailed financial balances and internal tax audits are protected under strict professional privilege.
           </p>
         </div>

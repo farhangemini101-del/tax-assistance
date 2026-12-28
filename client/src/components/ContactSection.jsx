@@ -103,14 +103,14 @@ export default function ContactSection({ preSelectedService = '' }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: Office Details & Google Map */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="ice-section rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+            <div className="ice-section rounded-3xl border border-slate-200 p-4 sm:p-8 shadow-xs">
               <h2 className="text-2xl font-bold text-slate-900 mb-6 pb-4 border-b border-slate-200/80">
                 Principal Office
               </h2>
 
               <div className="space-y-5">
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-brand text-white flex items-center justify-center shrink-0 mt-0.5">
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-brand text-white flex items-center justify-center shrink-0 mt-0.5">
                     <Building className="w-5 h-5" />
                   </div>
                   <div>
@@ -127,36 +127,36 @@ export default function ContactSection({ preSelectedService = '' }) {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-brand text-white flex items-center justify-center shrink-0 mt-0.5">
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-brand text-white flex items-center justify-center shrink-0 mt-0.5">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
                     <h3 className="text-xs font-bold text-brand uppercase tracking-wider">Direct Telephone</h3>
-                    <a href="tel:+8801767690408" className="text-lg font-bold text-slate-900 hover:text-brand mt-1 block">
+                    <a href="tel:+8801767690408" className="text-lg whitespace-nowrap font-bold text-slate-900 hover:text-brand mt-1 block">
                       +880 1767-690408
                     </a>
                     <span className="text-sm text-slate-600">Sunday – Thursday (9:00 AM – 6:30 PM)</span>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-brand text-white flex items-center justify-center shrink-0 mt-0.5">
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-brand text-white flex items-center justify-center shrink-0 mt-0.5">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
                     <h3 className="text-xs font-bold text-brand uppercase tracking-wider">Email Addresses</h3>
-                    <a href="mailto:info@rha-advisory.com" className="text-base font-bold text-slate-900 hover:text-brand mt-1 block break-all">
+                    <a href="mailto:info@rha-advisory.com" className="text-[13.5px] min-[360px]:text-[15px] min-[400px]:text-base whitespace-nowrap font-bold text-slate-900 hover:text-brand mt-1 py-1 block">
                       info@rha-advisory.com
                     </a>
-                    <a href="mailto:mehedi@rha-advisory.com" className="text-base font-bold text-slate-900 hover:text-brand mt-0.5 block break-all">
+                    <a href="mailto:mehedi@rha-advisory.com" className="text-[13.5px] min-[360px]:text-[15px] min-[400px]:text-base whitespace-nowrap font-bold text-slate-900 hover:text-brand py-1 block">
                       mehedi@rha-advisory.com
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-2xl bg-brand text-white flex items-center justify-center shrink-0 mt-0.5">
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-brand text-white flex items-center justify-center shrink-0 mt-0.5">
                     <Globe className="w-5 h-5" />
                   </div>
                   <div>

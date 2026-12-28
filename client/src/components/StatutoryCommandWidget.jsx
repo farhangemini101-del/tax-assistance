@@ -49,7 +49,7 @@ export default function StatutoryCommandWidget() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-300 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-300"></span>
           </span>
-          <span className="text-xs sm:text-sm font-bold tracking-wide text-white">
+          <span className="text-sm font-bold tracking-wide text-white">
             Compliance Desk
           </span>
         </button>
@@ -67,7 +67,7 @@ export default function StatutoryCommandWidget() {
                 <h4 className="text-sm font-bold text-white">
                   RHA Advisory &amp; Co.
                 </h4>
-                <p className="text-xs text-sky-200">
+                <p className="text-sm text-sky-200">
                   Tax Assistance · rha-advisory.com
                 </p>
               </div>
@@ -81,7 +81,7 @@ export default function StatutoryCommandWidget() {
             </button>
           </div>
 
-          <div className="p-5 space-y-4 max-h-[70vh] overflow-y-auto text-sm">
+          <div className="p-5 space-y-4 max-h-[calc(100dvh-220px)] overflow-y-auto text-sm">
             <div className="p-3.5 rounded-2xl ice-section border border-brand/15 flex items-start gap-3">
               <Clock className="w-4 h-4 text-brand shrink-0 mt-1" />
               <div>

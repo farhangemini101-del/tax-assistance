@@ -500,7 +500,7 @@ export default function AdminPage() {
         <main className="relative z-10 flex-grow flex items-center justify-center px-4 py-12">
           <div className="w-full max-w-md">
             
-            <div className="rounded-3xl bg-[#081528] border border-slate-700/80 shadow-2xl p-8 backdrop-blur-xl relative">
+            <div className="rounded-3xl bg-[#081528] border border-slate-700/80 shadow-2xl p-5 sm:p-8 backdrop-blur-xl relative">
               
               {/* Top Shield Header */}
               <div className="flex flex-col items-center text-center mb-8">
@@ -662,7 +662,7 @@ export default function AdminPage() {
     <div className="min-h-screen bg-slate-100 flex flex-col font-sans pb-24">
       
       {/* Executive Dedicated CMS Top Bar */}
-      <header className="bg-night border-b border-slate-800 text-white sticky top-0 z-50 shadow-md">
+      <header className="bg-night border-b border-slate-800 text-white lg:sticky top-0 z-50 shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div className="w-9 h-9 rounded-xl bg-white p-1 shadow flex-shrink-0">
@@ -743,13 +743,13 @@ export default function AdminPage() {
         )}
 
         {/* Top Control & Database Status Bar */}
-        <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="bg-white rounded-3xl border border-slate-200 p-4 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center font-bold">
+            <div className="w-12 h-12 shrink-0 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center font-bold">
               <Database className="w-6 h-6" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-bold text-slate-900">Database Engine:</span>
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-900 border border-emerald-300 flex items-center gap-1">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -825,7 +825,7 @@ export default function AdminPage() {
         <div className="flex flex-wrap gap-2 pb-2 border-b border-slate-200">
           <button
             onClick={() => setActiveTab('overview')}
-            className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 ${
+            className={`px-4 sm:px-5 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 ${
               activeTab === 'overview'
                 ? 'bg-navy text-white shadow'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
@@ -837,7 +837,7 @@ export default function AdminPage() {
 
           <button
             onClick={() => setActiveTab('inquiries')}
-            className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 ${
+            className={`px-4 sm:px-5 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 ${
               activeTab === 'inquiries'
                 ? 'bg-navy text-white shadow'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
@@ -849,7 +849,7 @@ export default function AdminPage() {
 
           <button
             onClick={() => setActiveTab('applications')}
-            className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 ${
+            className={`px-4 sm:px-5 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 ${
               activeTab === 'applications'
                 ? 'bg-navy text-white shadow'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
@@ -861,7 +861,7 @@ export default function AdminPage() {
 
           <button
             onClick={() => setActiveTab('clients')}
-            className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 ${
+            className={`px-4 sm:px-5 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 ${
               activeTab === 'clients'
                 ? 'bg-navy text-white shadow'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
@@ -873,7 +873,7 @@ export default function AdminPage() {
 
           <button
             onClick={() => setActiveTab('library')}
-            className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 ${
+            className={`px-4 sm:px-5 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 ${
               activeTab === 'library'
                 ? 'bg-navy text-white shadow'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
@@ -892,7 +892,7 @@ export default function AdminPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               
               {/* Recent Inquiries Quick Widget (7 cols) */}
-              <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+              <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-4 sm:p-8 shadow-sm">
                 <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
                   <h4 className="text-base font-extrabold text-slate-900">Recent Client Advisory Inquiries</h4>
                   <button onClick={() => setActiveTab('inquiries')} className="text-xs text-blue-700 font-bold hover:underline">
@@ -963,7 +963,7 @@ export default function AdminPage() {
         {/* TAB 2: INQUIRIES MANAGEMENT */}
         {/* -------------------------------------------------------- */}
         {activeTab === 'inquiries' && (
-          <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-3xl border border-slate-200 p-4 sm:p-8 shadow-sm space-y-6">
             
             {/* Header & Exporter */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
@@ -994,7 +994,7 @@ export default function AdminPage() {
                 />
               </div>
 
-              <div className="flex items-center gap-2 self-start sm:self-auto">
+              <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
                 <span className="text-xs font-semibold text-slate-500">Status:</span>
                 {['All', 'New', 'In Progress', 'Contacted', 'Resolved'].map(st => (
                   <button
@@ -1023,7 +1023,7 @@ export default function AdminPage() {
                   <div key={inq.id} className="p-5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-blue-300 transition shadow-2xs">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
                       <div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <span className="text-sm font-extrabold text-slate-900">{inq.fullName}</span>
                           {inq.organization && (
                             <span className="text-xs font-semibold text-blue-900 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">
@@ -1064,10 +1064,10 @@ export default function AdminPage() {
                     </p>
 
                     <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
-                      <div className="flex items-center gap-4">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 min-w-0">
                         <span className="flex items-center gap-1.5">
                           <Mail className="w-3.5 h-3.5 text-slate-400" />
-                          <a href={`mailto:${inq.email}`} className="text-blue-600 hover:underline">{inq.email}</a>
+                          <a href={`mailto:${inq.email}`} className="text-blue-600 hover:underline break-all">{inq.email}</a>
                         </span>
                         <span className="flex items-center gap-1.5">
                           <Phone className="w-3.5 h-3.5 text-slate-400" />
@@ -1075,7 +1075,7 @@ export default function AdminPage() {
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-3">
+                      <div className="flex flex-wrap items-center gap-3">
                         {inq.attachment && (
                           <a
                             href={inq.attachment}
@@ -1104,7 +1104,7 @@ export default function AdminPage() {
         {/* TAB 3: CAREER APPLICATIONS */}
         {/* -------------------------------------------------------- */}
         {activeTab === 'applications' && (
-          <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-3xl border border-slate-200 p-4 sm:p-8 shadow-sm space-y-6">
             
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
               <div>
@@ -1198,10 +1198,10 @@ export default function AdminPage() {
                     )}
 
                     <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
-                      <div className="flex items-center gap-4">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 min-w-0">
                         <span className="flex items-center gap-1">
                           <Mail className="w-3.5 h-3.5 text-slate-400" />
-                          <a href={`mailto:${app.email}`} className="text-blue-600 hover:underline">{app.email}</a>
+                          <a href={`mailto:${app.email}`} className="text-blue-600 hover:underline break-all">{app.email}</a>
                         </span>
                         <span className="flex items-center gap-1">
                           <Phone className="w-3.5 h-3.5 text-slate-400" />
@@ -1209,7 +1209,7 @@ export default function AdminPage() {
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-3">
+                      <div className="flex flex-wrap items-center gap-3">
                         <a
                           href={app.resumeUrl}
                           target="_blank"
@@ -1236,7 +1236,7 @@ export default function AdminPage() {
         {/* TAB 4: CLIENT COMPANIES */}
         {/* -------------------------------------------------------- */}
         {activeTab === 'clients' && (
-          <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-3xl border border-slate-200 p-4 sm:p-8 shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
               <div>
                 <h4 className="text-xl font-extrabold text-slate-900">Client Partner Organizations ({clients.length})</h4>
@@ -1339,7 +1339,7 @@ export default function AdminPage() {
         {/* TAB 5: LIBRARY MANAGEMENT */}
         {/* -------------------------------------------------------- */}
         {activeTab === 'library' && (
-          <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="bg-white rounded-3xl border border-slate-200 p-4 sm:p-8 shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
               <div>
                 <h4 className="text-xl font-extrabold text-slate-900">Library Publications (MySQL Table)</h4>

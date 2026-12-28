@@ -8,6 +8,7 @@ import Footer from './components/Footer';
 // Pages
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
+import FirmProfilePage from './pages/FirmProfilePage';
 import ServicesPage from './pages/ServicesPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
 import PortfolioPage from './pages/PortfolioPage';
@@ -63,7 +64,12 @@ function AppContent({ firmInfo, services, portfolio, clients, team, libraryResou
           
           <Route 
             path="/about" 
-            element={<AboutPage firmInfo={firmInfo} />} 
+            element={<AboutPage team={team} />} 
+          />
+          
+          <Route 
+            path="/firm-profile" 
+            element={<FirmProfilePage />} 
           />
           
           <Route 

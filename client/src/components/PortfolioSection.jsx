@@ -17,7 +17,7 @@ export default function PortfolioSection({ portfolio = [] }) {
   const activePortfolio = portfolio.find(p => p.year === selectedYear) || portfolio[0];
 
   return (
-    <section id="portfolio" className="py-24 bg-white border-b border-slate-200">
+    <section id="portfolio" className="py-16 sm:py-24 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -29,7 +29,7 @@ export default function PortfolioSection({ portfolio = [] }) {
           <h2 className="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">
             Our Service Portfolio
           </h2>
-          <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+          <p className="mt-4 text-slate-600 text-base leading-relaxed">
             Our portfolio reflects our commitment to delivering knowledgeable, competent, flexible, 
             and personalized professional services with quality, integrity, and excellence.
           </p>
@@ -37,14 +37,14 @@ export default function PortfolioSection({ portfolio = [] }) {
 
         {/* Year Selector Tabs */}
         <div className="flex justify-center mb-12">
-          <div className="inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200/80 gap-1 sm:gap-2">
+          <div className="grid grid-cols-2 w-full lg:inline-flex lg:w-auto p-1.5 rounded-2xl bg-slate-100 border border-slate-200/80 gap-1 sm:gap-2">
             {portfolio.map((item) => {
               const isActive = selectedYear === item.year;
               return (
                 <button
                   key={item.year}
                   onClick={() => setSelectedYear(item.year)}
-                  className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
+                  className={`px-3 sm:px-5 py-2.5 rounded-xl text-sm font-bold transition-all flex flex-wrap items-center justify-center gap-x-2 gap-y-1 ${
                     isActive
                       ? 'bg-navy text-white shadow-sm'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
@@ -53,7 +53,7 @@ export default function PortfolioSection({ portfolio = [] }) {
                   <Calendar className="w-3.5 h-3.5" />
                   <span>{item.year} Portfolio</span>
                   {item.badge && (
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                    <span className={`text-xs px-1.5 py-0.5 rounded-full ${
                       isActive ? 'bg-amber-400 text-slate-900' : 'bg-slate-200 text-slate-700'
                     }`}>
                       {item.badge}
@@ -91,7 +91,7 @@ export default function PortfolioSection({ portfolio = [] }) {
                   <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0 text-blue-700 mt-0.5">
                     <CheckCircle className="w-4 h-4" />
                   </div>
-                  <span className="text-xs sm:text-sm text-slate-800 font-medium leading-snug">
+                  <span className="text-sm text-slate-800 font-medium leading-snug">
                     {act}
                   </span>
                 </div>
@@ -101,14 +101,14 @@ export default function PortfolioSection({ portfolio = [] }) {
         )}
 
         {/* Our Service Commitment */}
-        <div className="bg-[#0c1f33] rounded-2xl p-8 sm:p-12 text-white border border-slate-800 shadow-xl">
+        <div className="bg-[#0c1f33] rounded-2xl p-5 sm:p-12 text-white border border-slate-800 shadow-xl">
           <div className="max-w-3xl mb-8">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase mb-3 border border-blue-400/20">
               <Star className="w-3.5 h-3.5 text-amber-400" />
               <span>Engagement Principles</span>
             </div>
             <h3 className="text-2xl font-bold text-white">Our Service Commitment For Every Assignment</h3>
-            <p className="text-xs sm:text-sm text-slate-300 mt-2">
+            <p className="text-sm text-slate-300 mt-2">
               For every corporate engagement, audit assistance, tax review, or business advisory mandate, our standard of care remains immutable:
             </p>
           </div>
@@ -119,7 +119,7 @@ export default function PortfolioSection({ portfolio = [] }) {
                 <div className="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 text-emerald-400 mt-0.5">
                   <CheckCircle className="w-3.5 h-3.5" />
                 </div>
-                <span className="text-xs text-slate-200 font-medium leading-relaxed">
+                <span className="text-sm text-slate-200 font-medium leading-relaxed">
                   {cmt}
                 </span>
               </div>

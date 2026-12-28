@@ -55,7 +55,7 @@ export default function SROTrackerWidget({ onRequestSRO }) {
           <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
             Official Regulatory & SRO Tracker
           </h3>
-          <p className="text-xs sm:text-sm text-slate-300 mt-1">
+          <p className="text-sm text-slate-300 mt-1">
             Tracking gazette notifications from the NBR, Bangladesh Bank, and Registrar of Joint Stock Companies.
           </p>
         </div>
@@ -66,7 +66,7 @@ export default function SROTrackerWidget({ onRequestSRO }) {
             <button
               key={cat}
               onClick={() => setActiveAuthority(cat)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+              className={`px-3 py-2.5 lg:py-1.5 rounded-xl text-xs font-bold transition ${
                 activeAuthority === cat
                   ? 'bg-amber-500 text-slate-950 shadow'
                   : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
@@ -86,11 +86,11 @@ export default function SROTrackerWidget({ onRequestSRO }) {
             className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 hover:border-blue-400/50 transition flex flex-col justify-between"
           >
             <div>
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-[10px] font-mono font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span className="text-xs font-mono font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
                   {item.sroNo}
                 </span>
-                <span className="text-[11px] font-medium text-slate-400 flex items-center gap-1">
+                <span className="text-xs font-medium text-slate-400 flex items-center gap-1">
                   <Calendar className="w-3 h-3" />
                   {item.date}
                 </span>
@@ -99,16 +99,16 @@ export default function SROTrackerWidget({ onRequestSRO }) {
               <h4 className="text-sm font-bold text-white mb-2 leading-snug">
                 {item.title}
               </h4>
-              <p className="text-xs text-slate-300 leading-relaxed">
+              <p className="text-sm text-slate-300 leading-relaxed">
                 {item.scope}
               </p>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
-              <span className="text-[11px] text-blue-300 font-semibold">{item.authority}</span>
+            <div className="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
+              <span className="text-xs text-blue-300 font-semibold">{item.authority}</span>
               <button
                 onClick={() => onRequestSRO && onRequestSRO(`Request for copy & opinion on ${item.sroNo}`)}
-                className="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1 text-[11px]"
+                className="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1 py-2 text-xs"
               >
                 <span>Request Legal Opinion</span>
                 <ExternalLink className="w-3 h-3" />
