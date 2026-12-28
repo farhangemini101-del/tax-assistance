@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUp } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Hero from '../components/Hero';
+import BackToTop from '../components/BackToTop';
 import LeadershipSection from '../components/LeadershipSection';
 import { useInView, MaskReveal, ZoomImage, LightSweep, SectionHeading } from '../components/MotionReveal';
 
@@ -424,7 +425,6 @@ function FocusTiles() {
 export default function HomePage({ team = [] }) {
   const [preloaderVisible, setPreloaderVisible] = useState(true);
   const [preloaderFading, setPreloaderFading] = useState(false);
-  const [showTopBtn, setShowTopBtn] = useState(false);
 
   // Brief rrh.com.bd-style preloader reveal
   useEffect(() => {
@@ -434,15 +434,6 @@ export default function HomePage({ team = [] }) {
       clearTimeout(fadeTimer);
       clearTimeout(hideTimer);
     };
-  }, []);
-
-  // Floating "Top" button visibility
-  useEffect(() => {
-    const onScroll = () => {
-      setShowTopBtn(window.scrollY > 450);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
@@ -471,19 +462,7 @@ export default function HomePage({ team = [] }) {
         <LeadershipSection team={team} />
       </div>
 
-      {/* Persistent Floating Circular "Top" Button (56x56px white circle, rrh.com.bd style) */}
-      {showTopBtn && (
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 w-14 h-14 rounded-full bg-white text-brand shadow-[0_8px_32px_rgba(10,30,53,0.18)] hover:shadow-[0_12px_36px_rgba(10,30,53,0.28)] border border-slate-200 flex flex-col items-center justify-center transition-all duration-300 cursor-pointer"
-          aria-label="Scroll to top"
-        >
-          <ArrowUp className="w-4 h-4" />
-          <span className="text-[10px] font-bold uppercase tracking-wider leading-none mt-0.5">
-            Top
-          </span>
-        </button>
-      )}
+      <BackToTop />
     </div>
   );
 }

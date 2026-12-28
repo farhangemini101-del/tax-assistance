@@ -51,11 +51,11 @@ export default function ProfileModal({ member, onClose, onBookConsultation }) {
       {/* 940fr : 1116fr Split Layout */}
       <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto lg:grid lg:h-full lg:grid-cols-[minmax(0,940fr)_minmax(0,1116fr)] lg:overflow-hidden">
         {/* Left / Top Full-bleed Portrait Photo */}
-        <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden sm:aspect-[3/4] lg:aspect-auto lg:h-full lg:min-h-0 bg-slate-950">
+        <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden sm:aspect-[3/4] max-lg:landscape:aspect-auto max-lg:landscape:h-[85dvh] lg:aspect-auto lg:h-full lg:min-h-0 bg-slate-950">
           <img
             src={member.photo}
             alt={member.name}
-            className="absolute inset-0 w-full h-full object-cover object-top"
+            className="absolute inset-0 w-full h-full object-cover object-top max-lg:landscape:object-contain"
           />
         </div>
 

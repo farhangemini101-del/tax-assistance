@@ -16,7 +16,8 @@ Client paths are relative to `client/src/`.
 | Route | Page | Main sections |
 | --- | --- | --- |
 | `/` | `pages/HomePage.jsx` | `Hero`; in the same file `WhoWeAre`, `Presence`, `NameDrum`, `ServiceCards`, `FocusTiles`; plus `LeadershipSection`, with content in `STATS`, `SECTORS`, `SERVICES`, `FOCUS_TILES` |
-| `/about` | `pages/AboutPage.jsx` | `AboutSection` |
+| `/about` | `pages/AboutPage.jsx` | Hero inline; `AboutSection` holds `Story`, `FeaturedPhoto`, `Leadership`, `ClosingBanner` |
+| `/firm-profile` ("Who We Are" in the menu) | `pages/FirmProfilePage.jsx` | `Flipbook` (page turning by the `page-flip` package); page images and PDF in `client/public/booklet/`, built from `Firm Profile/firm-profile.html` by `Firm Profile/build.js` |
 | `/services` | `pages/ServicesPage.jsx` | `ServicesSection` |
 | `/services/:serviceId` | `pages/ServiceDetailPage.jsx` | Inline; an unknown id falls back to the first service |
 | `/portfolio` | `pages/PortfolioPage.jsx` | `PortfolioSection` |
@@ -33,7 +34,7 @@ Client paths are relative to `client/src/`.
 | --- | --- | --- |
 | Contact inquiry | `components/ContactSection.jsx`, `server/routes/api.js` | `handleSubmit`, `POST /inquiries` |
 | Job application and CV | `components/CareerSection.jsx`, `server/routes/api.js` | `handleOpenApply`, `handleSubmitApplication`, `POST /career/apply` |
-| Team profile popup | `components/ProfileModal.jsx` | Used by `LeadershipSection` (home) and `TeamSection` |
+| Team profile popup | `components/ProfileModal.jsx` | Used by `LeadershipSection` (home), `AboutSection` and `TeamSection` |
 | Library download | `components/LibrarySection.jsx` | `handleDownload` only shows an alert; no file is delivered |
 | Admin login | `pages/AdminPage.jsx`, `server/routes/api.js` | `handleLogin`, `handleLogout`, `getAuthHeaders`, `verifyAdminAuth` |
 | Admin inquiries and applicants | `pages/AdminPage.jsx` | `fetchAllData`, `handleUpdateInquiryStatus`, `handleUpdateAppStatus`, `exportInquiriesCSV`, `exportApplicantsCSV` |
@@ -46,5 +47,6 @@ Client paths are relative to `client/src/`.
 - `components/MotionReveal.jsx`: `useInView`, `MaskReveal`, `ZoomImage`, `LightSweep`, `SectionHeading`
 - `components/VideoMotionBg.jsx`: animated backdrop, chosen by `variant`
 - `components/RevealOnScroll.jsx`: scroll reveal with modes `up`, `left`, `blur`
+- `components/BackToTop.jsx`: floating "Top" button on Home and About
 - `components/TiltCard.jsx`: pointer tilt and glare
 - `index.css`: `rrh-*` classes, `ice-section`, `animate-hero-enter`

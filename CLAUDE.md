@@ -23,7 +23,7 @@ Read only the relevant doc first, then only the files needed. If code and docs d
 - `client/src/pages/`: one file per route
 - `client/src/components/`: page sections, layout, widgets, animation helpers
 - `client/src/index.css`: global styles, brand utilities, keyframes
-- `client/public/`: logo, client logos, team photos, homepage stock photos (`home/`)
+- `client/public/`: logo, client logos, team photos, homepage stock photos (`home/`), About hero background (`about/`), firm profile pages and PDF (`booklet/`, generated from `Firm Profile/`)
 - `server/index.js`: Express app; `server/routes/api.js`: every endpoint
 - `server/config/`: `mysql.js` (schema, seeding, pool), `db.js` (Mongo)
 - `server/data/seedData.js`: site content and database seed
@@ -36,6 +36,7 @@ Read only the relevant doc first, then only the files needed. If code and docs d
 - Colors come from the logo and live in `@theme` in `client/src/index.css` (`brand`, `brand-sky`, `brand-green`, `ink`, `navy`, `night`, `ice`). Use these tokens, not hex values. Tailwind's blue/sky/indigo/purple map to the logo blue; amber/yellow/emerald map to the logo green.
 - Logos in `client/public/`: `logo.webp` (light backgrounds), `logo-light.webp` (dark backgrounds), `logo-mark.webp` (icon). Source: `Tax Assistance Logo/`.
 - Homepage sizes are in px, taken from the reference; body text stays at 18px or more (client feedback, 21 Dec 2026).
+- Every page must fit phones from 320px up with no sideways scroll. Form fields stay at 16px or more below 1024px (rule in `index.css`) so iPhones do not zoom.
 - Header menu copies the rrh.com.bd order and labels (Services, Industries, Insights, About); keep it that way. Entries for services RHA does not offer were replaced with its own.
 - Design direction: follow https://rrh.com.bd/ as a visual reference only. Use RHA's own branding, text, facts and images. See "Design direction" in docs/ai/architecture.md.
 

@@ -41,7 +41,7 @@ export default function LibraryFAQSection({ onAskQuestion }) {
         <h3 className="text-2xl sm:text-3xl font-extrabold text-navy">
           Frequently Asked Questions (FAQs)
         </h3>
-        <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+        <p className="text-sm text-slate-600 mt-2 leading-relaxed">
           Clear, practical answers to common statutory, taxation, VAT, and regulatory challenges facing businesses in Bangladesh.
         </p>
       </div>
@@ -60,10 +60,10 @@ export default function LibraryFAQSection({ onAskQuestion }) {
             >
               <button
                 onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-                className="w-full text-left p-5 flex items-center justify-between gap-4 font-bold text-xs sm:text-sm text-slate-900 hover:text-blue-900 transition"
+                className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 font-bold text-sm text-slate-900 hover:text-blue-900 transition"
               >
                 <div className="flex items-center gap-3">
-                  <span className={`w-6 h-6 rounded-full text-xs flex items-center justify-center font-black ${
+                  <span className={`w-7 h-7 shrink-0 rounded-full text-xs flex items-center justify-center font-black ${
                     isOpen ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500'
                   }`}>
                     Q{idx + 1}
@@ -76,7 +76,7 @@ export default function LibraryFAQSection({ onAskQuestion }) {
               </button>
 
               {isOpen && (
-                <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-blue-100/60 ml-9">
+                <div className="px-4 sm:px-5 pb-5 pt-3 text-sm text-slate-600 leading-relaxed border-t border-blue-100/60 sm:ml-9">
                   <p>{faq.a}</p>
                   <div className="mt-3 pt-2 flex items-center gap-3">
                     <button
@@ -97,12 +97,12 @@ export default function LibraryFAQSection({ onAskQuestion }) {
       {/* Bottom Help Banner */}
       <div className="mt-8 p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 font-bold">
+          <div className="w-10 h-10 shrink-0 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 font-bold">
             <Sparkles className="w-5 h-5" />
           </div>
           <div>
             <h5 className="text-xs font-bold text-slate-900">Have a nuanced statutory question not listed here?</h5>
-            <p className="text-[11px] text-slate-500">Our tax and audit practitioners will provide a tailored opinion.</p>
+            <p className="text-sm text-slate-500">Our tax and audit practitioners will provide a tailored opinion.</p>
           </div>
         </div>
 

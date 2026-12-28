@@ -72,13 +72,13 @@ export default function Footer() {
             <h4 className="text-sm font-bold text-white uppercase tracking-wider">
               Quick Links
             </h4>
-            <ul className="space-y-2.5">
+            <ul className="lg:space-y-2.5">
               {quickLinks.map((link) => (
                 <li key={link.path}>
                   <Link
                     to={link.path}
                     onClick={scrollToTop}
-                    className="hover:text-white transition text-base text-slate-300 block"
+                    className="hover:text-white transition text-base text-slate-300 block max-lg:py-[8px]"
                   >
                     {link.name}
                   </Link>
@@ -92,13 +92,13 @@ export default function Footer() {
             <h4 className="text-sm font-bold text-white uppercase tracking-wider">
               Key Services
             </h4>
-            <ul className="space-y-2">
+            <ul className="lg:space-y-2">
               {servicesLinks.map((svc, idx) => (
                 <li key={idx}>
                   <Link
                     to="/services"
                     onClick={scrollToTop}
-                    className="hover:text-white transition text-sm text-slate-300 block text-left"
+                    className="hover:text-white transition text-sm text-slate-300 block text-left max-lg:py-[8px]"
                   >
                     {svc}
                   </Link>

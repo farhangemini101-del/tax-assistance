@@ -1,61 +1,34 @@
 import React from 'react';
-import PageHeader from '../components/PageHeader';
 import AboutSection from '../components/AboutSection';
-import { Link } from 'react-router-dom';
-import { Award, ArrowRight, Phone, Mail } from 'lucide-react';
+import BackToTop from '../components/BackToTop';
 
-export default function AboutPage({ firmInfo }) {
+export default function AboutPage({ team }) {
   return (
     <div className="bg-white">
-      <PageHeader
-        title="About RHA Advisory & Co."
-        subtitle="Tax Assistance · Tax & Advisory Services. Independent member of the Dhaka Taxes Bar Association. RHA Advisory & Co. helps clients obtain statutory audit reports from chartered accountancy firms and delivers tax, accounting, and business support services."
-        badge="Firm Profile & Principles"
-        breadcrumbs={[{ name: 'About Us' }]}
-        bgVariant="waves"
-      />
+      <section className="relative min-h-[400px] lg:min-h-[625px] flex flex-col justify-center bg-brand-dark text-white overflow-hidden">
+        <img
+          src="/about/hero-waves.webp"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover object-right-top"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/60 via-[42%] to-transparent to-[70%]"></div>
+        <div className="absolute inset-x-0 top-0 h-[140px] sm:h-[180px] lg:h-[249px] bg-gradient-to-b from-brand-dark to-transparent"></div>
 
-      <AboutSection firmInfo={firmInfo} />
-
-      {/* Bottom CTA Banner */}
-      <section className="py-16 ice-section border-t border-slate-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="w-12 h-12 rounded-2xl bg-brand text-white flex items-center justify-center mx-auto mb-4">
-            <Award className="w-6 h-6" />
-          </div>
-          <h3 className="text-2xl sm:text-3xl font-bold text-slate-900">
-            Partner with RHA Advisory &amp; Co.
-          </h3>
-          <p className="text-base sm:text-lg text-slate-700 mt-3 leading-relaxed">
-            Experience practical tax and advisory support that understands your business, protects your interests, and provides sustainable solutions.
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center items-center gap-4 text-base text-slate-700">
-            <a href="tel:+8801767690408" className="inline-flex items-center gap-2 font-semibold text-brand hover:underline">
-              <Phone className="w-4 h-4" />
-              <span>+880 1767-690408</span>
-            </a>
-            <a href="mailto:info@rha-advisory.com" className="inline-flex items-center gap-2 font-semibold text-brand hover:underline">
-              <Mail className="w-4 h-4" />
-              <span>info@rha-advisory.com</span>
-            </a>
-          </div>
-          <div className="mt-7 flex flex-wrap justify-center gap-4">
-            <Link
-              to="/services"
-              className="px-6 py-3 bg-brand hover:bg-brand-dark text-white font-semibold text-base rounded-full shadow-sm transition inline-flex items-center gap-2"
-            >
-              <span>Explore Our Services</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              to="/contact"
-              className="px-6 py-3 bg-white hover:bg-slate-50 text-brand font-semibold text-base rounded-full border border-brand/30 shadow-xs transition"
-            >
-              Contact Us
-            </Link>
+        <div className="home-container relative z-10 pt-[112px] pb-[56px] lg:pt-[128px] lg:pb-[64px] xl:pb-[80px]">
+          <div className="home-hero-rise max-w-[803px]">
+            <h1 className="font-medium text-[32px] leading-[40px] sm:text-[40px] sm:leading-[48px] lg:text-[44px] lg:leading-[52px] xl:text-[48px] xl:leading-[56px]">
+              Practical advice for businesses that want to grow
+            </h1>
+            <p className="mt-[20px] sm:mt-[24px] max-w-[760px] text-[18px] leading-[1.5] lg:text-[20px] xl:text-[24px]">
+              RHA Advisory &amp; Co. is an independent tax and advisory firm in Dhaka, built on integrity, technical
+              knowledge and close partnership with every client.
+            </p>
           </div>
         </div>
       </section>
+
+      <AboutSection team={team} />
+      <BackToTop />
     </div>
   );
 }

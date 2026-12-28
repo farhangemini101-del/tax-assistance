@@ -97,14 +97,14 @@ const SERVICE_CATEGORIES = [
 ];
 
 const ABOUT_DROPDOWN_LINKS = [
-  { label: 'Who We Are', path: '/team' },
+  { label: 'Who We Are', path: '/firm-profile' },
   { label: 'About Us', path: '/about' }
 ];
 
 const INSIGHTS_DROPDOWN_LINKS = [
   { label: 'Tax Insights', path: '/library?category=Tax+Updates' },
   { label: 'Regulatory Insights', path: '/library?category=Regulatory+Updates' },
-  { label: 'Firm Profile', path: '/portfolio' }
+  { label: 'Service Portfolio', path: '/portfolio' }
 ];
 
 // Same menu order as rrh.com.bd. `menu` opens a dropdown, `links` are its
@@ -113,7 +113,7 @@ const NAV_ITEMS = [
   { label: 'Services', path: '/services', menu: 'services', match: ['/services'] },
   { label: 'Industries', path: '/clients', match: ['/clients'] },
   { label: 'Insights', path: '/library', menu: 'insights', links: INSIGHTS_DROPDOWN_LINKS, match: ['/library', '/portfolio'] },
-  { label: 'About', path: '/about', menu: 'about', links: ABOUT_DROPDOWN_LINKS, match: ['/about', '/team'] }
+  { label: 'About', path: '/about', menu: 'about', links: ABOUT_DROPDOWN_LINKS, match: ['/about', '/firm-profile', '/team'] }
 ];
 
 const SEARCHABLE_ITEMS = [
@@ -129,7 +129,8 @@ const SEARCHABLE_ITEMS = [
   { title: 'About RHA Advisory & Co.', category: 'About Us', path: '/about' },
   { title: 'Industries & Clients', category: 'Industries', path: '/clients' },
   { title: 'Tax & VAT Library', category: 'Insights', path: '/library' },
-  { title: 'Firm Profile', category: 'Insights', path: '/portfolio' },
+  { title: 'Who We Are: Firm Profile', category: 'About Us', path: '/firm-profile' },
+  { title: 'Service Portfolio', category: 'Insights', path: '/portfolio' },
   { title: 'Careers', category: 'Careers', path: '/career' },
   { title: 'Contact RHA Advisory & Co. (+880 1767-690408)', category: 'Contact', path: '/contact' }
 ];
@@ -306,21 +307,21 @@ export default function Navbar() {
             isSolid ? 'border-black/[0.08]' : 'border-white/10'
           }`}
         >
-          <div className="max-w-[1760px] mx-auto px-[16px] md:px-[40px] xl:px-[64px] h-[72px] flex items-center justify-between gap-[12px]">
+          <div className="max-w-[1760px] mx-auto px-[16px] md:px-[40px] xl:px-[64px] h-[72px] flex items-center justify-between gap-[6px] min-[390px]:gap-[12px]">
             {/* Brand Logo + RHA Advisory & Co. Heading */}
             <Link
               to="/"
-              className="flex items-center gap-[10px] sm:gap-[12px] shrink-0"
+              className="flex items-center gap-[8px] min-[390px]:gap-[10px] sm:gap-[12px] shrink-0"
             >
               <img
                 src={isSolid ? '/logo.webp' : '/logo-light.webp'}
                 alt="RHA Advisory & Co."
                 width="730"
                 height="239"
-                className="h-[38px] xl:h-[46px] w-auto shrink-0"
+                className="h-[30px] min-[390px]:h-[38px] xl:h-[46px] w-auto shrink-0"
               />
               <span
-                className={`border-l pl-[10px] sm:pl-[12px] text-[10.5px] leading-[14px] font-medium whitespace-nowrap transition-colors duration-300 ${
+                className={`max-[351px]:hidden border-l pl-[8px] min-[390px]:pl-[10px] sm:pl-[12px] text-[10.5px] leading-[14px] font-medium whitespace-nowrap transition-colors duration-300 ${
                   isSolid ? 'border-black/15 text-ink/80' : 'border-white/30 text-white/90'
                 }`}
               >
