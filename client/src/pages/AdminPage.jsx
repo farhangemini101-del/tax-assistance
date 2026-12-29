@@ -13,7 +13,6 @@ import {
   Trash2,
   Search,
   Building2,
-  Plus,
   BookOpen,
   Server,
   Activity,
@@ -29,6 +28,8 @@ import {
   ArrowLeft
 } from 'lucide-react';
 import TiltCard from '../components/TiltCard';
+import IndustriesManager from '../components/IndustriesManager';
+import InsightsManager from '../components/InsightsManager';
 
 export default function AdminPage() {
   const [activeTab, setActiveTab] = useState('overview');
@@ -52,6 +53,7 @@ export default function AdminPage() {
   const [inquiries, setInquiries] = useState([]);
   const [applications, setApplications] = useState([]);
   const [clients, setClients] = useState([]);
+  const [industries, setIndustries] = useState([]);
   const [resources, setResources] = useState([]);
   const [loading, setLoading] = useState(false);
   const [actionMessage, setActionMessage] = useState(null);
@@ -62,20 +64,6 @@ export default function AdminPage() {
   
   const [applicantSearch, setApplicantSearch] = useState('');
   const [applicantStatusFilter, setApplicantStatusFilter] = useState('All');
-
-  // New Client Form
-  const [showAddClient, setShowAddClient] = useState(false);
-  const [newClientName, setNewClientName] = useState('');
-  const [newClientCategory, setNewClientCategory] = useState('Banking, Finance, Insurance & Securities');
-  const [newClientPriority, setNewClientPriority] = useState('2nd');
-
-  // New Resource Form
-  const [showAddResource, setShowAddResource] = useState(false);
-  const [newResTitle, setNewResTitle] = useState('');
-  const [newResCategory, setNewResCategory] = useState('Tax Updates');
-  const [newResYear, setNewResYear] = useState('2026');
-  const [newResFormat, setNewResFormat] = useState('PDF Document');
-  const [newResDesc, setNewResDesc] = useState('');
 
   const getAuthToken = () => {
     return localStorage.getItem('ta_cms_token') || sessionStorage.getItem('ta_cms_token');
@@ -133,12 +121,13 @@ export default function AdminPage() {
         'Authorization': `Bearer ${token}`
       };
 
-      const [statsRes, inqRes, appRes, clientsRes, libRes] = await Promise.all([
+      const [statsRes, inqRes, appRes, clientsRes, libRes, industriesRes] = await Promise.all([
         fetch('/api/admin/stats', { headers }),
         fetch('/api/inquiries', { headers }),
         fetch('/api/career/applications', { headers }),
         fetch('/api/clients'),
-        fetch('/api/library')
+        fetch('/api/library'),
+        fetch('/api/industries')
       ]);
 
       if (statsRes.status === 401 || inqRes.status === 401) {
@@ -146,12 +135,13 @@ export default function AdminPage() {
         return;
       }
 
-      const [statsData, inqData, appData, clientsData, libData] = await Promise.all([
+      const [statsData, inqData, appData, clientsData, libData, industriesData] = await Promise.all([
         statsRes.json(),
         inqRes.json(),
         appRes.json(),
         clientsRes.json(),
-        libRes.json()
+        libRes.json(),
+        industriesRes.json()
       ]);
 
       if (statsData.success) setStats(statsData.data);
@@ -159,6 +149,7 @@ export default function AdminPage() {
       if (appData.success) setApplications(appData.data);
       if (clientsData.success) setClients(clientsData.data);
       if (libData.success) setResources(libData.data);
+      if (industriesData.success) setIndustries(industriesData.data);
     } catch (err) {
       console.error('Error fetching admin dashboard data:', err);
     } finally {
@@ -303,99 +294,6 @@ export default function AdminPage() {
       }
     } catch (err) {
       alert('Delete failed: ' + err.message);
-    }
-  };
-
-  // Add Client
-  const handleAddClientSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      const res = await fetch('/api/clients', {
-        method: 'POST',
-        headers: getAuthHeaders(),
-        body: JSON.stringify({
-          name: newClientName,
-          category: newClientCategory,
-          priority: newClientPriority
-        })
-      });
-      if (res.status === 401) return handleLogout();
-      const data = await res.json();
-      if (data.success) {
-        showNotification(data.message);
-        setNewClientName('');
-        setShowAddClient(false);
-        fetchAllData();
-      }
-    } catch (err) {
-      alert('Failed to add client: ' + err.message);
-    }
-  };
-
-  // Delete Client
-  const handleDeleteClient = async (id) => {
-    if (!window.confirm(`Delete client "${id}" from MySQL?`)) return;
-    try {
-      const res = await fetch(`/api/clients/${id}`, {
-        method: 'DELETE',
-        headers: getAuthHeaders()
-      });
-      if (res.status === 401) return handleLogout();
-      const data = await res.json();
-      if (data.success) {
-        showNotification('Client removed from MySQL.');
-        fetchAllData();
-      }
-    } catch (err) {
-      alert('Failed to delete client: ' + err.message);
-    }
-  };
-
-  // Add Resource
-  const handleAddResourceSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      const res = await fetch('/api/library', {
-        method: 'POST',
-        headers: getAuthHeaders(),
-        body: JSON.stringify({
-          title: newResTitle,
-          category: newResCategory,
-          year: newResYear,
-          format: newResFormat,
-          description: newResDesc
-        })
-      });
-      if (res.status === 401) return handleLogout();
-      const data = await res.json();
-      if (data.success) {
-        showNotification(data.message);
-        setNewResTitle('');
-        setNewResDesc('');
-        setShowAddResource(false);
-        fetchAllData();
-      }
-    } catch (err) {
-      alert('Failed to add publication: ' + err.message);
-    }
-  };
-
-  // Delete Resource
-  const handleDeleteResource = async (id) => {
-    if (!window.confirm('Delete this publication from MySQL?')) return;
-    try {
-      const res = await fetch(`/api/library/${id}`, {
-        method: 'DELETE',
-        headers: getAuthHeaders()
-      });
-      if (res.status === 401) return handleLogout();
-      const data = await res.json();
-      if (data.success) {
-        showNotification('Publication deleted from MySQL.');
-        fetchAllData();
-      }
-    } catch (err) {
-      alert('Failed to delete: ' + err.message);
     }
   };
 
@@ -805,7 +703,7 @@ export default function AdminPage() {
             </div>
             <div className="text-3xl font-black text-slate-900">{clients.length}</div>
             <div className="text-[11px] text-slate-500 font-semibold mt-1">
-              10 Industry Sectors
+              {industries.length} Industries
             </div>
           </TiltCard>
 
@@ -868,7 +766,7 @@ export default function AdminPage() {
             }`}
           >
             <Building2 className="w-3.5 h-3.5" />
-            <span>Client Companies ({clients.length})</span>
+            <span>Industries & Clients ({clients.length})</span>
           </button>
 
           <button
@@ -880,7 +778,7 @@ export default function AdminPage() {
             }`}
           >
             <BookOpen className="w-3.5 h-3.5" />
-            <span>Library Resources ({resources.length})</span>
+            <span>Tax & Regulatory PDFs ({resources.length})</span>
           </button>
         </div>
 
@@ -1233,219 +1131,34 @@ export default function AdminPage() {
         )}
 
         {/* -------------------------------------------------------- */}
-        {/* TAB 4: CLIENT COMPANIES */}
+        {/* TAB 4: INDUSTRIES AND CLIENTS */}
         {/* -------------------------------------------------------- */}
         {activeTab === 'clients' && (
-          <div className="bg-white rounded-3xl border border-slate-200 p-4 sm:p-8 shadow-sm space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
-              <div>
-                <h4 className="text-xl font-extrabold text-slate-900">Client Partner Organizations ({clients.length})</h4>
-                <p className="text-xs text-slate-500">Stored and managed inside MySQL table `clients`.</p>
-              </div>
-
-              <button
-                onClick={() => setShowAddClient(!showAddClient)}
-                className="px-4 py-2 bg-navy hover:bg-blue-900 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 transition"
-              >
-                <Plus className="w-4 h-4" />
-                <span>Add Client Partner</span>
-              </button>
-            </div>
-
-            {/* Add Client Form Drawer */}
-            {showAddClient && (
-              <form onSubmit={handleAddClientSubmit} className="p-5 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-3">
-                <h5 className="text-xs font-bold text-blue-950 uppercase tracking-wider">Add New Client to MySQL</h5>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <input
-                    type="text"
-                    required
-                    placeholder="Client Company Name *"
-                    value={newClientName}
-                    onChange={(e) => setNewClientName(e.target.value)}
-                    className="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"
-                  />
-                  <select
-                    value={newClientCategory}
-                    onChange={(e) => setNewClientCategory(e.target.value)}
-                    className="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"
-                  >
-                    <option value="Banking, Finance, Insurance & Securities">Banking & Finance</option>
-                    <option value="Consumer Products">Consumer Products</option>
-                    <option value="Services">Services</option>
-                    <option value="Development & Social Organizations">Development & Social Organizations</option>
-                    <option value="NGO / Not-for-Profit">NGO / Not-for-Profit</option>
-                    <option value="Textile & Garments">Textile & Garments</option>
-                    <option value="IT & Telecommunications">IT & Telecommunications</option>
-                    <option value="Pharmaceuticals">Pharmaceuticals</option>
-                    <option value="Energy, Power & Infrastructure">Energy & Infrastructure</option>
-                    <option value="Hospitality">Hospitality</option>
-                  </select>
-                  <select
-                    value={newClientPriority}
-                    onChange={(e) => setNewClientPriority(e.target.value)}
-                    className="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"
-                  >
-                    <option value="1st">1st Priority (Featured Logo)</option>
-                    <option value="2nd">2nd Priority</option>
-                    <option value="text-only">Text Only</option>
-                  </select>
-                </div>
-                <div className="flex justify-end gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setShowAddClient(false)}
-                    className="px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-200 rounded-lg"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-1.5 bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs rounded-lg"
-                  >
-                    Save to MySQL
-                  </button>
-                </div>
-              </form>
-            )}
-
-            {/* Clients Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-              {clients.map(c => (
-                <div key={c.id} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 flex items-center justify-between gap-2 hover:border-slate-300 transition">
-                  <div className="min-w-0">
-                    <h5 className="text-xs font-bold text-slate-900 truncate">{c.name}</h5>
-                    <span className="text-[10px] text-slate-500 block truncate">{c.category}</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 flex-shrink-0">
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">
-                      {c.priority}
-                    </span>
-                    <button
-                      onClick={() => handleDeleteClient(c.id)}
-                      className="p-1 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition"
-                      title="Delete Client from MySQL"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <IndustriesManager
+            industries={industries}
+            clients={clients}
+            getToken={getAuthToken}
+            onChanged={(message) => {
+              showNotification(message);
+              fetchAllData();
+            }}
+            onUnauthorized={handleLogout}
+          />
         )}
 
         {/* -------------------------------------------------------- */}
-        {/* TAB 5: LIBRARY MANAGEMENT */}
+        {/* TAB 5: INSIGHTS PUBLICATIONS AND PDFS */}
         {/* -------------------------------------------------------- */}
         {activeTab === 'library' && (
-          <div className="bg-white rounded-3xl border border-slate-200 p-4 sm:p-8 shadow-sm space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
-              <div>
-                <h4 className="text-xl font-extrabold text-slate-900">Library Publications (MySQL Table)</h4>
-                <p className="text-xs text-slate-500">Manage statutory circulars, tax guides, and SOP blueprints.</p>
-              </div>
-
-              <button
-                onClick={() => setShowAddResource(!showAddResource)}
-                className="px-4 py-2 bg-navy hover:bg-blue-900 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 transition"
-              >
-                <Plus className="w-4 h-4" />
-                <span>Add Publication</span>
-              </button>
-            </div>
-
-            {/* Add Resource Form Drawer */}
-            {showAddResource && (
-              <form onSubmit={handleAddResourceSubmit} className="p-5 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-3">
-                <h5 className="text-xs font-bold text-blue-950 uppercase tracking-wider">Publish New Document to MySQL</h5>
-                <input
-                  type="text"
-                  required
-                  placeholder="Publication Title *"
-                  value={newResTitle}
-                  onChange={(e) => setNewResTitle(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"
-                />
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <select
-                    value={newResCategory}
-                    onChange={(e) => setNewResCategory(e.target.value)}
-                    className="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"
-                  >
-                    <option value="Tax Updates">Tax Updates</option>
-                    <option value="VAT Updates">VAT Updates</option>
-                    <option value="Regulatory Updates">Regulatory Updates</option>
-                    <option value="Templates & Resources">Templates & Resources</option>
-                    <option value="Articles & Insights">Articles & Insights</option>
-                    <option value="Guides & Checklists">Guides & Checklists</option>
-                  </select>
-                  <input
-                    type="text"
-                    value={newResYear}
-                    onChange={(e) => setNewResYear(e.target.value)}
-                    className="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"
-                  />
-                  <input
-                    type="text"
-                    value={newResFormat}
-                    onChange={(e) => setNewResFormat(e.target.value)}
-                    className="px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"
-                  />
-                </div>
-                <textarea
-                  rows={2}
-                  placeholder="Summary of document..."
-                  value={newResDesc}
-                  onChange={(e) => setNewResDesc(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"
-                ></textarea>
-                <div className="flex justify-end gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setShowAddResource(false)}
-                    className="px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-200 rounded-lg"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-1.5 bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs rounded-lg"
-                  >
-                    Save to MySQL
-                  </button>
-                </div>
-              </form>
-            )}
-
-            {/* Resources List */}
-            <div className="space-y-3">
-              {resources.map(res => (
-                <div key={res.id} className="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 flex items-start justify-between gap-4 hover:bg-white hover:border-slate-300 transition">
-                  <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-900">
-                        {res.category}
-                      </span>
-                      <span className="text-[10px] text-slate-400 font-mono">{res.year}</span>
-                    </div>
-                    <h5 className="text-xs font-bold text-slate-900">{res.title}</h5>
-                    <p className="text-[11px] text-slate-500 mt-1 line-clamp-2">{res.description}</p>
-                  </div>
-                  <div className="flex items-center gap-2 flex-shrink-0">
-                    <span className="text-[10px] font-bold text-slate-400">{res.format}</span>
-                    <button
-                      onClick={() => handleDeleteResource(res.id)}
-                      className="p-1 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition"
-                      title="Delete Publication from MySQL"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <InsightsManager
+            resources={resources}
+            getToken={getAuthToken}
+            onChanged={(message) => {
+              showNotification(message);
+              fetchAllData();
+            }}
+            onUnauthorized={handleLogout}
+          />
         )}
 
       </div>

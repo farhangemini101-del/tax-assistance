@@ -6,3 +6,7 @@ client/dist
 .env.local
 .DS_Store
 *.log
+server/storage
+server/uploads/library
+server/uploads/clients
+server/uploads/industries

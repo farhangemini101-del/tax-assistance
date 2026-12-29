@@ -2,15 +2,15 @@
 
 ## Modules
 - **Client** (`client/`): single-page app. `main.jsx` renders `App`, which owns the router and shared data.
-- **API** (`server/`): `index.js` builds and exports the Express app; `routes/api.js` holds all handlers, upload setup and admin auth.
+- **API** (`server/`): `index.js` builds and exports the Express app; `routes/api.js` holds admin auth and most handlers; `routes/content.js` handles publications, clients and industries, with uploads in `routes/uploads.js`.
 - **Vercel bridge** (`api/index.js`): re-exports the Express app as a serverless function.
 
 ## Request and data flow
-1. `App` calls seven endpoints together on mount: firm, services, portfolio, clients, team, library, vacancies.
+1. `App` calls eight endpoints together on mount: firm, services, portfolio, clients, industries, team, library, vacancies.
 2. The results go to pages as props. One network or JSON parse failure leaves all of them empty, because they share one `Promise.all`. `App` sets `loading` but renders no loading state.
 3. `HomePage` uses only the `team` prop; its other content is in hardcoded arrays.
 4. `ContactSection` and `CareerSection` post multipart forms. `AdminPage` does its own fetching.
-5. Firm, services, portfolio, team and vacancies always come from `server/data/seedData.js`. Clients and library use MySQL if a pool exists, otherwise seed data.
+5. Firm, services, portfolio, team and vacancies always come from `server/data/seedData.js`. Clients, industries and library use MySQL if a pool exists, otherwise JSON files in `server/storage`, which start from seed data.
 
 `AppContent` hides `Navbar`, `Footer` and `StatutoryCommandWidget` on `/admin` and `/cms`.
 
@@ -38,7 +38,7 @@ Names taken from code; there is no `.env.example`.
 
 ## Deployment
 - Vercel installs root and client packages, builds `client/dist`, and rewrites `/api/*` and `/uploads/*` to the function. Everything else goes to `index.html`.
-- Vercel uploads go to the temp directory, so they are not durable.
+- Vercel uploads go to the temp directory, so they are not durable. Admin uploads (PDFs, logos, photos) are refused there with a clear message.
 - Outside Vercel, `server/index.js` serves `client/dist` if it exists at startup.
 - Live hosting and which databases are configured there: UNVERIFIED.
 
@@ -55,10 +55,12 @@ Work goes page by page, with approval between pages:
 - Done: Home (`/`), header and its menus, footer alignment.
 - Awaiting approval: About (`/about`), modelled on https://rrh.com.bd/about. It still has placeholders: the wide photo (Dhaka skyline instead of a team photo) and the dummy leadership cards. Both are marked `PLACEHOLDER` in `components/AboutSection.jsx`.
 - Awaiting approval: Who We Are (`/firm-profile`), modelled on https://rrh.com.bd/firm-profile. The booklet text is a draft based on `seedData.js`; the client has not reviewed it. On phones it shows one page at a time (the reference shows a tiny spread).
-- To do: Services and service details, Team, Contact, Clients and Portfolio, Library, Career.
+- Awaiting approval: Insights (`/library` and its articles), `/tax-insights`, `/regulatory-insights`, modelled on the same pages of rrh.com.bd. Articles without an uploaded PDF show the Firm Profile as a placeholder. The FAQs and SRO tracker are RHA extras. The SRO and circular numbers in `SROTrackerWidget` have no source on file: UNVERIFIED.
+- Awaiting approval: Industries (`/clients`), RHA's own design at the client's request, not modelled on the reference: an index of industries as the hero, then rows ruled like an account ledger. The hospitality, bio-science and pharma photos are CC0 from Wikimedia Commons.
+- To do: Services and service details, Team, Contact, Career.
 
 Reusable pieces: `components/MotionReveal.jsx`, and `home-container`, `home-label`, `home-title` in `client/src/index.css`.
 
 Intentional homepage differences: colors from the RHA logo, four service cards instead of three, 18px body text, and still photos instead of video.
 
-Inner pages of the reference other than About and Firm Profile: UNVERIFIED.
+Inner pages of the reference other than About, Firm Profile and Insights: UNVERIFIED.

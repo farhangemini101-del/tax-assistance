@@ -17,13 +17,14 @@ Client paths are relative to `client/src/`.
 | --- | --- | --- |
 | `/` | `pages/HomePage.jsx` | `Hero`; in the same file `WhoWeAre`, `Presence`, `NameDrum`, `ServiceCards`, `FocusTiles`; plus `LeadershipSection`, with content in `STATS`, `SECTORS`, `SERVICES`, `FOCUS_TILES` |
 | `/about` | `pages/AboutPage.jsx` | Hero inline; `AboutSection` holds `Story`, `FeaturedPhoto`, `Leadership`, `ClosingBanner` |
-| `/firm-profile` ("Who We Are" in the menu) | `pages/FirmProfilePage.jsx` | `Flipbook` (page turning by the `page-flip` package); page images and PDF in `client/public/booklet/`, built from `Firm Profile/firm-profile.html` by `Firm Profile/build.js` |
+| `/firm-profile` ("Who We Are" and "Firm Profile" in the menu; `/portfolio` redirects here) | `pages/FirmProfilePage.jsx` | `FirmProfileBook`, `Flipbook` (page turning by the `page-flip` package); page images and PDF in `client/public/booklet/`, built from `Firm Profile/firm-profile.html` by `Firm Profile/build.js` |
 | `/services` | `pages/ServicesPage.jsx` | `ServicesSection` |
 | `/services/:serviceId` | `pages/ServiceDetailPage.jsx` | Inline; an unknown id falls back to the first service |
-| `/portfolio` | `pages/PortfolioPage.jsx` | `PortfolioSection` |
-| `/clients` | `pages/ClientsPage.jsx` | `ClientsSection`, `ClientDetailModal` |
+| `/clients` ("Industries") | `pages/IndustriesPage.jsx` | `IndustriesSection`: `IndustryIndex` (hero), `LedgerRow`, `PersonalTax` |
 | `/team` | `pages/TeamPage.jsx` | `TeamHeaderCanvas`, `TeamSection` |
-| `/library` | `pages/LibraryPage.jsx` | `LibrarySection`, `ResourcePreviewModal`, `SROTrackerWidget`, `LibraryFAQSection` |
+| `/library` ("Insights") | `pages/LibraryPage.jsx` | `PhotoHero`, `LibrarySection`; `?category=` presets the filter |
+| `/tax-insights`, `/regulatory-insights` | `pages/TopicInsightsPage.jsx` | `PhotoHero`, `TopicInsightsSection`; then `LibraryFAQSection` (tax) or `SROTrackerWidget` (regulatory) |
+| `/library/:resourceId` | `pages/InsightDetailPage.jsx` | `PdfBook` for an uploaded PDF, otherwise `FirmProfileBook` as a placeholder |
 | `/career` | `pages/CareerPage.jsx` | `CareerSection` |
 | `/contact` | `pages/ContactPage.jsx` | `ContactSection` |
 | `/admin` (`/cms` redirects) | `pages/AdminPage.jsx` | Self-contained CMS |
@@ -35,12 +36,17 @@ Client paths are relative to `client/src/`.
 | Contact inquiry | `components/ContactSection.jsx`, `server/routes/api.js` | `handleSubmit`, `POST /inquiries` |
 | Job application and CV | `components/CareerSection.jsx`, `server/routes/api.js` | `handleOpenApply`, `handleSubmitApplication`, `POST /career/apply` |
 | Team profile popup | `components/ProfileModal.jsx` | Used by `LeadershipSection` (home), `AboutSection` and `TeamSection` |
-| Library download | `components/LibrarySection.jsx` | `handleDownload` only shows an alert; no file is delivered |
+| Insights topics, card photos, dates | `components/insights.js` | `TOPICS`, `CATEGORY_IMAGES`, `formatDate` |
+| Filter dropdowns, search, empty state | `components/FilterControls.jsx` | `PillSelect`, `PillSearch`, `EmptyState` |
+| PDF viewer | `components/PdfBook.jsx`, `components/Flipbook.jsx` | Draws any PDF in the browser with `pdfjs-dist`; wide pages show one at a time |
 | Admin login | `pages/AdminPage.jsx`, `server/routes/api.js` | `handleLogin`, `handleLogout`, `getAuthHeaders`, `verifyAdminAuth` |
 | Admin inquiries and applicants | `pages/AdminPage.jsx` | `fetchAllData`, `handleUpdateInquiryStatus`, `handleUpdateAppStatus`, `exportInquiriesCSV`, `exportApplicantsCSV` |
-| Admin clients and library | `pages/AdminPage.jsx` | `handleAddClientSubmit`, `handleDeleteClient`, `handleAddResourceSubmit`, `handleDeleteResource` |
+| Admin industries and clients | `components/IndustriesManager.jsx` | `IndustryForm`, `ClientForm` |
+| Admin tax and regulatory PDFs | `components/InsightsManager.jsx` | `PublicationForm`, `uploadPdf` |
+| Shared by both admin panels | `components/adminKit.js` | `useAdminSend`, `readForm`, file limits |
+| Publications, clients, industries: endpoints, storage, uploads | `server/routes/content.js`, `server/data/stores.js`, `server/data/createStore.js`, `server/routes/uploads.js` | `RESOURCES`, `createStore`, `createUpload` |
 | Schema and seeding | `server/config/mysql.js` | `initMySQL`, `createTables`, `seedTables`, `getPool` |
-| Site content | `server/data/seedData.js` | `firmInfo`, `services`, `portfolio`, `clients`, `team`, `libraryResources`, `vacancies` |
+| Site content | `server/data/seedData.js` | `firmInfo`, `services`, `portfolio`, `clients`, `industries`, `team`, `libraryResources`, `vacancies` |
 
 ## Visual helpers
 - `components/Hero.jsx`: `HERO_SLIDES`; the `home-progress` CSS animation controls slide timing

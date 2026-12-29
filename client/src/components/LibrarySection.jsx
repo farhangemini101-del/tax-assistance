@@ -1,220 +1,123 @@
 import React, { useState } from 'react';
-import { BookOpen, Search, Download, FileText, Calendar, Eye, Sparkles } from 'lucide-react';
-import TiltCard from './TiltCard';
-import ResourcePreviewModal from './ResourcePreviewModal';
+import { Link } from 'react-router-dom';
+import { useInView } from './MotionReveal';
+import { EmptyState, PillSelect } from './FilterControls';
+import { CATEGORIES, byNewest, formatDate, imageFor, yearsOf } from './insights';
 
-export default function LibrarySection({ resources = [], initialCategory = 'All', onConsultResource }) {
-  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
-  const [selectedYear, setSelectedYear] = useState('All');
-  const [selectedFormat, setSelectedFormat] = useState('All');
-  const [searchTerm, setSearchTerm] = useState('');
-  const [previewItem, setPreviewItem] = useState(null);
+// Layout modelled on rrh.com.bd/insights. Sizes are in px because the root font size is 18px.
+const PAGE_SIZE = 12;
 
-  const categories = [
-    'All',
-    'Tax Updates',
-    'VAT Updates',
-    'Regulatory Updates',
-    'Templates & Resources',
-    'Articles & Insights',
-    'Guides & Checklists'
-  ];
+function InsightCard({ resource, index }) {
+  const [ref, inView] = useInView(0.1);
+  return (
+    <Link
+      ref={ref}
+      to={`/library/${resource.id}`}
+      className={`group relative flex flex-col justify-end min-h-[260px] sm:min-h-[316px] rounded-[12px] overflow-hidden bg-navy text-white transition duration-700 ease-out motion-reduce:transition-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-sky ${
+        inView ? '' : 'opacity-0 translate-y-[28px]'
+      }`}
+      style={{ transitionDelay: `${(index % 3) * 90}ms` }}
+    >
+      <img
+        src={imageFor(resource)}
+        alt=""
+        loading="lazy"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
+      />
+      <span className="absolute inset-0 bg-gradient-to-t from-navy via-navy/75 via-[45%] to-navy/5" aria-hidden="true"></span>
+      <span className="relative p-[16px] sm:p-[24px]">
+        <span className="inline-flex flex-wrap items-center gap-x-[10px] gap-y-[4px] rounded-[6px] bg-white/15 p-[4px] pr-[10px] text-[15px] leading-[20px]">
+          <span className="rounded-[4px] bg-white/25 px-[8px] py-[2px] font-medium">{resource.category}</span>
+          <span>{formatDate(resource)}</span>
+        </span>
+        <h3 className="mt-[10px] text-[20px] sm:text-[22px] font-medium leading-[1.35] !tracking-normal">
+          {resource.title}
+        </h3>
+      </span>
+    </Link>
+  );
+}
 
-  const years = ['All', '2026', '2025'];
-  const formats = ['All', 'PDF Document', 'DOCX Template', 'Whitepaper', 'Checklist / Guide'];
+export default function LibrarySection({ resources = [], loading = false, initialCategory = 'All' }) {
+  const [category, setCategory] = useState(initialCategory);
+  const [sort, setSort] = useState('newest');
+  const [year, setYear] = useState('All');
+  const [limit, setLimit] = useState(PAGE_SIZE);
 
-  const filteredResources = resources.filter((item) => {
-    const matchesCat = selectedCategory === 'All' || item.category === selectedCategory;
-    const matchesYear = selectedYear === 'All' || item.year === selectedYear;
-    const matchesFormat = selectedFormat === 'All' || item.format.toLowerCase().includes(selectedFormat.toLowerCase());
-    const matchesSearch = item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                          item.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                          item.category.toLowerCase().includes(searchTerm.toLowerCase());
-    return matchesCat && matchesYear && matchesFormat && matchesSearch;
-  });
+  const results = resources
+    .filter((r) => (category === 'All' || r.category === category) && (year === 'All' || String(r.year) === year))
+    .sort(byNewest);
+  if (sort === 'oldest') results.reverse();
+  const shown = results.slice(0, limit);
 
-  const handleDownload = (res) => {
-    alert(`Downloading "${res.title}" (${res.format} - ${res.size}) from Tax Assistance resource repository.`);
+  // Any filter change starts again from the first page
+  const update = (setter) => (value) => {
+    setter(value);
+    setLimit(PAGE_SIZE);
   };
 
   return (
-    <section id="library" className="py-24 bg-slate-50 border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-bold uppercase tracking-wider mb-3">
-            <BookOpen className="w-3.5 h-3.5 text-blue-700" />
-            <span>Knowledge Hub & Intelligence</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy tracking-tight">
-            Professional Library & Insights
-          </h2>
-          <p className="mt-4 text-slate-600 text-base leading-relaxed">
-            Curated statutory circulars, tax amendments, VAT guides, SOP blueprints, and financial advisory resources 
-            engineered to keep your enterprise fully compliant and ahead of regulatory shifts.
+    <section className="bg-white">
+      <div className="home-container py-[56px] sm:py-[64px] lg:py-[80px] xl:py-[100px]">
+        <h2 className="home-title">All Insights</h2>
+
+        <div className="mt-[28px] lg:mt-[40px] rounded-[20px] bg-ice p-[12px] pt-[20px] md:p-[13px] md:pl-[24px] flex flex-col md:flex-row md:items-center justify-between gap-[16px]">
+          <p className="px-[8px] md:px-0 text-[20px] font-medium text-brand-dark" aria-live="polite">
+            {category}
           </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] lg:gap-[18px] md:w-[540px] lg:w-[620px]">
+            <PillSelect
+              label="Category"
+              value={category}
+              onChange={update(setCategory)}
+              options={[{ value: 'All', label: 'Category' }, ...CATEGORIES.map((c) => ({ value: c, label: c }))]}
+            />
+            <PillSelect
+              label="Sort order"
+              value={sort}
+              onChange={update(setSort)}
+              options={[
+                { value: 'newest', label: 'Newest first' },
+                { value: 'oldest', label: 'Oldest first' }
+              ]}
+            />
+            <PillSelect
+              label="Year"
+              value={year}
+              onChange={update(setYear)}
+              options={[{ value: 'All', label: 'Year' }, ...yearsOf(resources).map((y) => ({ value: y, label: y }))]}
+            />
+          </div>
         </div>
 
-        {/* Filter, Format & Search Bar */}
-        <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm mb-10 space-y-5">
-          <div className="flex flex-col lg:flex-row gap-4 justify-between items-stretch lg:items-center">
-            {/* Search */}
-            <div className="relative flex-1">
-              <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder="Search updates, circulars, SROs, guides by keyword..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-11 pr-4 py-3 text-sm border border-slate-200 rounded-2xl focus:outline-none focus:border-blue-500 bg-slate-50 shadow-inner"
-              />
-            </div>
-
-            {/* Year Selector */}
-            <div className="flex items-center gap-2 self-start lg:self-auto">
-              <span className="text-xs font-bold text-slate-500">Year:</span>
-              <div className="flex gap-1">
-                {years.map(y => (
-                  <button
-                    key={y}
-                    onClick={() => setSelectedYear(y)}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition ${
-                      selectedYear === y 
-                        ? 'bg-navy text-white shadow' 
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                    }`}
-                  >
-                    {y}
-                  </button>
+        <div className="mt-[32px] lg:mt-[40px]">
+          {shown.length > 0 ? (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[16px] lg:gap-[24px]">
+                {shown.map((resource, index) => (
+                  <InsightCard key={resource.id} resource={resource} index={index} />
                 ))}
               </div>
-            </div>
-          </div>
-
-          {/* Category Pills */}
-          <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-2.5 lg:py-1.5 rounded-xl text-xs font-semibold transition ${
-                  selectedCategory === cat
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Resources Grid with 3D TiltCards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {filteredResources.length === 0 ? (
-            <div className="col-span-full py-16 text-center text-slate-400 text-xs bg-white rounded-3xl border border-slate-200">
-              No publications matched your search query. Try choosing "All" or resetting filters.
-            </div>
-          ) : (
-            filteredResources.map((res) => (
-              <TiltCard
-                key={res.id}
-                maxTilt={8}
-                className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-xs hover:border-blue-400 hover:shadow-xl transition-all flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-100">
-                      {res.category}
-                    </span>
-                    <span className="text-xs font-semibold text-slate-400 flex items-center gap-1">
-                      <Calendar className="w-3 h-3" />
-                      {res.year}
-                    </span>
-                  </div>
-
-                  <h3 
-                    onClick={() => setPreviewItem(res)}
-                    className="text-base font-extrabold text-slate-900 group-hover:text-blue-900 transition leading-snug cursor-pointer"
+              <div className="mt-[48px] flex flex-col items-center gap-[16px]">
+                {results.length > limit && (
+                  <button
+                    type="button"
+                    onClick={() => setLimit(limit + PAGE_SIZE)}
+                    className="h-[54px] px-[30px] rounded-full border border-brand text-[16px] font-medium text-brand hover:bg-brand hover:text-white transition-colors cursor-pointer"
                   >
-                    {res.title}
-                  </h3>
-
-                  <p className="text-sm text-slate-600 mt-2.5 leading-relaxed line-clamp-3">
-                    {res.description}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                  <div className="text-xs text-slate-400 font-medium flex items-center gap-1.5">
-                    <FileText className="w-3.5 h-3.5 text-slate-500" />
-                    <span>{res.format}</span>
-                    <span>•</span>
-                    <span>{res.size}</span>
-                  </div>
-
-                  <div className="ml-auto flex items-center gap-1.5">
-                    <button
-                      onClick={() => setPreviewItem(res)}
-                      className="p-2.5 rounded-xl text-slate-600 hover:text-blue-900 hover:bg-blue-50 transition"
-                      title="Quick Preview"
-                      aria-label={`Preview ${res.title}`}
-                    >
-                      <Eye className="w-4 h-4" />
-                    </button>
-
-                    <button
-                      onClick={() => handleDownload(res)}
-                      className="px-3 py-2.5 lg:py-1.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
-                    >
-                      <Download className="w-3 h-3" />
-                      <span>Download</span>
-                    </button>
-                  </div>
-                </div>
-              </TiltCard>
-            ))
+                    Load More
+                  </button>
+                )}
+                <p className="text-[16px] text-slate-600">
+                  Showing {shown.length} of {results.length}
+                </p>
+              </div>
+            </>
+          ) : (
+            !loading && <EmptyState title="No publications found" text="Try another category or year." />
           )}
         </div>
-
-        {/* Quick Circular Request Callout */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 flex-shrink-0">
-              <Sparkles className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wide">
-                Need a specific SRO, Tax Order, or Regulatory Clarification?
-              </h4>
-              <p className="text-sm text-slate-600 mt-1">
-                Our research team maintains an exhaustive archive of National Board of Revenue (NBR), Bangladesh Bank, and RJSC gazettes.
-              </p>
-            </div>
-          </div>
-
-          <button
-            onClick={() => onConsultResource && onConsultResource('Custom SRO / Circular Request from Library')}
-            className="flex-shrink-0 px-6 py-3 bg-navy hover:bg-blue-900 text-white text-xs font-bold rounded-xl shadow transition"
-          >
-            Request Specific Circular
-          </button>
-        </div>
-
       </div>
-
-      {/* Interactive Document Preview Modal */}
-      {previewItem && (
-        <ResourcePreviewModal
-          resource={previewItem}
-          onClose={() => setPreviewItem(null)}
-          onConsult={(note) => {
-            setPreviewItem(null);
-            if (onConsultResource) onConsultResource(note);
-          }}
-        />
-      )}
     </section>
   );
 }

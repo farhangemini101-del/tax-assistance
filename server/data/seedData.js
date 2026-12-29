@@ -312,6 +312,145 @@ const portfolio = [
   }
 ];
 
+// Industries page. A client belongs to the industry whose `categories` include the client's category.
+const industries = [
+  {
+    id: "banking",
+    name: "Banking & Finance",
+    description: "Tax and VAT support for commercial banks, finance companies and capital market firms.",
+    services: [
+      "Corporate tax planning and assessment",
+      "Advance income tax reconciliation and refunds",
+      "Monthly VAT returns (Mushak 9.1) and withholding",
+      "Taxes Appellate Tribunal and dispute resolution",
+      "Provident and gratuity fund approval"
+    ],
+    categories: ["Banking, Finance, Insurance & Securities"],
+    image: "/home/sector-banking.webp",
+    position: 1
+  },
+  {
+    id: "development",
+    name: "Development & NGOs",
+    description: "Compliance support for international agencies, foundations and non-profit organizations.",
+    services: [
+      "NGO Affairs Bureau (FD-4) audit working papers",
+      "Tax exemption on foreign grants",
+      "Work permits and tax for expatriate staff",
+      "Monthly TDS and VDS deductions and deposits",
+      "Donor compliance and internal control reviews"
+    ],
+    categories: ["NGO / Not-for-Profit", "Development & Social Organizations"],
+    image: "/home/sector-ngo.webp",
+    position: 2
+  },
+  {
+    id: "consumer",
+    name: "Consumer Brands",
+    description: "VAT and tax support for consumer goods companies, retailers and distributors.",
+    services: [
+      "Monthly VAT returns (Mushak 9.1)",
+      "Input-output coefficient (Mushak 4.3)",
+      "Annual corporate tax returns",
+      "Distributor and vendor withholding tax",
+      "Transfer pricing documentation"
+    ],
+    categories: ["Consumer Products"],
+    image: "/home/sector-retail.webp",
+    position: 3
+  },
+  {
+    id: "textiles",
+    name: "Textile & Garments",
+    description: "Support for textile mills, garment makers and other export manufacturers.",
+    services: [
+      "Export cash incentive documentation",
+      "Bonded warehouse compliance",
+      "Corporate tax returns under export rates",
+      "Fixed asset tagging and inventory checks",
+      "Workers' profit participation fund (WPPF)"
+    ],
+    categories: ["Textile & Garments"],
+    image: "/home/sector-rmg.webp",
+    position: 4
+  },
+  {
+    id: "services",
+    name: "Bio-Science & Services",
+    description: "Tax and reporting support for clinical research and professional service companies.",
+    services: [
+      "Foreign investment remittance and BIDA reporting",
+      "QuickBooks setup and finance SOP manuals",
+      "Withholding tax on research services",
+      "Audit preparation under IFRS",
+      "Cross-border royalty and tax treaty advice"
+    ],
+    categories: ["Services"],
+    image: "/home/sector-bioscience.webp",
+    position: 5
+  },
+  {
+    id: "technology",
+    name: "Technology & Telecom",
+    description: "Support for software companies, digital platforms and telecom businesses.",
+    services: [
+      "Tax exemption for IT-enabled services",
+      "VAT accounting for digital platforms",
+      "Payroll tax for software teams",
+      "Foreign investment documentation",
+      "RJSC annual returns"
+    ],
+    categories: ["IT & Telecommunications"],
+    image: "/home/focus-us-books.webp",
+    position: 6
+  },
+  {
+    id: "energy",
+    name: "Energy & Infrastructure",
+    description: "Tax planning and compliance for power producers, engineering firms and infrastructure projects.",
+    services: [
+      "Power sector tax holiday and exemptions",
+      "Import duty and advance tax on equipment",
+      "Joint venture and project tax planning",
+      "Tax deductions for expatriate contractors",
+      "Support with tribunal cases"
+    ],
+    categories: ["Energy, Power & Infrastructure"],
+    image: "/home/sector-energy.webp",
+    position: 7
+  },
+  {
+    id: "pharmaceuticals",
+    name: "Pharmaceuticals",
+    description: "Tax and VAT support for medicine makers and life science companies.",
+    services: [
+      "VAT and advance tax on raw materials",
+      "Drug pricing working papers",
+      "Corporate tax assessments and appeals",
+      "Provident and gratuity fund management",
+      "Withholding tax reviews"
+    ],
+    categories: ["Pharmaceuticals"],
+    image: "/home/sector-pharma.webp",
+    position: 8
+  },
+  {
+    id: "hospitality",
+    name: "Hospitality",
+    description: "VAT, payroll and tax support for hotels, resorts and restaurants.",
+    services: [
+      "VAT on rooms, banquets and food",
+      "Service charge and payroll tax",
+      "Annual corporate tax returns",
+      "Fixed asset checks and cash counts",
+      "Withholding tax on brand royalties"
+    ],
+    categories: ["Hospitality"],
+    image: "/home/sector-hospitality.webp",
+    position: 9
+  }
+];
+
 const clients = [
   {
     id: "city-bank",
@@ -575,12 +714,21 @@ const clients = [
 
 const team = [
   {
+    id: "abu-hanif",
+    name: "Abu Hanif",
+    role: "Chairman",
+    department: "Executive Leadership",
+    bio: "Mr. Abu Hanif, retired from the Bangladesh Army, is a seasoned professional with over 30 years of experience spanning military service, administration and security management in Bangladesh and Kuwait. His post-military career includes key security and administrative responsibilities across the healthcare, industrial, garment and security services sectors.\n\nAs Chairman of RHA Advisory & Co., Mr. Hanif provides leadership grounded in discipline, integrity and sound administration. He is committed to upholding high standards of accountability and to fostering lasting client relationships built on trust and dependable service.",
+    photo: "/team/abu-hanif.webp",
+    credentials: ["Retired, Bangladesh Army", "Over 30 years of experience", "Administration and security management"]
+  },
+  {
     id: "mehedi-hasan",
     name: "Mehedi Hasan, CPA, ITP",
     role: "Founder & CEO",
     department: "Executive Leadership",
     bio: "Visionary professional accountant and tax practitioner with extensive expertise in corporate direct taxation, assurance, IFRS compliance, and strategic financial advisory across multinational and domestic corporate entities in Bangladesh. Member of the Dhaka Taxes Bar Association.",
-    photo: "/team/Photo-MH.jpg",
+    photo: "/team/mehedi-hasan.webp",
     credentials: ["Certified Public Accountant (CPA)", "Income Tax Practitioner (ITP)", "Member, Dhaka Taxes Bar Association"]
   },
   {
@@ -589,7 +737,7 @@ const team = [
     role: "Secretary",
     department: "Corporate Secretarial & Administration",
     bio: "Manages corporate secretarial affairs, client communications, governance coordination, and administrative operations with diligence, meticulous organization, and dedication to professional standards.",
-    photo: "/team/Photo-RJA.jpg",
+    photo: "/team/rahatul-jannat-anni.webp",
     credentials: ["Corporate Secretarial Specialist", "Client Relations Executive"]
   }
 ];
@@ -729,6 +877,7 @@ module.exports = {
   services,
   portfolio,
   clients,
+  industries,
   team,
   libraryResources,
   vacancies

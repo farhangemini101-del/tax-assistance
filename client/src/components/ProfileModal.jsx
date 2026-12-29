@@ -9,6 +9,7 @@ export default function ProfileModal({ member, onClose, onBookConsultation }) {
   const closeRef = useRef(null);
   const onCloseRef = useRef(onClose);
   const isLeader = member.id === 'mehedi-hasan';
+  const isSecretary = member.id === 'rahatul-jannat-anni';
 
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -188,11 +189,11 @@ export default function ProfileModal({ member, onClose, onBookConsultation }) {
               </>
             ) : (
               <div className="space-y-6">
-                <p className="max-w-[623px] text-[16px] lg:text-[18px] leading-[1.65] text-white/90">
+                <p className="max-w-[623px] whitespace-pre-line text-[16px] lg:text-[18px] leading-[1.65] text-white/90">
                   {member.bio}
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {isSecretary && <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="p-4 rounded-xl bg-slate-800/50 border border-slate-700/70 flex items-start gap-3">
                     <FileCheck className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                     <div>
@@ -208,7 +209,7 @@ export default function ProfileModal({ member, onClose, onBookConsultation }) {
                       <p className="text-xs text-slate-300 mt-1">Continuous communication channel between clients and senior partners.</p>
                     </div>
                   </div>
-                </div>
+                </div>}
               </div>
             )}
 
@@ -231,7 +232,7 @@ export default function ProfileModal({ member, onClose, onBookConsultation }) {
                 href={
                   isLeader
                     ? 'mailto:mehedi@rha-advisory.com?subject=Consultation%20Inquiry%20for%20Mehedi%20Hasan,%20CPA'
-                    : 'mailto:info@rha-advisory.com?subject=Secretarial%20Inquiry'
+                    : `mailto:info@rha-advisory.com?subject=${isSecretary ? 'Secretarial%20Inquiry' : `Inquiry%20for%20${encodeURIComponent(member.name)}`}`
                 }
                 className="px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 text-center transition inline-flex items-center justify-center gap-2"
               >

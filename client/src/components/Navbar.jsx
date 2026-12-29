@@ -102,9 +102,9 @@ const ABOUT_DROPDOWN_LINKS = [
 ];
 
 const INSIGHTS_DROPDOWN_LINKS = [
-  { label: 'Tax Insights', path: '/library?category=Tax+Updates' },
-  { label: 'Regulatory Insights', path: '/library?category=Regulatory+Updates' },
-  { label: 'Service Portfolio', path: '/portfolio' }
+  { label: 'Tax Insights', path: '/tax-insights' },
+  { label: 'Regulatory Insights', path: '/regulatory-insights' },
+  { label: 'Firm Profile', path: '/firm-profile' }
 ];
 
 // Same menu order as rrh.com.bd. `menu` opens a dropdown, `links` are its
@@ -112,7 +112,7 @@ const INSIGHTS_DROPDOWN_LINKS = [
 const NAV_ITEMS = [
   { label: 'Services', path: '/services', menu: 'services', match: ['/services'] },
   { label: 'Industries', path: '/clients', match: ['/clients'] },
-  { label: 'Insights', path: '/library', menu: 'insights', links: INSIGHTS_DROPDOWN_LINKS, match: ['/library', '/portfolio'] },
+  { label: 'Insights', path: '/library', menu: 'insights', links: INSIGHTS_DROPDOWN_LINKS, match: ['/library', '/tax-insights', '/regulatory-insights'] },
   { label: 'About', path: '/about', menu: 'about', links: ABOUT_DROPDOWN_LINKS, match: ['/about', '/firm-profile', '/team'] }
 ];
 
@@ -125,12 +125,13 @@ const SEARCHABLE_ITEMS = [
   { title: 'Corporate Direct Tax & Section 177 Filing', category: 'Taxation & VAT', path: '/services/taxation' },
   { title: 'Monthly VAT Return (Mushak 9.1)', category: 'Taxation & VAT', path: '/services/taxation' },
   { title: 'RJSC Incorporation & BIDA Work Permits', category: 'Business Support', path: '/services/business-support' },
-  { title: 'Mehedi Hasan, CPA, ITP & Rahatul Jannat Anni', category: 'Our Team', path: '/team' },
+  { title: 'Abu Hanif, Mehedi Hasan & Rahatul Jannat Anni', category: 'Our Team', path: '/team' },
   { title: 'About RHA Advisory & Co.', category: 'About Us', path: '/about' },
   { title: 'Industries & Clients', category: 'Industries', path: '/clients' },
-  { title: 'Tax & VAT Library', category: 'Insights', path: '/library' },
+  { title: 'Insights & Publications', category: 'Insights', path: '/library' },
+  { title: 'Tax Insights', category: 'Insights', path: '/tax-insights' },
+  { title: 'Regulatory Insights', category: 'Insights', path: '/regulatory-insights' },
   { title: 'Who We Are: Firm Profile', category: 'About Us', path: '/firm-profile' },
-  { title: 'Service Portfolio', category: 'Insights', path: '/portfolio' },
   { title: 'Careers', category: 'Careers', path: '/career' },
   { title: 'Contact RHA Advisory & Co. (+880 1767-690408)', category: 'Contact', path: '/contact' }
 ];

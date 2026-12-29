@@ -14,16 +14,6 @@ const STORY = [
   'Service, collaboration, leadership and integrity guide our work. Our vision is to become a benchmark for professional services among our clients and peers.'
 ];
 
-// Zoom each portrait so faces sit at a similar size in the cards.
-const PORTRAIT_CROP = {
-  'mehedi-hasan': 'scale(1.7)',
-  'rahatul-jannat-anni': 'scale(1.35)'
-};
-const PORTRAIT_ORIGIN = {
-  'mehedi-hasan': '47% 50%',
-  'rahatul-jannat-anni': '55% 12%'
-};
-
 // PLACEHOLDER: dummy cards that fill the five-column row. Replace them with real
 // people in server/data/seedData.js; each real member removes one dummy card.
 const LEADERSHIP_SLOTS = 5;
@@ -177,7 +167,6 @@ function LeaderCard({ member, index, onOpen }) {
               alt={member.name}
               loading="lazy"
               className="absolute inset-0 w-full h-full object-cover object-top"
-              style={{ transform: PORTRAIT_CROP[member.id], transformOrigin: PORTRAIT_ORIGIN[member.id] }}
             />
           ) : (
             <span className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-brand to-navy">

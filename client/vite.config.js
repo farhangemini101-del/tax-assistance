@@ -8,6 +8,8 @@ export default defineConfig({
     react(),
     tailwindcss()
   ],
+  // Loaded on demand; bundling it at startup avoids a broken first load in dev
+  optimizeDeps: { include: ['pdfjs-dist'] },
   server: {
     port: 3000,
     proxy: {

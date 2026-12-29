@@ -15,9 +15,8 @@ import {
   ZoomIn
 } from 'lucide-react';
 
-const PAGE_WIDTH = 794;
 const PAGE_HEIGHT = 1123;
-const PAGE_RATIO = PAGE_WIDTH / PAGE_HEIGHT;
+const A4_RATIO = 794 / PAGE_HEIGHT;
 const TURN_MS = 900;
 const ZOOM_LEVELS = [1, 1.5, 2, 2.75];
 
@@ -47,7 +46,7 @@ function ControlButton({ label, icon: Icon, className = '', ...props }) {
   );
 }
 
-function ZoomDialog({ pages, visiblePages, title, onClose }) {
+function ZoomDialog({ pages, visiblePages, ratio, title, onClose }) {
   const [current, setCurrent] = useState(visiblePages[0]);
   const [level, setLevel] = useState(0);
   const closeRef = useRef(null);
@@ -113,7 +112,7 @@ function ZoomDialog({ pages, visiblePages, title, onClose }) {
           src={pages[current - 1].src}
           alt={pages[current - 1].alt}
           className="m-auto max-w-none rounded-[3px]"
-          style={{ width: `calc(min(100vw - 24px, (100dvh - 88px) * ${PAGE_RATIO}) * ${ZOOM_LEVELS[level]})` }}
+          style={{ width: `calc(min(100vw - 24px, (100dvh - 88px) * ${ratio}) * ${ZOOM_LEVELS[level]})` }}
         />
       </div>
     </div>,
@@ -122,11 +121,15 @@ function ZoomDialog({ pages, visiblePages, title, onClose }) {
 }
 
 // page-flip moves its elements around, so they are built outside React.
-function buildPage({ src, alt }, index) {
+function buildPage({ src, alt, loaded }, index) {
   const page = document.createElement('div');
   page.className = 'overflow-hidden bg-ice';
   const img = document.createElement('img');
   img.src = src;
+  // Uploaded PDFs are drawn page by page, so the real picture can arrive later
+  loaded?.then((url) => {
+    img.src = url;
+  });
   img.alt = alt;
   img.draggable = false;
   img.className = 'w-full h-full object-cover select-none';
@@ -141,10 +144,12 @@ function buildPage({ src, alt }, index) {
 
 // Page-turning book: drag a page with the mouse, click it, swipe, or use the controls.
 // The first page is the cover and the last is the back cover, so `pages` must have an
-// even length and keep the same identity between renders. The book opens by itself when
-// it comes into view. Small screens show one page at a time.
-export default function Flipbook({ pages, title, pdfUrl, pdfName }) {
-  const single = useMediaQuery('(max-width: 767px)');
+// even length (unless pages are wide) and keep the same identity between renders.
+// `pageCount` leaves out a blank page added to make the length even. The book opens by itself when
+// it comes into view. Small screens and wide pages show one page at a time.
+export default function Flipbook({ pages, title, pdfUrl, pdfName, ratio = A4_RATIO, pageCount = pages.length }) {
+  const smallScreen = useMediaQuery('(max-width: 767px)');
+  const single = smallScreen || ratio > 1 || pages.length < 2;
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const [page, setPage] = useState(1);
   const [turning, setTurning] = useState(false);
@@ -166,7 +171,7 @@ export default function Flipbook({ pages, title, pdfUrl, pdfName }) {
     const host = document.createElement('div');
     stageRef.current.append(host);
     const book = new PageFlip(host, {
-      width: PAGE_WIDTH,
+      width: Math.round(PAGE_HEIGHT * ratio),
       height: PAGE_HEIGHT,
       size: 'stretch',
       // One page is shown when the book is narrower than two minimum widths
@@ -197,7 +202,7 @@ export default function Flipbook({ pages, title, pdfUrl, pdfName }) {
       book.destroy();
       host.remove();
     };
-  }, [pages, single]);
+  }, [pages, single, ratio]);
 
   const goTo = (target) => {
     const next = Math.min(Math.max(target, 0), lastTurned);
@@ -279,9 +284,9 @@ export default function Flipbook({ pages, title, pdfUrl, pdfName }) {
         style={{
           // Tall enough to fill the screen under the header, unless the width runs out first
           height: single
-            ? `min(max(100svh - 170px, 420px), (100vw - 24px) / ${PAGE_RATIO})`
-            : `min(max(100svh - 116px, 420px), (100vw - 48px) / ${2 * PAGE_RATIO})`,
-          aspectRatio: single ? PAGE_RATIO : 2 * PAGE_RATIO,
+            ? `min(max(100svh - 170px, 420px), (100vw - 24px) / ${ratio})`
+            : `min(max(100svh - 116px, 420px), (100vw - 48px) / ${2 * ratio})`,
+          aspectRatio: single ? ratio : 2 * ratio,
           transform: `translateX(${shift}%)`,
           transitionDuration: `${TURN_MS}ms`
         }}
@@ -299,8 +304,8 @@ export default function Flipbook({ pages, title, pdfUrl, pdfName }) {
           <ControlButton label="First page" icon={ChevronsLeft} disabled={atStart} onClick={() => goTo(0)} className="max-sm:hidden" />
           <ControlButton label="Previous page" icon={ChevronLeft} disabled={atStart} onClick={() => goTo(turned - 1)} />
         </div>
-        <p aria-live="polite" className="min-w-[84px] text-center text-[15px] font-medium tabular-nums">
-          {visiblePages.join('–')} / {total}
+        <p aria-live="polite" className="min-w-[52px] sm:min-w-[84px] text-center text-[15px] font-medium tabular-nums">
+          {visiblePages.filter((number) => number <= pageCount).join('–') || pageCount} / {pageCount}
         </p>
         <div className="flex items-center">
           <ControlButton label="Next page" icon={ChevronRight} disabled={atEnd} onClick={() => goTo(turned + 1)} />
@@ -331,7 +336,7 @@ export default function Flipbook({ pages, title, pdfUrl, pdfName }) {
       </div>
 
       {zoomOpen && (
-        <ZoomDialog pages={pages} visiblePages={visiblePages} title={title} onClose={() => setZoomOpen(false)} />
+        <ZoomDialog pages={pages} visiblePages={visiblePages} ratio={ratio} title={title} onClose={() => setZoomOpen(false)} />
       )}
     </div>
   );
