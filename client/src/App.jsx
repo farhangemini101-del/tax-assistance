@@ -11,17 +11,18 @@ import AboutPage from './pages/AboutPage';
 import FirmProfilePage from './pages/FirmProfilePage';
 import ServicesPage from './pages/ServicesPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
-import PortfolioPage from './pages/PortfolioPage';
-import ClientsPage from './pages/ClientsPage';
+import IndustriesPage from './pages/IndustriesPage';
 import TeamPage from './pages/TeamPage';
 import LibraryPage from './pages/LibraryPage';
+import TopicInsightsPage from './pages/TopicInsightsPage';
+import InsightDetailPage from './pages/InsightDetailPage';
 import CareerPage from './pages/CareerPage';
 import ContactPage from './pages/ContactPage';
 import AdminPage from './pages/AdminPage';
 import NotFoundPage from './pages/NotFoundPage';
 import StatutoryCommandWidget from './components/StatutoryCommandWidget';
 
-function AppContent({ firmInfo, services, portfolio, clients, team, libraryResources, vacancies }) {
+function AppContent({ firmInfo, services, portfolio, clients, industries, team, libraryResources, vacancies, loading }) {
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith('/admin') || location.pathname.startsWith('/cms');
 
@@ -84,12 +85,12 @@ function AppContent({ firmInfo, services, portfolio, clients, team, libraryResou
           
           <Route 
             path="/portfolio" 
-            element={<PortfolioPage portfolio={portfolio} />} 
+            element={<Navigate to="/firm-profile" replace />} 
           />
           
           <Route 
             path="/clients" 
-            element={<ClientsPage clients={clients} />} 
+            element={<IndustriesPage industries={industries} clients={clients} loading={loading} />} 
           />
           
           <Route 
@@ -99,7 +100,22 @@ function AppContent({ firmInfo, services, portfolio, clients, team, libraryResou
           
           <Route 
             path="/library" 
-            element={<LibraryPage resources={libraryResources} />} 
+            element={<LibraryPage resources={libraryResources} loading={loading} />} 
+          />
+          
+          <Route 
+            path="/library/:resourceId" 
+            element={<InsightDetailPage key={location.pathname} resources={libraryResources} loading={loading} />} 
+          />
+          
+          <Route 
+            path="/tax-insights" 
+            element={<TopicInsightsPage key="tax" topicId="tax" resources={libraryResources} loading={loading} />} 
+          />
+          
+          <Route 
+            path="/regulatory-insights" 
+            element={<TopicInsightsPage key="regulatory" topicId="regulatory" resources={libraryResources} loading={loading} />} 
           />
           
           <Route 
@@ -143,6 +159,7 @@ export default function App() {
   const [services, setServices] = useState([]);
   const [portfolio, setPortfolio] = useState([]);
   const [clients, setClients] = useState([]);
+  const [industries, setIndustries] = useState([]);
   const [team, setTeam] = useState([]);
   const [libraryResources, setLibraryResources] = useState([]);
   const [vacancies, setVacancies] = useState([]);
@@ -156,6 +173,7 @@ export default function App() {
           servicesRes, 
           portfolioRes, 
           clientsRes, 
+          industriesRes, 
           teamRes, 
           libraryRes, 
           vacanciesRes
@@ -164,6 +182,7 @@ export default function App() {
           fetch('/api/services'),
           fetch('/api/portfolio'),
           fetch('/api/clients'),
+          fetch('/api/industries'),
           fetch('/api/team'),
           fetch('/api/library'),
           fetch('/api/vacancies')
@@ -174,6 +193,7 @@ export default function App() {
           servicesData, 
           portfolioData, 
           clientsData, 
+          industriesData, 
           teamData, 
           libraryData, 
           vacanciesData
@@ -182,6 +202,7 @@ export default function App() {
           servicesRes.json(),
           portfolioRes.json(),
           clientsRes.json(),
+          industriesRes.json(),
           teamRes.json(),
           libraryRes.json(),
           vacanciesRes.json()
@@ -191,6 +212,7 @@ export default function App() {
         if (servicesData.success) setServices(servicesData.data);
         if (portfolioData.success) setPortfolio(portfolioData.data);
         if (clientsData.success) setClients(clientsData.data);
+        if (industriesData.success) setIndustries(industriesData.data);
         if (teamData.success) setTeam(teamData.data);
         if (libraryData.success) setLibraryResources(libraryData.data);
         if (vacanciesData.success) setVacancies(vacanciesData.data);
@@ -212,9 +234,11 @@ export default function App() {
         services={services}
         portfolio={portfolio}
         clients={clients}
+        industries={industries}
         team={team}
         libraryResources={libraryResources}
         vacancies={vacancies}
+        loading={loading}
       />
     </Router>
   );

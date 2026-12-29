@@ -308,7 +308,8 @@ export default function ContactSection({ preSelectedService = '' }) {
                     onChange={(e) => setServiceRequired(e.target.value)}
                     className="w-full px-4 py-3 text-base border border-slate-300 rounded-xl focus:outline-none focus:border-brand bg-slate-50/50 text-slate-900"
                   >
-                    {serviceOptions.map((opt) => (
+                    {/* Topics passed in from other pages may not be in the list */}
+                    {[...new Set([preSelectedService, ...serviceOptions])].filter(Boolean).map((opt) => (
                       <option key={opt} value={opt}>
                         {opt}
                       </option>

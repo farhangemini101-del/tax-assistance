@@ -4,6 +4,7 @@ const {
   services, 
   portfolio, 
   clients, 
+  industries, 
   team, 
   libraryResources, 
   vacancies 
@@ -130,6 +131,20 @@ const createTables = async () => {
     );
   `);
 
+  // Industries Table (services and categories hold JSON arrays)
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS industries (
+      id VARCHAR(100) PRIMARY KEY,
+      name VARCHAR(255) NOT NULL,
+      description TEXT NOT NULL,
+      services TEXT NOT NULL,
+      categories TEXT NOT NULL,
+      image VARCHAR(500) DEFAULT NULL,
+      position INT DEFAULT 99,
+      createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+  `);
+
   console.log('[MySQL] Tables verified and created successfully.');
 };
 
@@ -146,6 +161,18 @@ const seedTables = async () => {
       );
     }
     console.log(`[MySQL] Seeded ${clients.length} clients into MySQL.`);
+  }
+
+  // Seed Industries
+  const [industryRows] = await pool.query('SELECT COUNT(*) as cnt FROM industries');
+  if (industryRows[0].cnt === 0) {
+    for (const i of industries) {
+      await pool.query(
+        'INSERT INTO industries (id, name, description, services, categories, image, position) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        [i.id, i.name, i.description, JSON.stringify(i.services), JSON.stringify(i.categories), i.image, i.position]
+      );
+    }
+    console.log(`[MySQL] Seeded ${industries.length} industries into MySQL.`);
   }
 
   // Seed Library

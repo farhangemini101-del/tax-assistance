@@ -6,6 +6,10 @@ import ProfileModal from './ProfileModal';
 
 // Short homepage versions of the bios in server/data/seedData.js
 const LEADERS = {
+  'abu-hanif': {
+    summary: 'Provides leadership grounded in discipline, integrity and sound administration.',
+    email: 'info@rha-advisory.com'
+  },
   'mehedi-hasan': {
     summary:
       'Leads corporate tax, audit support, IFRS compliance and financial advisory for multinational and local businesses.',
@@ -24,7 +28,7 @@ function LeaderCard({ member, index, onOpen }) {
   return (
     <article
       ref={ref}
-      className={`group relative flex flex-col sm:flex-row rounded-[20px] overflow-hidden bg-white shadow-[0_10px_40px_rgba(8,47,73,0.12)] transition duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+      className={`group relative flex flex-col sm:flex-row xl:flex-col rounded-[20px] overflow-hidden bg-white shadow-[0_10px_40px_rgba(8,47,73,0.12)] transition duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
         inView ? '' : 'opacity-0 translate-y-[56px]'
       }`}
       style={{ transitionDelay: inView ? `${index * 120}ms` : '0ms' }}
@@ -35,7 +39,7 @@ function LeaderCard({ member, index, onOpen }) {
         type="button"
         onClick={onOpen}
         aria-label={`View profile of ${member.name}`}
-        className="relative shrink-0 w-full aspect-[4/5] sm:aspect-auto sm:w-[42%] sm:min-h-[460px] overflow-hidden bg-navy cursor-pointer"
+        className="relative shrink-0 w-full aspect-[4/5] sm:aspect-auto sm:w-[42%] sm:min-h-[460px] xl:w-full xl:min-h-0 xl:aspect-square overflow-hidden bg-navy cursor-pointer"
       >
         <ZoomImage src={member.photo} alt={member.name} inView={inView} className="object-top" />
         <LightSweep inView={inView} />
@@ -94,6 +98,7 @@ export default function LeadershipSection({ team = [] }) {
           <div className="max-w-[820px]">
             <SectionHeading from="left" label="Our leadership" title="Meet Our Leadership Team" />
             <p className="mt-[14px] text-[18px] leading-[30px] text-slate-700">
+              <strong className="font-semibold text-ink">Abu Hanif</strong>,{' '}
               <strong className="font-semibold text-ink">Mehedi Hasan</strong> and{' '}
               <strong className="font-semibold text-ink">Rahatul Jannat Anni</strong> guide RHA Advisory &amp; Co. (Tax
               Assistance) with technical rigor, ethical discipline, and dedicated client partnership.
@@ -107,7 +112,7 @@ export default function LeadershipSection({ team = [] }) {
           </Link>
         </div>
 
-        <div className="mt-[40px] grid grid-cols-1 xl:grid-cols-2 gap-[24px]">
+        <div className="mt-[40px] grid grid-cols-1 xl:grid-cols-3 gap-[24px]">
           {leaders.map((member, index) => (
             <LeaderCard key={member.id} member={member} index={index} onOpen={() => setSelected(member)} />
           ))}

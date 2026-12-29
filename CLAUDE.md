@@ -24,7 +24,7 @@ Read only the relevant doc first, then only the files needed. If code and docs d
 - `client/src/components/`: page sections, layout, widgets, animation helpers
 - `client/src/index.css`: global styles, brand utilities, keyframes
 - `client/public/`: logo, client logos, team photos, homepage stock photos (`home/`), About hero background (`about/`), firm profile pages and PDF (`booklet/`, generated from `Firm Profile/`)
-- `server/index.js`: Express app; `server/routes/api.js`: every endpoint
+- `server/index.js`: Express app; `server/routes/api.js`: auth and most endpoints; `server/routes/content.js`: publications, clients, industries
 - `server/config/`: `mysql.js` (schema, seeding, pool), `db.js` (Mongo)
 - `server/data/seedData.js`: site content and database seed
 - `Clients logo/`, `Tax Assistance Logo/`, `Team Photo/`, root `.docx` files: source material, not used at runtime
@@ -42,8 +42,8 @@ Read only the relevant doc first, then only the files needed. If code and docs d
 
 ## Gotchas
 - Content is duplicated: `HomePage`, `Hero`, `Navbar` and `Footer` hardcode text and contact details. Editing `seedData.js` alone does not change them.
-- `clients` and `library_resources` are seeded only when empty. With MySQL connected, later `seedData.js` edits to them do not appear.
-- Without MySQL, form posts and most admin writes return success but save nothing. Uploaded files are still written.
+- `clients`, `industries` and `library_resources` are seeded only when empty. With MySQL connected, later `seedData.js` edits to them do not appear.
+- Without MySQL, form posts return success but save nothing. Uploaded files are still written. Publications, clients and industries are saved to JSON files in `server/storage`, which then override `seedData.js`.
 - The root font size is 18px, so rem-based Tailwind sizes render 12.5% larger than usual.
 - `Hero` has a `position: fixed` backdrop; content after it on the homepage needs an opaque background and higher z-index.
 - Services menu links open one of the four category pages; sub-services have no page of their own.

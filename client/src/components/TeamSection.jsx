@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   Users,
-  ShieldCheck,
   Sparkles,
   BookOpen,
   Scale,
@@ -18,11 +17,6 @@ import ProfileModal from './ProfileModal';
 
 export default function TeamSection({ team = [], onBookConsultation }) {
   const [selectedMember, setSelectedMember] = useState(null);
-
-  const leader = team.find((m) => m.id === 'mehedi-hasan') || team[0];
-  const secretary = team.find((m) => m.id === 'rahatul-jannat-anni') || team[1];
-
-  const managementMembers = [leader, secretary].filter(Boolean);
 
   const coreTeamStats = [
     { count: '4', label: 'Head of Advisory & Consultant', icon: UserCheck },
@@ -63,9 +57,9 @@ export default function TeamSection({ team = [], onBookConsultation }) {
       {/* 1. rrh.com.bd-style Leadership Portrait Grid Section */}
       <section id="team" className="bg-white py-14 sm:py-16 lg:py-20 xl:py-[100px] border-b border-slate-200">
         <div className="max-w-[1760px] mx-auto px-4 md:px-10 xl:px-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-start">
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-10 xl:gap-14 items-start">
             {/* Left Intro Column */}
-            <RevealOnScroll mode="left" className="lg:col-span-5 space-y-5">
+            <RevealOnScroll mode="left" className="xl:col-span-4 space-y-5">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 text-blue-900 text-xs font-bold uppercase tracking-wider border border-blue-200">
                 <Users className="w-3.5 h-3.5 text-blue-700" />
                 <span>Senior Management Team</span>
@@ -79,7 +73,7 @@ export default function TeamSection({ team = [], onBookConsultation }) {
               </h2>
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                Our Senior Management Team — <strong>Mehedi Hasan</strong> and <strong>Rahatul Jannat Anni</strong> — guides RHA Advisory &amp; Co. (Tax Assistance) with technical rigor, ethical discipline, and dedicated client partnership.
+                Our Senior Management Team — <strong>Abu Hanif</strong>, <strong>Mehedi Hasan</strong> and <strong>Rahatul Jannat Anni</strong> — guides RHA Advisory &amp; Co. (Tax Assistance) with technical rigor, ethical discipline, and dedicated client partnership.
               </p>
 
               <p className="text-base text-slate-500">
@@ -99,15 +93,12 @@ export default function TeamSection({ team = [], onBookConsultation }) {
             </RevealOnScroll>
 
             {/* Right Portrait Cards (Exact rrh.com.bd aspect-[307/417] rounded-[20px] design + original team accent colors) */}
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {managementMembers.map((member, idx) => {
-                const isFounder = leader && member.id === leader.id;
+            <div className="xl:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4 xl:gap-5">
+              {team.map((member) => {
                 return (
                   <article
-                    key={member.id || idx}
-                    className={`group relative aspect-[307/417] w-full overflow-hidden rounded-[20px] bg-navy shadow-[0_10px_30px_rgba(16,45,65,0.16)] ${
-                      isFounder ? 'border-2 border-amber-500/45' : 'border border-slate-200'
-                    }`}
+                    key={member.id}
+                    className="group relative aspect-[307/417] w-full overflow-hidden rounded-[20px] border border-slate-200 bg-navy shadow-[0_10px_30px_rgba(16,45,65,0.16)]"
                   >
                     <button
                       type="button"
@@ -128,31 +119,19 @@ export default function TeamSection({ team = [], onBookConsultation }) {
                     {/* Exact rrh.com.bd bottom dark gradient scrim */}
                     <div className="pointer-events-none absolute inset-0 rounded-[20px] bg-[linear-gradient(0deg,rgba(0,0,0,0.95)_0%,rgba(0,0,0,0.35)_42%,rgba(0,0,0,0.06)_100%)]" />
 
-                    {/* Subtle Top-Right Badge */}
-                    {isFounder && (
-                      <div className="pointer-events-none absolute top-4 right-4 z-[2]">
-                        <span className="inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full bg-blue-950/90 text-amber-300 border border-amber-500/40 backdrop-blur-md shadow">
-                          <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-                          <span>Dhaka Taxes Bar</span>
-                        </span>
-                      </div>
-                    )}
-
                     {/* Bottom Name + Italic Role Overlay (Exact rrh.com.bd style) */}
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] flex flex-col justify-end px-5 pb-7">
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] flex flex-col justify-end px-5 sm:max-lg:px-3.5 pb-7 sm:max-lg:pb-4">
                       <span className="text-xs font-bold uppercase tracking-widest text-amber-400 mb-1">
-                        {isFounder ? 'Founder & CEO' : 'Corporate Secretarial'}
+                        {member.role}
                       </span>
                       <h3
-                        className="text-[20px] sm:text-[22px] font-medium leading-[1.25] text-white"
+                        className="text-[20px] sm:max-lg:text-[18px] 2xl:text-[22px] font-medium leading-[1.25] text-white"
                         style={{ fontFamily: "'Poppins', sans-serif" }}
                       >
                         {member.name}
                       </h3>
                       <p className="mt-1 text-[14px] italic text-white/90">
-                        {isFounder
-                          ? 'CPA · ITP · RHA Advisory & Co.'
-                          : `${member.role} · RHA Advisory & Co.`}
+                        RHA Advisory &amp; Co.
                       </p>
 
                       {/* Smooth hover prompt */}

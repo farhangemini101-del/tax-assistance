@@ -15,6 +15,7 @@ const {
 } = require('../data/seedData');
 
 const { getPool, getMySQLStatus } = require('../config/mysql');
+const contentRoutes = require('./content');
 const { getDBStatus } = require('../config/db');
 
 // Multer storage for uploads
@@ -169,171 +170,12 @@ router.get('/portfolio', (req, res) => {
   res.json({ success: true, data: portfolio });
 });
 
-// Clients (from MySQL if connected, else seedData)
-router.get('/clients', async (req, res) => {
-  const pool = getPool();
-  const { category, search } = req.query;
-
-  try {
-    if (pool) {
-      let query = 'SELECT * FROM clients WHERE 1=1';
-      const params = [];
-
-      if (category && category !== 'All') {
-        query += ' AND category = ?';
-        params.push(category);
-      }
-      if (search) {
-        query += ' AND (name LIKE ? OR category LIKE ?)';
-        params.push(`%${search}%`, `%${search}%`);
-      }
-      query += ' ORDER BY priority ASC, name ASC';
-
-      const [rows] = await pool.query(query, params);
-      return res.json({ success: true, count: rows.length, data: rows });
-    }
-  } catch (err) {
-    console.error('MySQL clients fetch error, falling back:', err.message);
-  }
-
-  // Fallback
-  let result = [...clients];
-  if (category && category !== 'All') {
-    result = result.filter(c => c.category === category);
-  }
-  if (search) {
-    const q = search.toLowerCase();
-    result = result.filter(c => c.name.toLowerCase().includes(q) || c.category.toLowerCase().includes(q));
-  }
-  res.json({ success: true, count: result.length, data: result });
-});
-
-// Add New Client (Admin)
-router.post('/clients', verifyAdminAuth, async (req, res) => {
-  const pool = getPool();
-  const { name, category, priority, logo } = req.body;
-
-  if (!name || !category) {
-    return res.status(400).json({ success: false, message: 'Client name and category are required.' });
-  }
-
-  const id = name.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-');
-
-  try {
-    if (pool) {
-      await pool.query(
-        'INSERT INTO clients (id, name, category, priority, logo) VALUES (?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE name=?, category=?, priority=?, logo=?',
-        [id, name, category, priority || '2nd', logo || null, name, category, priority || '2nd', logo || null]
-      );
-      return res.json({ success: true, message: 'Client partner added successfully to MySQL.', data: { id, name, category, priority, logo } });
-    }
-  } catch (err) {
-    return res.status(500).json({ success: false, message: err.message });
-  }
-
-  res.json({ success: true, message: 'Client added to local cache.' });
-});
-
-// Delete Client (Admin)
-router.delete('/clients/:id', verifyAdminAuth, async (req, res) => {
-  const pool = getPool();
-  try {
-    if (pool) {
-      await pool.query('DELETE FROM clients WHERE id = ?', [req.params.id]);
-      return res.json({ success: true, message: 'Client removed from MySQL.' });
-    }
-  } catch (err) {
-    return res.status(500).json({ success: false, message: err.message });
-  }
-  res.json({ success: true, message: 'Client deleted.' });
-});
+// Publications, clients and industries
+router.use(contentRoutes(verifyAdminAuth));
 
 // Team
 router.get('/team', (req, res) => {
   res.json({ success: true, data: team });
-});
-
-// Library Resources (from MySQL)
-router.get('/library', async (req, res) => {
-  const pool = getPool();
-  const { category, year, search } = req.query;
-
-  try {
-    if (pool) {
-      let query = 'SELECT * FROM library_resources WHERE 1=1';
-      const params = [];
-
-      if (category && category !== 'All') {
-        query += ' AND category = ?';
-        params.push(category);
-      }
-      if (year && year !== 'All') {
-        query += ' AND year = ?';
-        params.push(year);
-      }
-      if (search) {
-        query += ' AND (title LIKE ? OR description LIKE ? OR category LIKE ?)';
-        params.push(`%${search}%`, `%${search}%`, `%${search}%`);
-      }
-      query += ' ORDER BY publishedDate DESC, year DESC';
-
-      const [rows] = await pool.query(query, params);
-      return res.json({ success: true, count: rows.length, data: rows });
-    }
-  } catch (err) {
-    console.error('MySQL library fetch error, falling back:', err.message);
-  }
-
-  // Fallback
-  let list = [...libraryResources];
-  if (category && category !== 'All') list = list.filter(r => r.category === category);
-  if (year && year !== 'All') list = list.filter(r => r.year === year);
-  if (search) {
-    const q = search.toLowerCase();
-    list = list.filter(r => r.title.toLowerCase().includes(q) || r.description.toLowerCase().includes(q));
-  }
-  res.json({ success: true, count: list.length, data: list });
-});
-
-// Add Library Resource (Admin)
-router.post('/library', verifyAdminAuth, async (req, res) => {
-  const pool = getPool();
-  const { title, category, year, format, size, description, downloadUrl } = req.body;
-
-  if (!title || !category || !year) {
-    return res.status(400).json({ success: false, message: 'Title, category, and year are required.' });
-  }
-
-  const id = 'res-' + Date.now();
-  const pubDate = new Date().toISOString().split('T')[0];
-
-  try {
-    if (pool) {
-      await pool.query(
-        'INSERT INTO library_resources (id, title, category, year, format, size, description, downloadUrl, publishedDate) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-        [id, title, category, year, format || 'PDF Document', size || '1.2 MB', description || '', downloadUrl || '#', pubDate]
-      );
-      return res.status(201).json({ success: true, message: 'Resource publication added to MySQL.', data: { id, title, category, year } });
-    }
-  } catch (err) {
-    return res.status(500).json({ success: false, message: err.message });
-  }
-
-  res.json({ success: true, message: 'Resource added to cache.' });
-});
-
-// Delete Library Resource (Admin)
-router.delete('/library/:id', verifyAdminAuth, async (req, res) => {
-  const pool = getPool();
-  try {
-    if (pool) {
-      await pool.query('DELETE FROM library_resources WHERE id = ?', [req.params.id]);
-      return res.json({ success: true, message: 'Resource removed from MySQL.' });
-    }
-  } catch (err) {
-    return res.status(500).json({ success: false, message: err.message });
-  }
-  res.json({ success: true, message: 'Resource deleted.' });
 });
 
 // Vacancies
