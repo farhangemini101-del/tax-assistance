@@ -281,3 +281,43 @@
     font-size: 16px !important;
   }
 }
+
+/* Industries page: the street of buildings (components/IndustryStreet.jsx) */
+.street-sky {
+  background: linear-gradient(180deg, var(--color-night) 0%, var(--color-night) 16%, var(--color-brand-dark) 48%, var(--color-brand) 78%);
+}
+.street-road {
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.35) 0 12.5%, transparent 12.5% 25%) 0 70% / 100% 2px no-repeat,
+    linear-gradient(180deg, var(--color-blue-800) 0 8px, var(--color-night) 8px);
+}
+.street-building {
+  --wall: var(--color-navy);
+  --shade: var(--color-night);
+  --trim: var(--color-blue-600);
+}
+.street-building:hover {
+  --wall: var(--color-blue-900);
+  --shade: var(--color-navy);
+  --trim: var(--color-blue-400);
+}
+.street-building.is-active {
+  --wall: var(--color-blue-500);
+  --shade: var(--color-blue-700);
+  --trim: var(--color-blue-200);
+}
+.street-building svg * { transition: fill 0.4s, stroke 0.4s; }
+/* Buildings rise from behind the pavement; trees may overhang the next plot */
+.street-plot { clip-path: inset(0 -20px 0 -20px); }
+.street-scroller { scrollbar-width: none; }
+.street-scroller::-webkit-scrollbar { display: none; }
+.street-rise { animation: streetRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.street-lit { animation: streetLight 0.3s backwards; }
+.street-arrive { animation: streetArrive 1.4s 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@keyframes streetRise { from { transform: translateY(100%); } }
+@keyframes streetLight { from { fill: var(--color-night); } }
+@keyframes streetArrive { from { transform: translateX(-260px); } }
+@media (prefers-reduced-motion: reduce) {
+  .street-rise, .street-lit, .street-arrive { animation: none; }
+  .street-building svg * { transition: none; }
+}

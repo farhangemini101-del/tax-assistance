@@ -23,7 +23,7 @@ Read only the relevant doc first, then only the files needed. If code and docs d
 - `client/src/pages/`: one file per route
 - `client/src/components/`: page sections, layout, widgets, animation helpers
 - `client/src/index.css`: global styles, brand utilities, keyframes
-- `client/public/`: logo, client logos, team photos, homepage stock photos (`home/`), About hero background (`about/`), firm profile pages and PDF (`booklet/`, generated from `Firm Profile/`)
+- `client/public/`: logo, client logos, team photos, homepage stock photos (`home/`), service photos (`service-photos/`; never name it `services/`, it would clash with the route), About hero background (`about/`), firm profile pages and PDF (`booklet/`, generated from `Firm Profile/`)
 - `server/index.js`: Express app; `server/routes/api.js`: auth and most endpoints; `server/routes/content.js`: publications, clients, industries
 - `server/config/`: `mysql.js` (schema, seeding, pool), `db.js` (Mongo)
 - `server/data/seedData.js`: site content and database seed
@@ -46,7 +46,7 @@ Read only the relevant doc first, then only the files needed. If code and docs d
 - Without MySQL, form posts return success but save nothing. Uploaded files are still written. Publications, clients and industries are saved to JSON files in `server/storage`, which then override `seedData.js`.
 - The root font size is 18px, so rem-based Tailwind sizes render 12.5% larger than usual.
 - `Hero` has a `position: fixed` backdrop; content after it on the homepage needs an opaque background and higher z-index.
-- Services menu links open one of the four category pages; sub-services have no page of their own.
+- Service pages, the Services menu and header search all read `client/src/components/serviceCatalog.js`, not `/api/services`. Add or edit a service there; `services` in `seedData.js` no longer feeds any page.
 - `server/node_modules`, `server/.env` and an uploaded CV are tracked in git despite `.gitignore`. Never open or print `server/.env`.
 - Admin security has known problems. See "Auth" in docs/ai/architecture.md before touching it.
 - README.md is partly outdated (firm email, MongoDB as the main database).

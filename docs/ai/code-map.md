@@ -6,7 +6,7 @@ Client paths are relative to `client/src/`.
 | Feature | Files | Key symbols |
 | --- | --- | --- |
 | Routes, shared data, admin hotkeys | `App.jsx` | `App`, `AppContent`, `fetchInitialData` |
-| Header, mega-menu, search, mobile drawer | `components/Navbar.jsx` | `NAV_ITEMS`, `SERVICE_CATEGORIES`, `ABOUT_DROPDOWN_LINKS`, `INSIGHTS_DROPDOWN_LINKS`, `SEARCHABLE_ITEMS`, `handleSearchSubmit` |
+| Header, mega-menu, search, mobile drawer | `components/Navbar.jsx` | `NAV_ITEMS`, `SERVICE_CATEGORIES` (from `serviceCatalog.js`), `ABOUT_DROPDOWN_LINKS`, `INSIGHTS_DROPDOWN_LINKS`, `SEARCHABLE_ITEMS`, `handleSearchSubmit` |
 | Footer, link to `/admin` | `components/Footer.jsx` | `Footer` |
 | Inner page banner | `components/PageHeader.jsx` | `PageHeader` |
 | Floating compliance pill (hidden on `/`) | `components/StatutoryCommandWidget.jsx` | `StatutoryCommandWidget` |
@@ -19,8 +19,9 @@ Client paths are relative to `client/src/`.
 | `/about` | `pages/AboutPage.jsx` | Hero inline; `AboutSection` holds `Story`, `FeaturedPhoto`, `Leadership`, `ClosingBanner` |
 | `/firm-profile` ("Who We Are" and "Firm Profile" in the menu; `/portfolio` redirects here) | `pages/FirmProfilePage.jsx` | `FirmProfileBook`, `Flipbook` (page turning by the `page-flip` package); page images and PDF in `client/public/booklet/`, built from `Firm Profile/firm-profile.html` by `Firm Profile/build.js` |
 | `/services` | `pages/ServicesPage.jsx` | `ServicesSection` |
-| `/services/:serviceId` | `pages/ServiceDetailPage.jsx` | Inline; an unknown id falls back to the first service |
-| `/clients` ("Industries") | `pages/IndustriesPage.jsx` | `IndustriesSection`: `IndustryIndex` (hero), `LedgerRow`, `PersonalTax` |
+| `/services/:serviceId` | `pages/ServiceCategoryPage.jsx` | `PhotoHero`, `ServiceTile`, `ServiceCta` (`components/ServiceBlocks.jsx`); an unknown id goes to `/services` |
+| `/services/:serviceId/:slug` | `pages/ServiceDetailPage.jsx` | `CardHero`, `Offers`, `RelatedServices`; all service text in `components/serviceCatalog.js` |
+| `/clients` ("Industries") | `pages/IndustriesPage.jsx` | `IndustryStreet` (hero; drawings in `BUILDINGS` keyed by industry id, `OFFICE` for new ones); `IndustriesSection`: `IndustryPanel`, `PersonalTax` |
 | `/team` | `pages/TeamPage.jsx` | `TeamHeaderCanvas`, `TeamSection` |
 | `/library` ("Insights") | `pages/LibraryPage.jsx` | `PhotoHero`, `LibrarySection`; `?category=` presets the filter |
 | `/tax-insights`, `/regulatory-insights` | `pages/TopicInsightsPage.jsx` | `PhotoHero`, `TopicInsightsSection`; then `LibraryFAQSection` (tax) or `SROTrackerWidget` (regulatory) |

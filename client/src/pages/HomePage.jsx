@@ -122,28 +122,28 @@ const FOCUS_TILES = [
     summary: 'Accurate preparation, schedules, and timely compliance for U.S. corporate entities.',
     image: '/home/focus-us-tax.webp',
     span: 'md:col-span-2',
-    path: '/services/taxation'
+    path: '/services/taxation/us-corporation-income-tax-return'
   },
   {
     title: 'Corporation Tax Returns - CT 600 Return',
     summary: 'End-to-end UK company corporation tax computations and CT 600 return filing support.',
     image: '/home/focus-uk-tax.webp',
     span: 'xl:row-span-2 md:max-xl:col-span-2',
-    path: '/services/taxation'
+    path: '/services/taxation/uk-ct600-return'
   },
   {
     title: 'U.S. Based Bookkeeping',
     summary: 'Structured monthly reconciliations, ledgers, and QuickBooks reporting for U.S. businesses.',
     image: '/home/focus-us-books.webp',
     span: '',
-    path: '/services/consulting'
+    path: '/services/business-support/us-uk-bookkeeping'
   },
   {
     title: 'UK-based accounting and bookkeeping',
     summary: 'Reliable day-to-day bookkeeping, management accounts, and statutory readiness for UK firms.',
     image: '/home/focus-uk-books.webp',
     span: '',
-    path: '/services/consulting'
+    path: '/services/business-support/us-uk-bookkeeping'
   }
 ];
 
