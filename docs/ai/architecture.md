@@ -56,11 +56,12 @@ Work goes page by page, with approval between pages:
 - Awaiting approval: About (`/about`), modelled on https://rrh.com.bd/about. It still has placeholders: the wide photo (Dhaka skyline instead of a team photo) and the dummy leadership cards. Both are marked `PLACEHOLDER` in `components/AboutSection.jsx`.
 - Awaiting approval: Who We Are (`/firm-profile`), modelled on https://rrh.com.bd/firm-profile. The booklet text is a draft based on `seedData.js`; the client has not reviewed it. On phones it shows one page at a time (the reference shows a tiny spread).
 - Awaiting approval: Insights (`/library` and its articles), `/tax-insights`, `/regulatory-insights`, modelled on the same pages of rrh.com.bd. Articles without an uploaded PDF show the Firm Profile as a placeholder. The FAQs and SRO tracker are RHA extras. The SRO and circular numbers in `SROTrackerWidget` have no source on file: UNVERIFIED.
-- Awaiting approval: Industries (`/clients`), RHA's own design at the client's request, not modelled on the reference: an index of industries as the hero, then rows ruled like an account ledger. The hospitality, bio-science and pharma photos are CC0 from Wikimedia Commons.
-- To do: Services and service details, Team, Contact, Career.
+- Awaiting approval: Industries (`/clients`), RHA's own design at the client's request, not modelled on the reference: a street where each industry is a building and each lit window is one client (a CNG drives to the chosen one), the chosen industry below it, then an apartment block with 250 windows for personal tax. The hospitality, bio-science and pharma photos are CC0 from Wikimedia Commons.
+- Awaiting approval: Services (`/services`), the four category pages and 25 sub-service pages, modelled on `/service`, `/tax`, `/business-services-outsourcing` and sub-pages such as `/tax/corporate-tax-services` of rrh.com.bd. The reference's FAQs, team video and success stories are left out because RHA has no content for them. Service wording is a draft based on `seedData.js`. Photos in `client/public/service-photos/` are CC0 or public domain, from StockSnap (found through Openverse) and Wikimedia Commons.
+- To do: Team, Contact, Career.
 
 Reusable pieces: `components/MotionReveal.jsx`, and `home-container`, `home-label`, `home-title` in `client/src/index.css`.
 
 Intentional homepage differences: colors from the RHA logo, four service cards instead of three, 18px body text, and still photos instead of video.
 
-Inner pages of the reference other than About, Firm Profile and Insights: UNVERIFIED.
+Inner pages of the reference other than About, Firm Profile, Insights and Services: UNVERIFIED.

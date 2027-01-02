@@ -9,92 +9,10 @@ import {
   ChevronRight,
   ChevronLeft,
   Search,
-  ShieldCheck,
-  FileText,
-  Calculator,
-  Globe,
-  BookOpen,
-  Building2,
   Briefcase,
-  Scale,
-  Users,
-  CheckCircle2,
-  ArrowRight,
-  Landmark,
-  FileSpreadsheet,
-  Award,
-  Sparkles,
-  TrendingUp
+  ArrowRight
 } from 'lucide-react';
-
-// Complete RHA Advisory & Co. Services Mega-Menu Data (matching rrh.com.bd 3-column mega menu structure)
-const SERVICE_CATEGORIES = [
-  {
-    id: 'audit-assurance',
-    label: 'Audit and Assurance',
-    heading: 'Audit & Assurance',
-    path: '/services/audit-assurance',
-    featuredImage: '/home/service-audit.webp',
-    featuredCaption: 'We help clients obtain statutory audit reports from chartered accountancy firms.',
-    items: [
-      { label: 'Statutory Audit Report Support', path: '/services/audit-assurance', icon: ShieldCheck },
-      { label: 'Certification Support', path: '/services/taxation', icon: Award },
-      { label: 'Internal Control & Compliance Review', path: '/services/audit-assurance', icon: CheckCircle2 },
-      { label: 'Special Audit Support', path: '/services/audit-assurance', icon: FileText },
-      { label: 'Review Engagement', path: '/services/audit-assurance', icon: BookOpen },
-      { label: 'Asset & Inventory Verification', path: '/services/audit-assurance', icon: Landmark }
-    ]
-  },
-  {
-    id: 'taxation',
-    label: 'Tax',
-    heading: 'Tax',
-    path: '/services/taxation',
-    featuredImage: '/home/service-tax.webp',
-    featuredCaption: 'Bangladesh, U.S. and UK tax returns, planning and VAT filing.',
-    items: [
-      { label: 'Corporate Tax Services', path: '/services/taxation', icon: Calculator },
-      { label: 'Tax Advisory', path: '/services/taxation', icon: Users },
-      { label: 'Transfer Pricing Services', path: '/services/taxation', icon: Scale },
-      { label: 'VAT Services', path: '/services/taxation', icon: FileSpreadsheet },
-      { label: 'U.S. Corporation Income Tax Return', path: '/services/taxation', icon: Globe },
-      { label: 'Corporation Tax Returns - CT 600 Return', path: '/services/taxation', icon: Globe }
-    ]
-  },
-  {
-    id: 'consulting',
-    label: 'Advisory',
-    heading: 'Advisory Services',
-    path: '/services/consulting',
-    featuredImage: '/home/service-consulting.webp',
-    featuredCaption: 'Practical advice for better controlled, better run businesses.',
-    items: [
-      { label: 'Risk Consulting', path: '/services/audit-assurance', icon: ShieldCheck },
-      { label: 'Due Diligence & Valuation', path: '/services/consulting', icon: Scale },
-      { label: 'Internal Control and Compliance Review', path: '/services/audit-assurance', icon: CheckCircle2 },
-      { label: 'IT & AI Automation', path: '/services/consulting', icon: Sparkles },
-      { label: 'SOP & Policy Development', path: '/services/consulting', icon: BookOpen },
-      { label: 'Management Consultancy', path: '/services/consulting', icon: TrendingUp }
-    ]
-  },
-  {
-    id: 'business-support',
-    label: 'Business Services & Outsourcing (BSO)',
-    heading: 'Business Services & Outsourcing (BSO)',
-    path: '/services/business-support',
-    featuredImage: '/home/service-business.webp',
-    featuredCaption: 'Company set-up, bookkeeping, payroll and compliance support.',
-    items: [
-      { label: 'Accounting and Book-keeping Services', path: '/services/consulting', icon: Calculator },
-      { label: 'Business Set-up Services', path: '/services/business-support', icon: Building2 },
-      { label: 'Global Mobility Services', path: '/services/business-support', icon: Globe },
-      { label: 'Licenses & Registrations', path: '/services/business-support', icon: Award },
-      { label: 'Payroll & Fund Management', path: '/services/consulting', icon: Briefcase },
-      { label: 'Secretarial Compliances', path: '/services/business-support', icon: FileText },
-      { label: 'U.S. & UK Bookkeeping', path: '/services/consulting', icon: FileSpreadsheet }
-    ]
-  }
-];
+import { SERVICE_CATEGORIES, photo } from './serviceCatalog';
 
 const ABOUT_DROPDOWN_LINKS = [
   { label: 'Who We Are', path: '/firm-profile' },
@@ -117,14 +35,16 @@ const NAV_ITEMS = [
 ];
 
 const SEARCHABLE_ITEMS = [
-  { title: 'U.S. Corporation Income Tax Return', category: 'Taxation & VAT', path: '/services/taxation' },
-  { title: 'Corporation Tax Returns - CT 600 Return', category: 'Taxation & VAT', path: '/services/taxation' },
-  { title: 'U.S. Based Bookkeeping', category: 'Consulting & Accounting', path: '/services/consulting' },
-  { title: 'UK-based accounting and bookkeeping', category: 'Consulting & Accounting', path: '/services/consulting' },
-  { title: 'Statutory Audit Report Coordination (Chartered Accountancy Firms)', category: 'Audit Support', path: '/services/audit-assurance' },
-  { title: 'Corporate Direct Tax & Section 177 Filing', category: 'Taxation & VAT', path: '/services/taxation' },
-  { title: 'Monthly VAT Return (Mushak 9.1)', category: 'Taxation & VAT', path: '/services/taxation' },
-  { title: 'RJSC Incorporation & BIDA Work Permits', category: 'Business Support', path: '/services/business-support' },
+  ...SERVICE_CATEGORIES.flatMap((category) =>
+    category.pages
+      .filter((page) => page.categoryId === category.id)
+      .map((page) => ({
+        title: page.title,
+        category: category.title,
+        path: page.path,
+        keywords: page.offers.map(([title, , text]) => `${title} ${text}`).concat(page.more || []).join(' ')
+      }))
+  ),
   { title: 'Abu Hanif, Mehedi Hasan & Rahatul Jannat Anni', category: 'Our Team', path: '/team' },
   { title: 'About RHA Advisory & Co.', category: 'About Us', path: '/about' },
   { title: 'Industries & Clients', category: 'Industries', path: '/clients' },
@@ -226,7 +146,8 @@ export default function Navbar() {
     ? SEARCHABLE_ITEMS.filter(
         (item) =>
           item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          item.category.toLowerCase().includes(searchQuery.toLowerCase())
+          item.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          item.keywords?.toLowerCase().includes(searchQuery.toLowerCase())
       )
     : SEARCHABLE_ITEMS.slice(0, 6);
 
@@ -592,11 +513,11 @@ export default function Navbar() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-x-[24px] gap-y-[8px]">
-                  {activeCategory.items.map((item, iIdx) => {
+                  {activeCategory.pages.map((item) => {
                     const Icon = item.icon;
                     return (
                       <Link
-                        key={iIdx}
+                        key={item.path}
                         to={item.path}
                         onClick={() => setOpenDropdown(null)}
                         className="group flex items-start gap-[12px] px-[12px] py-[8px] rounded-[8px] hover:bg-ice transition-colors"
@@ -606,7 +527,7 @@ export default function Navbar() {
                         </div>
                         <span className="block">
                           <span className="block text-[14px] leading-[20px] font-semibold text-black group-hover:text-brand">
-                            {item.label}
+                            {item.title}
                           </span>
                           <span className="mt-[4px] inline-flex items-center gap-[8px] text-[13px] leading-[20px] font-medium text-brand-green">
                             <ArrowRight className="w-[14px] h-[14px] transition-transform duration-300 group-hover:translate-x-1" />
@@ -629,7 +550,7 @@ export default function Navbar() {
                   <div className="relative w-full h-[360px] rounded-[6px] overflow-hidden bg-slate-900">
                     <img
                       key={activeCategory.id}
-                      src={activeCategory.featuredImage}
+                      src={photo(activeCategory.image)}
                       alt={activeCategory.label}
                       className="home-fade-in w-full h-full object-cover"
                     />
@@ -639,7 +560,7 @@ export default function Navbar() {
                       className="absolute inset-x-[16px] bottom-[16px] text-[16px] leading-[24px] font-semibold text-white"
                       style={{ fontFamily: "'Inter', sans-serif" }}
                     >
-                      {activeCategory.featuredCaption}
+                      {activeCategory.caption}
                     </p>
                   </div>
                 </Link>
@@ -825,11 +746,11 @@ export default function Navbar() {
 
                       {isOpen && (
                         <div className="pb-[16px] space-y-[8px]">
-                          {cat.items.map((item, iIdx) => {
+                          {cat.pages.map((item) => {
                             const Icon = item.icon;
                             return (
                               <Link
-                                key={iIdx}
+                                key={item.path}
                                 to={item.path}
                                 onClick={() => setDrawerOpen(false)}
                                 className="flex items-center gap-[12px] py-[6px]"
@@ -838,7 +759,7 @@ export default function Navbar() {
                                   <Icon className="w-[16px] h-[16px] text-brand" />
                                 </div>
                                 <span className="text-[14px] font-medium text-brand">
-                                  {item.label}
+                                  {item.title}
                                 </span>
                               </Link>
                             );
@@ -854,12 +775,12 @@ export default function Navbar() {
               <div className="mt-auto bg-ice px-[16px] py-[24px] space-y-[12px]">
                 <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-900">
                   <img
-                    src={SERVICE_CATEGORIES[0].featuredImage}
+                    src={photo(SERVICE_CATEGORIES[0].image)}
                     alt="RHA Advisory & Co."
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-x-0 bottom-0 bg-brand/92 px-[16px] py-[10px] text-[14px] font-semibold text-white">
-                    {SERVICE_CATEGORIES[0].featuredCaption}
+                    {SERVICE_CATEGORIES[0].caption}
                   </div>
                 </div>
                 <Link

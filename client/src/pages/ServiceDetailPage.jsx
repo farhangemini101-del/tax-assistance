@@ -1,177 +1,112 @@
 import React from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import PageHeader from '../components/PageHeader';
-import {
-  ShieldCheck,
-  Receipt,
-  TrendingUp,
-  Building2,
-  CheckCircle2,
-  ArrowRight,
-  ChevronRight,
-  Phone,
-  Mail,
-  MessageSquare
-} from 'lucide-react';
+import { Link, Navigate, useParams } from 'react-router-dom';
+import { ArrowRight, Check } from 'lucide-react';
+import BackToTop from '../components/BackToTop';
+import { SectionHeading } from '../components/MotionReveal';
+import { OutlineLink, ServiceCta, ServiceTile } from '../components/ServiceBlocks';
+import { SERVICE_CATEGORIES, SERVICE_PAGES, photo } from '../components/serviceCatalog';
 
-export default function ServiceDetailPage({ services = [] }) {
-  const { serviceId } = useParams();
-  const navigate = useNavigate();
-
-  const service = services.find((s) => s.id === serviceId) || services[0];
-
-  const getIcon = (id) => {
-    switch (id) {
-      case 'audit-assurance':
-        return ShieldCheck;
-      case 'taxation':
-        return Receipt;
-      case 'consulting':
-        return TrendingUp;
-      case 'business-support':
-        return Building2;
-      default:
-        return ShieldCheck;
-    }
-  };
-
-  const Icon = getIcon(service?.id);
-
-  if (!service) {
-    return (
-      <div className="py-36 text-center">
-        <h2 className="text-2xl font-bold text-slate-900">Service Not Found</h2>
-        <Link to="/services" className="text-brand underline text-base mt-3 block">
-          Return to Services Directory
-        </Link>
-      </div>
-    );
-  }
-
+// Photo banner with a card that overlaps the section below it
+function CardHero({ page, category }) {
   return (
-    <div className="bg-white">
-      <PageHeader
-        title={service.title}
-        subtitle={service.summary}
-        badge={service.category}
-        breadcrumbs={[
-          { name: 'Services', path: '/services' },
-          { name: service.title }
-        ]}
-      />
-
-      <div className="py-16 bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            {/* Main Content */}
-            <div className="lg:col-span-8 space-y-8">
-              <div className="ice-section rounded-3xl border border-slate-200 p-6 sm:p-8">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 rounded-2xl bg-brand text-white flex items-center justify-center">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold text-brand uppercase tracking-wider">Practice Scope</span>
-                    <h2 className="text-2xl font-bold text-slate-900">{service.title}</h2>
-                  </div>
-                </div>
-
-                <p className="text-slate-700 text-lg leading-relaxed">
-                  {service.summary}
-                </p>
-              </div>
-
-              {/* Subcategories Detailed Breakdown */}
-              <div className="space-y-6">
-                {service.subcategories?.map((sub, sIdx) => (
-                  <div
-                    key={sIdx}
-                    className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs"
-                  >
-                    <div className="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-                      <div className="flex items-center gap-2.5">
-                        <span className="w-2.5 h-2.5 rounded-full bg-brand"></span>
-                        <h3 className="text-xl font-bold text-slate-900">{sub.title}</h3>
-                      </div>
-                      <span className="text-sm font-semibold text-slate-500">
-                        {sub.items?.length || 0} Services
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                      {sub.items?.map((item, iIdx) => (
-                        <div key={iIdx} className="flex items-start gap-2.5 p-3.5 rounded-xl ice-section border border-slate-200/70">
-                          <CheckCircle2 className="w-5 h-5 text-brand shrink-0 mt-0.5" />
-                          <span className="text-base text-slate-800 font-medium leading-snug">{item}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="mt-6 pt-4 border-t border-slate-100 flex justify-end">
-                      <button
-                        onClick={() => navigate('/contact', { state: { preSelectedService: `${service.title} - ${sub.title}` } })}
-                        className="text-base font-semibold text-brand hover:underline flex items-center gap-1.5 cursor-pointer"
-                      >
-                        <span>Request Assistance for {sub.title}</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Sidebar */}
-            <div className="lg:col-span-4 space-y-6">
-              <div className="rrh-hero-gradient rounded-3xl p-7 text-white shadow-xl space-y-5">
-                <h3 className="text-2xl font-bold">Engage RHA Advisory &amp; Co.</h3>
-                <p className="text-base text-slate-200 leading-relaxed">
-                  Speak directly with our advisory team regarding {service.title}.
-                </p>
-
-                <div className="space-y-3 text-base">
-                  <a href="tel:+8801767690408" className="flex items-center gap-2.5 text-sky-100 hover:text-white">
-                    <Phone className="w-4 h-4 text-sky-300" />
-                    <span>+880 1767-690408</span>
-                  </a>
-                  <a href="mailto:info@rha-advisory.com" className="flex items-center gap-2.5 text-sky-100 hover:text-white">
-                    <Mail className="w-4 h-4 text-sky-300" />
-                    <span>info@rha-advisory.com</span>
-                  </a>
-                </div>
-
-                <button
-                  onClick={() => navigate('/contact', { state: { preSelectedService: service.title } })}
-                  className="w-full py-3.5 rounded-full bg-white text-brand hover:bg-sky-50 font-bold text-base transition flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  <span>Contact Us</span>
-                </button>
-              </div>
-
-              <div className="ice-section rounded-3xl border border-slate-200 p-6 space-y-3">
-                <h4 className="text-base font-bold text-slate-900">All Practice Areas</h4>
-                <div className="space-y-2">
-                  {services.map((s) => (
-                    <Link
-                      key={s.id}
-                      to={`/services/${s.id}`}
-                      className={`flex items-center justify-between p-3 rounded-xl text-base font-semibold transition ${
-                        s.id === service.id
-                          ? 'bg-brand text-white'
-                          : 'bg-white text-slate-800 hover:bg-slate-50 border border-slate-200'
-                      }`}
-                    >
-                      <span>{s.title}</span>
-                      <ChevronRight className="w-4 h-4" />
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+    <section className="relative bg-ice pt-[220px] lg:pt-[272px] pb-[40px] lg:pb-[56px]">
+      <div className="absolute inset-x-0 top-0 h-[400px] lg:h-[488px] overflow-hidden bg-brand-dark">
+        <img src={photo(page.image)} alt="" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/50 via-[45%] to-brand-dark/10"></div>
+        <div className="absolute inset-x-0 top-0 h-[220px] bg-gradient-to-b from-brand-dark to-transparent"></div>
+      </div>
+      <div className="home-container relative z-10">
+        <div className="home-hero-rise max-w-[872px] rounded-[20px] bg-white px-[22px] py-[28px] sm:px-[40px] sm:py-[40px] shadow-[0_24px_80px_rgba(6,27,41,0.14)]">
+          <Link to={category.path} className="text-[18px] font-medium text-brand-green hover:underline underline-offset-4">
+            {category.title}
+          </Link>
+          <h1 className="mt-[8px] text-[30px] leading-[1.2] sm:text-[38px] xl:text-[46px] font-medium text-brand">{page.title}</h1>
+          <span className="logo-gradient mt-[18px] block h-[4px] w-[44px] rounded-full" aria-hidden="true"></span>
+          <p className="mt-[20px] max-w-[720px] text-[18px] lg:text-[21px] leading-[1.6] text-slate-700">{page.summary}</p>
         </div>
       </div>
+    </section>
+  );
+}
+
+function Offers({ page, category }) {
+  return (
+    <section className="bg-white">
+      <div className="home-container py-[56px] sm:py-[64px] lg:py-[80px] xl:py-[100px]">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-[20px] xl:gap-[24px]">
+          <li className="max-sm:pb-[8px] xl:pr-[24px]">
+            <SectionHeading label="What we offer" title={page.heading} />
+          </li>
+          {page.offers.map(([title, image, text], index) => (
+            <ServiceTile key={title} title={title} image={image} text={text} delay={((index + 1) % 3) * 90} />
+          ))}
+          <li className="flex flex-col justify-center gap-[20px] py-[12px]">
+            <p className="text-[18px] leading-[1.6] text-slate-700">Looking for something else?</p>
+            <OutlineLink to={category.path}>See all {category.shortName}</OutlineLink>
+          </li>
+        </ul>
+
+        {page.more && (
+          <div className="mt-[48px] lg:mt-[72px]">
+            <h2 className="text-[24px] lg:text-[28px] font-medium text-brand">Also included</h2>
+            <ul className="mt-[20px] grid grid-cols-1 lg:grid-cols-2 gap-x-[48px] border-t border-ice-strong">
+              {page.more.map((item) => (
+                <li key={item} className="flex items-start gap-[12px] border-b border-ice-strong py-[16px] text-[18px] leading-[1.5] text-ink">
+                  <Check className="mt-[4px] shrink-0 w-[19px] h-[19px] text-brand-green" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function RelatedServices({ page, category }) {
+  const position = category.pages.indexOf(page);
+  const related = [1, 2, 3, 4].map((step) => category.pages[(position + step) % category.pages.length]);
+  return (
+    <section className="bg-ice">
+      <div className="home-container py-[56px] sm:py-[64px] lg:py-[80px]">
+        <h2 className="home-title">Related services</h2>
+        <ul className="mt-[28px] lg:mt-[36px] grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-[16px] xl:gap-[20px]">
+          {related.map((item) => (
+            <li key={item.path}>
+              <Link
+                to={item.path}
+                className="group flex h-full items-center sm:items-start sm:flex-col gap-[16px] rounded-[16px] bg-white p-[20px] sm:p-[24px] transition-shadow hover:shadow-[0_12px_36px_rgba(6,27,41,0.12)] focus-visible:outline-2 focus-visible:outline-brand-sky"
+              >
+                <span className="flex w-[48px] h-[48px] shrink-0 items-center justify-center rounded-full bg-brand text-white">
+                  <item.icon className="w-[22px] h-[22px]" aria-hidden="true" />
+                </span>
+                <span className="text-[19px] leading-[1.35] font-medium text-brand [font-family:Poppins,sans-serif]">{item.title}</span>
+                <ArrowRight className="ml-auto sm:ml-0 sm:mt-auto shrink-0 w-[20px] h-[20px] text-brand transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+// /services/:serviceId/:slug
+export default function ServiceDetailPage() {
+  const { serviceId, slug } = useParams();
+  const page = SERVICE_PAGES.find((item) => item.categoryId === serviceId && item.slug === slug);
+  if (!page) return <Navigate to={`/services/${serviceId}`} replace />;
+  const category = SERVICE_CATEGORIES.find((item) => item.id === serviceId);
+
+  return (
+    <div key={page.path} className="bg-white">
+      <CardHero page={page} category={category} />
+      <Offers page={page} category={category} />
+      <RelatedServices page={page} category={category} />
+      <div className="h-[56px] sm:h-[64px] lg:h-[80px] xl:h-[100px]"></div>
+      <ServiceCta title={category.ctaTitle} service={page.title} />
+      <BackToTop />
     </div>
   );
 }

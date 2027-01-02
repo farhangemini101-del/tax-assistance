@@ -1,12 +1,14 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowRight, Check, Plus } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useInView } from './MotionReveal';
 import { EmptyState } from './FilterControls';
+import IndustryStreet from './IndustryStreet';
 
-// RHA's own layout: an index of industries as the hero, then a page of rows ruled like
-// an account ledger, closed by a double-ruled total. Sizes are in px because the root font size is 18px.
+// RHA's own layout: a street of buildings as the hero (IndustryStreet), the chosen industry below it,
+// then an apartment block for personal tax. Sizes are in px because the root font size is 18px.
 const FALLBACK_IMAGE = '/home/hero-audit.webp';
+const PANEL_ID = 'industry-panel';
 
 const PERSONAL_SERVICES = [
   'Annual income tax returns and wealth statements (IT-10B)',
@@ -16,75 +18,15 @@ const PERSONAL_SERVICES = [
 ];
 
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
-const rowId = (industry) => `industry-${industry.id}`;
-
-function IndustryIndex({ industries, onChoose }) {
-  const [active, setActive] = useState(0);
-
-  return (
-    <section className="relative bg-night text-white overflow-hidden lg:min-h-[min(100svh,860px)] flex flex-col justify-end">
-      {industries.map((industry, index) => (
-        <img
-          key={industry.id}
-          src={industry.image || FALLBACK_IMAGE}
-          alt=""
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 motion-reduce:transition-none ${
-            index === active ? 'opacity-100' : 'opacity-0'
-          }`}
-        />
-      ))}
-      <div className="absolute inset-0 bg-night/65 lg:bg-night/10"></div>
-      <div className="absolute inset-0 max-lg:hidden bg-gradient-to-l from-night via-night/85 via-[45%] to-night/10"></div>
-      <div className="absolute inset-x-0 top-0 h-[220px] bg-gradient-to-b from-night to-transparent"></div>
-
-      <div className="home-container relative z-10 pt-[128px] pb-[40px] lg:pt-[140px] lg:pb-[56px] grid grid-cols-1 lg:grid-cols-2 gap-[32px] lg:gap-[64px] lg:items-end">
-        <div className="home-hero-rise max-w-[560px] lg:pb-[8px]">
-          <h1 className="font-medium text-[36px] leading-[1.15] sm:text-[48px] xl:text-[64px]">Industries we serve</h1>
-          <p className="mt-[16px] text-[18px] leading-[1.5] lg:text-[20px] xl:text-[24px]">
-            Every industry has its own tax rules, deadlines and paperwork. Choose yours to see how we help.
-          </p>
-        </div>
-
-        <ul className="border-t border-white/30">
-          {industries.map((industry, index) => {
-            const isActive = index === active;
-            return (
-              <li key={industry.id} className="border-b border-white/30">
-                <button
-                  type="button"
-                  onMouseEnter={() => setActive(index)}
-                  onFocus={() => setActive(index)}
-                  onClick={() => onChoose(industry)}
-                  className="group w-full flex items-center justify-between gap-[16px] py-[10px] lg:py-[9px] xl:py-[11px] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-brand-sky"
-                >
-                  <span
-                    className={`text-[20px] lg:text-[24px] xl:text-[28px] leading-[1.35] font-medium [font-family:Poppins,sans-serif] transition duration-300 motion-reduce:transition-none ${
-                      isActive ? 'lg:text-brand-sky lg:translate-x-[12px]' : ''
-                    }`}
-                  >
-                    {industry.name}
-                  </span>
-                  <ArrowDown
-                    className={`shrink-0 w-[20px] h-[20px] transition-opacity duration-300 ${isActive ? 'lg:text-brand-sky' : 'lg:opacity-0'}`}
-                    aria-hidden="true"
-                  />
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </section>
-  );
-}
+const tabId = (industry) => `industry-tab-${industry.id}`;
 
 function ClientTile({ client }) {
   return (
-    <li className="flex h-[92px] items-center justify-center rounded-[10px] border border-ice-strong bg-white px-[14px] py-[10px] text-center">
+    <li className="flex h-[104px] items-center justify-center bg-white shadow-[0_0_0_1px_var(--color-ice-strong)] px-[16px] py-[14px] text-center">
       {client.logo ? (
         <img src={client.logo} alt={client.name} title={client.name} loading="lazy" className="max-h-full max-w-full object-contain" />
       ) : (
-        <span className="line-clamp-3 text-[15px] leading-[1.35] font-medium text-ink" title={client.name}>
+        <span className="line-clamp-3 text-[16px] leading-[1.35] font-medium text-ink" title={client.name}>
           {client.name}
         </span>
       )}
@@ -92,119 +34,141 @@ function ClientTile({ client }) {
   );
 }
 
-function LedgerRow({ industry, clients, isOpen, onToggle }) {
-  const [ref, inView] = useInView(0.05);
-  const panelId = `${rowId(industry)}-details`;
-
+function IndustryPanel({ industry, clients, next, onNext }) {
   return (
-    <article id={rowId(industry)} ref={ref} className="scroll-mt-[90px] border-b border-brand/30">
-      <h3 className="!tracking-normal">
-        <button
-          type="button"
-          aria-expanded={isOpen}
-          aria-controls={panelId}
-          onClick={onToggle}
-          className={`group w-full grid grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,379px)_minmax(0,1fr)_130px_44px] items-center gap-x-[20px] lg:gap-x-[32px] gap-y-[4px] py-[22px] lg:py-[28px] text-left cursor-pointer transition duration-700 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-brand-sky ${
-            inView ? '' : 'opacity-0 translate-y-[16px]'
-          }`}
-        >
-          <span className="text-[22px] lg:text-[26px] xl:text-[28px] font-medium leading-[1.3] text-brand group-hover:text-brand-dark">
-            {industry.name}
-          </span>
-          <span className="max-lg:row-start-2 max-lg:col-span-2 text-[18px] leading-[1.5] font-normal text-slate-700 [font-family:Inter,sans-serif]">
-            {industry.description}
-          </span>
-          <span className="max-lg:hidden text-right text-[18px] font-normal tabular-nums text-ink [font-family:Inter,sans-serif]">
-            {clients.length ? plural(clients.length, 'client') : ''}
-          </span>
-          <span className="max-lg:row-start-1 max-lg:col-start-2 justify-self-end flex w-[40px] h-[40px] items-center justify-center rounded-full border border-brand text-brand transition-colors group-hover:bg-brand group-hover:text-white">
-            <Plus className={`w-[20px] h-[20px] transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`} aria-hidden="true" />
-          </span>
-        </button>
-      </h3>
+    <section id={PANEL_ID} role="tabpanel" aria-labelledby={tabId(industry)} className="bg-white">
+      <div key={industry.id} className="home-fade-in home-container pt-[40px] pb-[56px] lg:pt-[64px] lg:pb-[88px]">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-[32px] lg:gap-[64px] lg:items-center">
+          <div>
+            <h2 className="text-[32px] sm:text-[40px] xl:text-[52px] leading-[1.12] font-medium text-brand">{industry.name}</h2>
+            <p className="mt-[18px] max-w-[560px] text-[18px] lg:text-[21px] leading-[1.55] text-slate-700">{industry.description}</p>
+            <Link
+              to="/contact"
+              state={{ preSelectedService: `Industry: ${industry.name}` }}
+              className="mt-[28px] inline-flex min-h-[54px] items-center rounded-full bg-brand px-[30px] py-[10px] text-[17px] leading-[1.3] font-medium text-white transition-colors hover:bg-brand-dark"
+            >
+              Talk to us about your business
+            </Link>
+          </div>
+          <img
+            src={industry.image || FALLBACK_IMAGE}
+            alt=""
+            className="w-full aspect-[16/10] lg:aspect-[16/9] rounded-[16px] object-cover"
+          />
+        </div>
 
-      <div
-        id={panelId}
-        inert={!isOpen}
-        className={`grid transition-[grid-template-rows] duration-500 ease-out motion-reduce:transition-none ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
-      >
-        <div className="overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,379px)_minmax(0,1fr)] gap-[28px] lg:gap-[32px] items-start pb-[40px] lg:pb-[56px]">
-            <img
-              src={industry.image || FALLBACK_IMAGE}
-              alt=""
-              loading="lazy"
-              className="w-full aspect-[16/10] lg:aspect-[4/3] rounded-[12px] object-cover"
-            />
+        <div className={`mt-[44px] lg:mt-[72px] grid grid-cols-1 gap-[44px] lg:gap-[64px] ${clients.length ? 'lg:grid-cols-2' : ''}`}>
+          <div>
+            <h3 className="text-[22px] lg:text-[26px] font-medium text-ink">What we handle</h3>
+            <ul className="mt-[16px] border-t border-ice-strong">
+              {industry.services.map((service) => (
+                <li key={service} className="border-b border-ice-strong py-[15px] text-[18px] leading-[1.5] text-slate-700">
+                  {service}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {clients.length > 0 && (
             <div>
-              <ul className="grid grid-cols-1 xl:grid-cols-2 gap-x-[32px] gap-y-[12px]">
-                {industry.services.map((service) => (
-                  <li key={service} className="flex items-start gap-[12px] text-[18px] leading-[1.5] text-ink">
-                    <Check className="shrink-0 mt-[5px] w-[18px] h-[18px] text-brand-green" aria-hidden="true" />
-                    {service}
-                  </li>
+              <h3 className="text-[22px] lg:text-[26px] font-medium text-ink">
+                {clients.length === 1 ? 'Our client here' : `Our ${plural(clients.length, 'client')} here`}
+              </h3>
+              {/* Panes of one large window. Each pane draws its own frame, so an unfilled last row stays white. */}
+              <ul
+                className={`mt-[16px] grid gap-px overflow-hidden rounded-[12px] border border-ice-strong ${
+                  clients.length === 1 ? 'grid-cols-1' : clients.length > 4 ? 'grid-cols-2 xl:grid-cols-3' : 'grid-cols-2'
+                }`}
+              >
+                {clients.map((client) => (
+                  <ClientTile key={client.id} client={client} />
                 ))}
               </ul>
-
-              {clients.length > 0 && (
-                <>
-                  <h4 className="mt-[32px] text-[18px] font-medium !tracking-normal text-brand-green">Clients in this industry</h4>
-                  <ul className="mt-[14px] grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-[10px]">
-                    {clients.map((client) => (
-                      <ClientTile key={client.id} client={client} />
-                    ))}
-                  </ul>
-                </>
-              )}
-
-              <Link
-                to="/contact"
-                state={{ preSelectedService: `Industry: ${industry.name}` }}
-                className="group mt-[28px] inline-flex items-center gap-[8px] text-[18px] font-medium text-brand hover:underline underline-offset-4"
-              >
-                Talk to us about {industry.name}
-                <ArrowRight className="shrink-0 w-[17px] h-[17px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-              </Link>
+              <p className="mt-[16px] text-[18px] leading-[1.6] text-slate-600">
+                We name our clients, but never discuss their figures or files.
+              </p>
             </div>
-          </div>
+          )}
         </div>
+
+        {next && (
+          <button
+            type="button"
+            onClick={onNext}
+            className="group mt-[44px] lg:mt-[64px] inline-flex items-center gap-[10px] text-left text-[20px] lg:text-[24px] font-medium text-brand cursor-pointer [font-family:Poppins,sans-serif] hover:text-brand-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-sky"
+          >
+            Next: {next.name}
+            <ArrowRight className="shrink-0 w-[22px] h-[22px] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+          </button>
+        )}
       </div>
-    </article>
+    </section>
+  );
+}
+
+// 25 x 10 windows, one for each of the 250 personal tax clients
+function ApartmentBlock() {
+  const [ref, inView] = useInView(0.25);
+  return (
+    <svg ref={ref} viewBox="0 0 560 490" className="block w-full self-end" aria-hidden="true">
+      <path d="M70 34h52v26H70zM78 60h5v12h-5zM109 60h5v12h-5zM404 44h72v28h-72z" className="fill-blue-900" />
+      <path d="M300 72V22M286 30h28M290 40h20" strokeWidth="3" className="fill-none stroke-blue-800" />
+      <rect x="18" y="72" width="524" height="418" className="fill-blue-900" />
+      <rect x="8" y="66" width="544" height="9" className="fill-blue-800" />
+      {Array.from({ length: 250 }, (_, i) => (
+        <rect
+          key={i}
+          x={32 + (i % 25) * 20}
+          y={88 + Math.floor(i / 25) * 36}
+          width="12"
+          height="22"
+          className={`transition-[fill] duration-500 motion-reduce:transition-none ${
+            inView ? ['fill-amber-200', 'fill-amber-100', 'fill-amber-300'][(i * 7) % 11 % 3] : 'fill-night'
+          }`}
+          style={{ transitionDelay: `${(i * 97) % 1400}ms` }}
+        />
+      ))}
+      <rect x="18" y="450" width="524" height="4" className="fill-blue-800" />
+      <rect x="256" y="456" width="48" height="34" className="fill-amber-200" />
+      <rect x="279" y="456" width="2" height="34" className="fill-blue-900" />
+    </svg>
   );
 }
 
 function PersonalTax() {
   return (
-    <section className="bg-navy text-white">
-      <div className="home-container py-[56px] sm:py-[64px] lg:py-[80px] xl:py-[100px] grid grid-cols-1 lg:grid-cols-2 gap-[36px] lg:gap-[64px]">
-        <div className="max-w-[600px]">
-          <h2 className="home-title text-white!">We also handle personal tax for 250+ individuals</h2>
-          <p className="mt-[20px] text-[18px] leading-[1.6] text-white/85">
-            Company directors, expatriates, consultants and lawyers trust us with their own returns, kept separate from
+    <section className="bg-navy text-white overflow-hidden">
+      <div className="home-container pt-[56px] sm:pt-[64px] lg:pt-[88px] grid grid-cols-1 lg:grid-cols-2 gap-[44px] lg:gap-[64px]">
+        <div className="lg:pb-[88px]">
+          <h2 className="home-title text-white!">And 250+ people, one return at a time</h2>
+          <p className="mt-[20px] max-w-[560px] text-[18px] leading-[1.6] text-white/85">
+            Company directors, expatriates, consultants and lawyers trust us with their own tax, kept separate from
             their company&rsquo;s work and fully confidential.
           </p>
+          <ul className="mt-[24px] border-t border-white/20">
+            {PERSONAL_SERVICES.map((service) => (
+              <li key={service} className="border-b border-white/20 py-[14px] text-[18px] leading-[1.45]">
+                {service}
+              </li>
+            ))}
+          </ul>
           <Link
             to="/contact"
             state={{ preSelectedService: 'Direct Tax - Personal' }}
-            className="mt-[28px] inline-flex items-center h-[54px] px-[30px] rounded-full bg-white text-[17px] font-medium text-brand hover:bg-ice-strong transition-colors"
+            className="mt-[32px] inline-flex items-center h-[54px] px-[30px] rounded-full bg-white text-[17px] font-medium text-brand hover:bg-ice-strong transition-colors"
           >
             Ask about personal tax
           </Link>
         </div>
-        <ul className="self-center border-t border-white/25">
-          {PERSONAL_SERVICES.map((service) => (
-            <li key={service} className="border-b border-white/25 py-[18px] text-[18px] lg:text-[20px] leading-[1.45]">
-              {service}
-            </li>
-          ))}
-        </ul>
+        <ApartmentBlock />
       </div>
     </section>
   );
 }
 
 export default function IndustriesSection({ industries = [], clients = [], loading = false }) {
-  const [openIds, setOpenIds] = useState(null); // null until the visitor opens or closes a row
+  const [{ active, movedLeft }, setPosition] = useState({ active: 0, movedLeft: false });
+  const streetRef = useRef(null);
   const rows = [...industries]
     .sort((a, b) => a.position - b.position)
     .map((industry) => ({
@@ -214,15 +178,6 @@ export default function IndustriesSection({ industries = [], clients = [], loadi
         .filter((client) => industry.categories.includes(client.category))
         .sort((a, b) => Boolean(b.logo) - Boolean(a.logo))
     }));
-  const open = openIds ?? rows.slice(0, 1).map(({ industry }) => industry.id);
-  const clientTotal = rows.reduce((sum, row) => sum + row.clients.length, 0);
-
-  const toggle = (id) => setOpenIds(open.includes(id) ? open.filter((openId) => openId !== id) : [...open, id]);
-
-  const showIndustry = (industry) => {
-    if (!open.includes(industry.id)) setOpenIds([...open, industry.id]);
-    document.getElementById(rowId(industry))?.scrollIntoView({ block: 'start' });
-  };
 
   if (!rows.length) {
     return (
@@ -232,36 +187,28 @@ export default function IndustriesSection({ industries = [], clients = [], loadi
     );
   }
 
+  const choose = (index) => setPosition((now) => (index === now.active ? now : { active: index, movedLeft: index < now.active }));
+  const nextIndex = (active + 1) % rows.length;
+
+  const goToNext = () => {
+    choose(nextIndex);
+    const top = streetRef.current.getBoundingClientRect().top + window.scrollY - 90;
+    window.scrollTo({ top });
+    document.getElementById(tabId(rows[nextIndex].industry))?.focus({ preventScroll: true });
+  };
+
   return (
     <>
-      <IndustryIndex industries={rows.map((row) => row.industry)} onChoose={showIndustry} />
-
-      <section className="bg-white">
-        <div className="home-container py-[56px] sm:py-[64px] lg:py-[80px] xl:py-[100px]">
-          <h2 className="home-title">What we do in each industry</h2>
-          <div className="mt-[28px] lg:mt-[40px] border-t-2 border-brand">
-            {rows.map((row) => (
-              <LedgerRow
-                key={row.industry.id}
-                {...row}
-                isOpen={open.includes(row.industry.id)}
-                onToggle={() => toggle(row.industry.id)}
-              />
-            ))}
-          </div>
-          {/* Closed like a ledger, with a double rule under the total */}
-          <p className="flex flex-wrap justify-between gap-x-[32px] gap-y-[4px] border-b-[6px] border-double border-brand py-[22px] text-[20px] lg:text-[24px] font-medium text-ink [font-family:Poppins,sans-serif]">
-            <span>Total</span>
-            <span className="tabular-nums">
-              {plural(clientTotal, 'client')} in {rows.length} {rows.length === 1 ? 'industry' : 'industries'}
-            </span>
-          </p>
-          <p className="mt-[24px] max-w-[760px] text-[18px] leading-[1.6] text-slate-600">
-            We name our clients, but never discuss their figures or files. That stays between them and us.
-          </p>
-        </div>
-      </section>
-
+      <IndustryStreet
+        rows={rows}
+        active={active}
+        movedLeft={movedLeft}
+        onChoose={choose}
+        panelId={PANEL_ID}
+        tabId={tabId}
+        streetRef={streetRef}
+      />
+      <IndustryPanel {...rows[active]} next={rows.length > 1 ? rows[nextIndex].industry : null} onNext={goToNext} />
       <PersonalTax />
     </>
   );

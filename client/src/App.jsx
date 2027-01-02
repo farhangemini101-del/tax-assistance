@@ -10,6 +10,7 @@ import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import FirmProfilePage from './pages/FirmProfilePage';
 import ServicesPage from './pages/ServicesPage';
+import ServiceCategoryPage from './pages/ServiceCategoryPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
 import IndustriesPage from './pages/IndustriesPage';
 import TeamPage from './pages/TeamPage';
@@ -75,12 +76,17 @@ function AppContent({ firmInfo, services, portfolio, clients, industries, team, 
           
           <Route 
             path="/services" 
-            element={<ServicesPage services={services} />} 
+            element={<ServicesPage />} 
           />
           
           <Route 
             path="/services/:serviceId" 
-            element={<ServiceDetailPage services={services} />} 
+            element={<ServiceCategoryPage />} 
+          />
+          
+          <Route 
+            path="/services/:serviceId/:slug" 
+            element={<ServiceDetailPage />} 
           />
           
           <Route 

@@ -18,14 +18,14 @@ export default function Footer() {
   ];
 
   const servicesLinks = [
-    'Statutory Audit Report Coordination',
-    'Corporate & Personal Income Tax',
-    'Indirect Tax & Monthly VAT Return',
-    'U.S. Corporation Income Tax Return',
-    'U.S. Based Bookkeeping',
-    'UK-based accounting and bookkeeping',
-    'Corporation Tax Returns - CT 600 Return',
-    'RJSC Incorporations & BIDA Permits'
+    { name: 'Statutory Audit Report Coordination', path: '/services/audit-assurance/statutory-audit-report-support' },
+    { name: 'Corporate & Personal Income Tax', path: '/services/taxation' },
+    { name: 'Indirect Tax & Monthly VAT Return', path: '/services/taxation/vat-services' },
+    { name: 'U.S. Corporation Income Tax Return', path: '/services/taxation/us-corporation-income-tax-return' },
+    { name: 'U.S. Based Bookkeeping', path: '/services/business-support/us-uk-bookkeeping' },
+    { name: 'UK-based accounting and bookkeeping', path: '/services/business-support/us-uk-bookkeeping' },
+    { name: 'Corporation Tax Returns - CT 600 Return', path: '/services/taxation/uk-ct600-return' },
+    { name: 'RJSC Incorporations & BIDA Permits', path: '/services/business-support/business-set-up-services' }
   ];
 
   return (
@@ -96,11 +96,11 @@ export default function Footer() {
               {servicesLinks.map((svc, idx) => (
                 <li key={idx}>
                   <Link
-                    to="/services"
+                    to={svc.path}
                     onClick={scrollToTop}
                     className="hover:text-white transition text-sm text-slate-300 block text-left max-lg:py-[8px]"
                   >
-                    {svc}
+                    {svc.name}
                   </Link>
                 </li>
               ))}
